@@ -10,14 +10,14 @@
 /* 디자인 규칙: '로봇운행 적합지역 분석' v2 (바탕/패널/상태색/60px 상단 바/가장자리 패널) */
 /* 색은 하나뿐: --bad = 문제, 기한 경과. 나머지는 글자 농도와 굵기로만 구분한다 */
 :root{color-scheme:dark;
-  --bg:#121315;--panel:#121315;--pop:#1C1D20;--line:rgba(255,255,255,.2);--line2:rgba(255,255,255,.075);
+  --blue:#2C4C74;--blue2:#38608F;--shade:none;--bg:#0F1218;--panel:#181C24;--pop:#1F242E;--line:rgba(255,255,255,.2);--line2:rgba(255,255,255,.075);
   --text:#F4F4F2;--muted:#D2D3D5;--dim:#BDBEC1;--bad:#FF9A86;--accent:var(--text);
   --chip:rgba(255,255,255,.05);--hover:rgba(255,255,255,.04);--on:rgba(255,255,255,.085);--scrim:rgba(0,0,0,.6);
   --ease:cubic-bezier(.32,.04,.08,1)}
 :root[data-tone=light]{color-scheme:light;
-  --bg:#fff;--panel:#fff;--pop:#fff;--line:rgba(17,18,20,.18);--line2:rgba(17,18,20,.09);
-  --text:#121315;--muted:#33353A;--dim:#45474C;--bad:#961F0A;
-  --chip:rgba(17,18,20,.04);--hover:rgba(17,18,20,.035);--on:rgba(17,18,20,.075);--scrim:rgba(17,18,20,.4)}
+  --bg:#F1F3F6;--panel:#fff;--pop:#fff;--line:#D3D9E3;--line2:#E6EAF0;
+  --text:#101B3A;--muted:#2F3A57;--dim:#37425E;--bad:#96190A;--blue:#CDE2FA;--blue2:#B4D3F6;--shade:0 1px 2px rgba(16,27,58,.04),0 6px 20px rgba(16,27,58,.05);
+  --chip:#F5F7FA;--hover:#F3F7FC;--on:#DCEAFB;--scrim:rgba(16,27,58,.32)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html{scroll-padding-top:72px}
@@ -31,18 +31,18 @@ h1,h2,h3,p{margin:0}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand svg{display:block}
 .brand b{font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
-nav{display:flex;gap:4px;align-self:stretch}
+nav{display:flex;gap:4px;align-items:center}
 .find{position:relative;flex:1 1 200px;max-width:460px}
 .find svg{position:absolute;left:12px;top:11px;color:var(--muted);pointer-events:none}
 .find .field{padding-left:36px}
-nav a{display:flex;align-items:center;padding:0 14px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
+nav a{display:flex;align-items:center;height:36px;padding:0 14px;border-radius:10px;color:var(--text);text-decoration:none;font-size:15px;white-space:nowrap}
 nav a:hover{color:var(--text)}
-nav a[aria-current]{color:var(--text);font-weight:700;border-bottom-color:var(--text)}
+nav a[aria-current]{color:var(--text);font-weight:700;background:var(--on)}
 .topr{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
-.btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:36px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:36px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);font-weight:600;white-space:nowrap}
 .btn:hover{border-color:var(--muted)}
-.btn.solid{background:var(--text);border-color:var(--text);color:var(--bg)}
-.btn.solid:hover{opacity:.88}
+.btn.solid{background:var(--blue);border-color:var(--blue);color:var(--text)}
+.btn.solid:hover{background:var(--blue2);border-color:var(--blue2)}
 .xb{display:inline-flex;align-items:center;gap:7px}
 .btn.sm{height:32px;padding:0 12px;font-size:13px}
 .btn.quiet{border-color:transparent;color:var(--muted)}
@@ -52,7 +52,8 @@ nav a[aria-current]{color:var(--text);font-weight:700;border-bottom-color:var(--
 main{flex:1;padding:24px 32px 32px}
 @media(min-width:1241px){.has-side.sch main{padding-right:488px}}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;min-height:48px}
-.ph h1{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
+.sc{padding:18px 20px 20px}
+.ph h1{font-size:20px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .ph p{color:var(--muted);margin-top:4px}
 .ph .r{display:flex;gap:8px;flex-wrap:wrap}
 .btn[disabled]{opacity:.5}
@@ -62,7 +63,10 @@ main{flex:1;padding:24px 32px 32px}
 .ck{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;cursor:pointer}
 .ck input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--text)}
 .ck small{display:block;font-size:13px;color:var(--muted)}
-.imp{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:4px}
+.way{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:16px 0;border-top:1px solid var(--line2)}
+.way .btn{flex:none}.way b{display:block;margin-bottom:2px}.way span{font-size:14px;color:var(--muted)}
+kbd{font:inherit;font-weight:700;color:var(--text)}
+.imp{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:10px}
 .imp h3{font-size:14px;padding:12px 14px 6px;position:sticky;top:0;background:var(--pop)}
 .imp label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:8px 14px;border-top:1px solid var(--line2);cursor:pointer}
 .imp input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--accent)}
@@ -84,7 +88,7 @@ body.drop::after{content:"엑셀 파일을 놓으면 변경 내역을 확인한 
 .tools .field{width:auto;height:36px}
 .tools .view button{padding:0 14px;height:30px;font-size:14px}
 
-.field{width:100%;height:38px;border-radius:4px;background:var(--chip);border:1px solid var(--line);padding:0 12px;outline:0}
+.field{width:100%;height:38px;border-radius:10px;background:var(--chip);border:1px solid var(--line);padding:0 12px;outline:0}
 .field:focus{border-color:var(--text)}
 .field::placeholder{color:var(--dim)}
 textarea.field{height:84px;padding:9px 12px;resize:vertical;display:block}
@@ -124,7 +128,7 @@ tr.grp span{font-weight:400;color:var(--dim);margin-left:8px}
 .todo>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .todo b{font-weight:500}
 .do{height:28px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:none;font-size:13px;font-weight:600;white-space:nowrap;flex:none;color:var(--text)}
-.do:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.do:hover{background:var(--blue);border-color:var(--blue)}
 .field.cell{margin-top:-5px;margin-bottom:-2px;height:32px;padding:0 8px;background:none;border-color:transparent;margin-left:-8px;font-size:14px}
 .field.cell:hover{border-color:var(--line);background:var(--chip)}
 .field.cell:focus{border-color:var(--text);background:var(--chip)}
@@ -142,14 +146,14 @@ input[type=date].cell{width:138px}input[data-f="p.amount"].cell{width:124px}
 .none{padding:48px 24px;text-align:center;color:var(--muted)}
 
 /* 오른쪽 편집 패널 */
-#side{position:fixed;right:0;top:61px;z-index:15;width:456px;height:calc(100vh - 61px);height:calc(100dvh - 61px);overflow:auto;background:var(--panel);border-left:1px solid var(--line);scrollbar-width:thin}
+#side{position:fixed;right:12px;top:72px;z-index:15;width:456px;height:calc(100vh - 84px);height:calc(100dvh - 84px);border-radius:16px;box-shadow:0 8px 40px rgba(16,27,58,.16);overflow:auto;background:var(--panel);scrollbar-width:thin}
 .sh{position:sticky;top:0;z-index:2;background:var(--panel);padding:16px 24px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .sh>div{flex:1}
 .sh h2{font-size:17px;line-height:1.4}
 .sh p{color:var(--muted);font-size:14px}
 .sh .prj{color:var(--dim);font-size:13px;margin-top:2px}
 .topr .x{width:36px;height:36px}
-.x{width:32px;height:32px;flex:none;border-radius:4px;border:1px solid var(--line);background:none;color:var(--muted)}
+.x{width:32px;height:32px;flex:none;border-radius:10px;border:1px solid var(--line);background:none;color:var(--muted)}
 .x:hover{color:var(--text)}
 .x svg{display:block;margin:auto}
 .sec{padding:18px 24px;border-bottom:1px solid var(--line2)}
@@ -163,18 +167,18 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .alert li{padding:2px 0}
 .stp{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
 .stp>span{font-size:13px;color:var(--muted)}
-.seg{display:flex;padding:2px;border-radius:4px;background:var(--chip);border:1px solid var(--line2)}
+.seg{display:flex;padding:2px;border-radius:10px;background:var(--chip);border:1px solid var(--line2)}
 .seg button{flex:1 1 auto;height:30px;border:0;border-radius:6px;background:none;color:var(--dim);font-size:13px;padding:0 4px;white-space:nowrap}
 .seg button:hover{color:var(--text)}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--text);font-weight:600}
 .seg button.X[aria-pressed=true]{color:var(--bad)}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.types button{text-align:left;border:1px solid var(--line2);background:var(--chip);border-radius:4px;padding:9px 12px;font-weight:600;min-height:40px}
+.types button{text-align:left;border:1px solid var(--line2);background:var(--chip);border-radius:10px;padding:9px 12px;font-weight:600;min-height:40px}
 .types button:hover{border-color:var(--line)}
 .types button[aria-pressed=true]{border-color:var(--accent);background:var(--on)}
-.pay{border:1px solid var(--line2);border-radius:4px;margin-bottom:8px}
+.pay{border:1px solid var(--line);border-radius:10px;margin-bottom:8px}
 .pay.open{border-color:var(--line)}
-.ps{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-radius:4px}
+.ps{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-radius:10px}
 .ps:hover{background:var(--hover)}
 .ps b{display:block}
 .ps .sub{color:var(--muted)}
@@ -189,31 +193,34 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
 .sw[aria-checked=true]::after{left:23px;background:var(--bg)}
 
-dialog{border:1px solid var(--line);border-radius:6px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog{border:1px solid var(--line);border-radius:16px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 dialog::backdrop{background:var(--scrim)}
 dialog h2{font-size:19px;margin-bottom:6px}
 dialog p{color:var(--muted);margin-bottom:16px}
 dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:6px;background:var(--text);color:var(--bg);font-weight:600;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:6px;background:var(--text);color:var(--panel);font-weight:600;max-width:calc(100vw - 32px)}
 #toast button{border:0;background:none;text-decoration:underline;font-weight:700;height:32px;white-space:nowrap}
-#store{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 32px;font-size:13px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line2)}
+#store{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:12px 32px 0;margin-bottom:-12px;font-size:13px;color:var(--muted);}
 #store:empty{display:none}#store b{color:var(--text)}
-@media(max-width:1240px){#store{padding:8px 20px}}
-@media(max-width:1000px){#store{padding:8px 16px}}
+@media(max-width:1240px){#store{padding:12px 20px 0}}
+@media(max-width:1000px){#store{padding:12px 16px 0;margin-bottom:-4px}}
 #net{padding:9px 32px;color:var(--bad);border-bottom:1px solid var(--line2)}
 
 .tcard td{font-size:14px}
-.tcard .btn.sm{border-color:transparent;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.tcard .btn.sm:hover{text-decoration-color:var(--text)}
+.tcard .btn.sm{border-color:transparent;padding:0;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.tcard .btn.sm:hover{text-decoration-color:var(--text)}
 
-/* 급한 항목 세 묶음: 아래 표와 같은 선과 제목 줄 */
-.iss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;margin-bottom:20px;overflow:hidden}
-.ic+.ic{border-left:1px solid var(--line)}
-.ic h2{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 14px;font-size:15px;font-weight:700;background:var(--l-info);border-bottom:1px solid var(--line)}
+/* 급한 항목 세 묶음 */
+.iss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ic,.card{background:var(--panel);border-radius:16px;box-shadow:var(--shade)}
+.ic{padding:18px 0 10px}
+.ic h2{display:flex;align-items:baseline;justify-content:space-between;padding:0 20px;font-size:17px;font-weight:700;letter-spacing:-.01em;line-height:1.4}
+.ic h2 .n{font-variant-numeric:tabular-nums}
 .i-late h2 .n,.i-late .wy{color:var(--bad)}
-.ic>p{font-size:13px;color:var(--muted);padding:9px 14px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.ic>p.zero{padding-top:12px;color:var(--text)}
-.ic ul{list-style:none;margin:0 0 6px;padding:0;height:162px;overflow:auto;scrollbar-width:thin;position:relative}
-.ic li button{width:100%;height:32px;padding:0 14px;border:0;border-radius:0;background:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto 72px;gap:10px;align-items:baseline;line-height:32px;text-align:left;font-size:14px;white-space:nowrap}
+.ic>p{font-size:13px;color:var(--muted);padding:2px 20px 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic>p.zero{padding-top:8px;color:var(--text)}
+.card{padding:18px 20px 20px}
+.ic ul{list-style:none;margin:0;padding:0 8px;height:162px;overflow:auto;scrollbar-width:thin;position:relative}
+.ic li button{width:100%;height:32px;padding:0 12px;border:0;border-radius:8px;background:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto 72px;gap:10px;align-items:baseline;line-height:32px;text-align:left;font-size:14px;white-space:nowrap}
 .ic li button:hover{background:var(--hover)}
 .ic li b{font-weight:600}
 .nm2{overflow:hidden;text-overflow:ellipsis;color:var(--text);font-size:13px}
@@ -225,9 +232,9 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 .bar2 .tools{margin-left:auto;padding:0}
 
 /* 엑셀과 같은 표. 제목 줄과 사업명, 업체명, 계약명은 넘겨도 제자리에 있다 */
-:root{--h-info:#24272D;--h-step:#1F2A38;--h-adv:#1F2F28;--h-mid:#30242F;--h-bal:#322B1E;--h-etc:#26272A;--l-info:#1A1C20;--l-step:#181E26;--l-adv:#18211D;--l-mid:#211A21;--l-bal:#221E17;--l-etc:#1B1C1E;--na:#1E1F22;--rowh:#1A1B1E;--rows:#222428;--grid:#2A2B2F}
-:root[data-tone=light]{--h-info:#D7DDE7;--h-step:#CADDF2;--h-adv:#D5E9DF;--h-mid:#F3E3F3;--h-bal:#F4E6C9;--h-etc:#E1E2E4;--l-info:#EEF0F4;--l-step:#E8F0F9;--l-adv:#EAF5F0;--l-mid:#FAF2FA;--l-bal:#FBF3E4;--l-etc:#F1F2F4;--na:#EFEFF0;--rowh:#F6F7F8;--rows:#EAECEF;--grid:#DFE1E4}
-.sheet{position:relative;overflow:auto;max-height:calc(100dvh - 148px);min-height:300px;border:1px solid var(--line);border-radius:4px;outline:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+:root{--h-info:#262C38;--h-a:#26384F;--h-b:#202C3D;--l:#1D222C;--na:#252A34;--rowh:#1E2530;--rows:#26384F;--grid:#2C3340}
+:root[data-tone=light]{--h-info:#E6EBF3;--h-a:#D3E4F8;--h-b:#E3EEFB;--l:#F4F7FB;--na:#E9ECF1;--rowh:#F3F7FC;--rows:#DCEAFB;--grid:#E1E6EE}
+.sheet{position:relative;overflow:auto;max-height:calc(100dvh - 164px);min-height:300px;border:1px solid var(--line);border-radius:10px;outline:0;overscroll-behavior-x:contain;scrollbar-width:thin}
 #side.on{pointer-events:auto}
 .wrap.has-side .sheet::after{content:"";display:block;height:1px;width:calc(max(var(--sw,100%),1px) + 456px)}
 .xs{table-layout:fixed;border-collapse:separate;border-spacing:0;width:max(var(--sw,100%),100%);min-width:max-content;font-size:13px}
@@ -235,9 +242,9 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 .xs th{position:sticky;top:0;z-index:3;height:38px;padding:0 3px;font-size:12px;font-weight:600;line-height:1.3;color:var(--text);text-align:center;white-space:normal}
 .xs .gh{height:30px;font-size:13px;font-weight:700}
 .xs tr:nth-child(2) th{top:30px}
-.gh-info{background:var(--h-info)}.gh-step{background:var(--h-step)}.gh-adv{background:var(--h-adv)}.gh-mid{background:var(--h-mid)}.gh-bal{background:var(--h-bal)}.gh-etc{background:var(--h-etc)}
-.gl-info{background:var(--l-info)}.gl-step{background:var(--l-step)}.gl-adv{background:var(--l-adv)}.gl-mid{background:var(--l-mid)}.gl-bal{background:var(--l-bal)}.gl-etc{background:var(--l-etc)}
-.xs td{height:44px;background-color:var(--bg);vertical-align:middle}
+.gh{background:var(--h-info)}.gh-step,.gh-mid,.gh-etc{background:var(--h-a)}.gh-adv,.gh-bal{background:var(--h-b)}.gh-etc{background:var(--h-info)}
+.xs tr:nth-child(2) th{background:var(--l)}
+.xs td{height:44px;background-color:var(--panel);vertical-align:middle}
 .xs .g1:not(.fx-project){border-left:1px solid var(--line)}
 .xs tr.first>td,.xs td.fx-project{border-top:1px solid var(--line)}.xs tr.first:first-child>td{border-top:0}
 .xs .fx{position:sticky;z-index:2}.xs th.fx{z-index:4}
@@ -262,7 +269,7 @@ td.i-check .v small{font-weight:600;color:var(--text)}
 #menu .mr{display:flex;gap:6px;margin-top:8px}
 #menu .mr button{border:1px solid var(--line);text-align:center;font-size:13px;height:34px}
 @media(max-width:1240px){
-  #side{top:0;height:100dvh;z-index:30;width:min(456px,100vw);box-shadow:0 0 0 100vmax transparent}#side.on{box-shadow:0 0 0 100vmax var(--scrim)}
+  #side{top:0;right:0;border-radius:0;height:100dvh;z-index:30;width:min(456px,100vw);box-shadow:0 0 0 100vmax transparent}#side.on{box-shadow:0 0 0 100vmax var(--scrim)}
   .wrap.has-side .sheet::after{display:none}
   #top{padding:0 20px;gap:18px}
   main{padding:24px 20px 48px}
@@ -272,7 +279,6 @@ td.i-check .v small{font-weight:600;color:var(--text)}
   nav{order:3;width:100%;height:42px}
   .find{order:4;flex-basis:100%;max-width:none;margin:8px 0 10px}
   .find svg{top:14px}.find .field{height:44px;font-size:16px}
-  nav a{padding:0 10px}
   main{padding:16px 16px 40px}
   .head,.blk{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
   .kpi{gap:0 13px}.kpi>*{height:44px;font-size:13px;gap:4px}
@@ -290,7 +296,7 @@ td.i-check .v small{font-weight:600;color:var(--text)}
   .sec,.sh{padding-left:16px;padding-right:16px}
   .seg button{height:38px}
   .ph .r .btn{height:44px}
-  .iss{grid-template-columns:minmax(0,1fr)}.ic+.ic{border-left:0;border-top:1px solid var(--line)}.ic ul{height:auto;max-height:176px}.ic li button{height:44px;line-height:44px}
+  .iss{grid-template-columns:minmax(0,1fr);gap:12px}.card{padding:16px 12px 12px;margin:0}.ic ul{height:auto;max-height:176px}.ic li button{height:44px;line-height:44px}
   .bar2 .tools{margin:0;order:0;width:100%}.bar2 .tools .field{flex:1}.bar2 .tools .btn{height:40px;padding:0 12px}
   .sheet{max-height:calc(100dvh - 24px)}
   .xs .fx-project,.xs th.gh.fx{position:static}.xs th.gh.fx{position:sticky;left:auto;z-index:3}.xs th.fx-project{position:sticky;left:auto;z-index:3}
@@ -329,7 +335,7 @@ dialog[open],dialog[open]::backdrop{opacity:1;transform:none}
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=0125f885"></script>
+<script src="store.js?v=335e1d61"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
@@ -568,7 +574,7 @@ function sheetCols() {
   });
   return out;
 }
-const W = {project:180, vendor:110, name:230, pm:62, start:88, end:88, note:66}, colW = (k, note) => k === 'note' && note ? 280 : W[k] || (k.endsWith('.date') ? 88 : /bond$/.test(k) ? 80 : k.startsWith('s.') ? 68 : 64);
+const W = {project:180, vendor:110, name:206, pm:62, start:88, end:88, note:66}, colW = (k, note) => k === 'note' && note ? 280 : W[k] || (k.endsWith('.date') ? 88 : /bond$/.test(k) ? 80 : k.startsWith('s.') ? 68 : 64);
 const iso = d => esc(d || '');
 /* 표의 칸 하나. 엑셀에 적힌 글자를 그대로 보이고, 이유는 칸 안에 글로 적는다 */
 function cell(k, x) {
@@ -610,8 +616,8 @@ function listHTML() {
   const base = filtered(), gs = groups(), n = gs.flat().length, pms = [...new Set(rows.map(r => r.pm).filter(Boolean))].sort();
   const sts = [['all','전체 상태'], ...ISS.map(g => [g[0], g[1]]), ['going','체결 진행'], ['signed','체결 완료'], ['hold','홀딩']];
   return `${rows.length ? issHTML(base) : ''}
-<div class="bar2" data-k="bar"><h1>매출 계약별 매입 계약</h1><span class="cnt">매출 계약 ${gs.length}건 · 매입 계약 ${n}건</span><div class="tools">${S.st === 'check' && base.some(x => x.i.confirm) ? `<button class="btn" data-act="allpaid">일괄 ${K.pay} 완료</button>` : ''}<select class="field" id="st" aria-label="상태" data-v="${S.st}">${sts.map(([k, t]) => opt(k, `${t} ${base.filter(x => matchSt(x, k)).length}`, S.st)).join('')}</select><select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select><button class="btn" data-act="new">계약 추가</button></div></div>
-<div data-k="tbl">${n ? sheetHTML(gs) : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가 또는 엑셀 업로드로 시작하세요.'}</p>`}</div>`;
+<section class="card" data-k="card"><div class="bar2" data-k="bar"><h1>매출 계약별 매입 계약</h1><span class="cnt">매출 계약 ${gs.length}건 · 매입 계약 ${n}건</span><div class="tools">${S.st === 'check' && base.some(x => x.i.confirm) ? `<button class="btn" data-act="allpaid">일괄 ${K.pay} 완료</button>` : ''}<select class="field" id="st" aria-label="상태" data-v="${S.st}">${sts.map(([k, t]) => opt(k, `${t} ${base.filter(x => matchSt(x, k)).length}`, S.st)).join('')}</select><select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select><button class="btn" data-act="new">계약 추가</button></div></div>
+<div data-k="tbl">${n ? sheetHTML(gs) : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가 또는 엑셀 업로드로 시작하세요.'}</p>`}</div></section>`;
 }
 
 /* ── 화면: 지급 일정 ── */
@@ -634,9 +640,9 @@ function schedHTML() {
 <td data-l=""><button class="nm">${esc(c.vendor || '업체 미정')}</button><div>${esc(c.name)}</div></td><td class="nw" data-l="구분">${payName(c, p)}</td><td class="nw" data-l="금액"><input class="field cell" data-f="p.amount" ${at} data-v="${won(p.amount)}" inputmode="numeric" placeholder="금액 입력" aria-label="${esc(c.vendor)} ${payName(c, p)} 금액(원)"></td>
 <td data-l="준비"><div><span class="tag ${s.t && 't-' + s.t}">${s.s}</span><div class="steps cks">${K.pays[p.type].checks.map(([k, n]) => `<button class="${cls(p.checks[k] || '')}" data-act="menu" ${at} data-check="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(p.checks[k])}" title="${n}: ${markName(p.checks[k])}">${n}<b>${markName(p.checks[k])}</b></button>`).join('')}</div></div></td>
 <td data-l=""><button class="btn sm" data-act="paid" data-id="${esc(c.id)}" data-pay="${esc(p.id)}">${p.paid ? '완료 취소' : K.pay + ' 완료'}</button></td></tr>`; }).join('')).join('');
-  return `<div class="ph" data-k="ph-sch"><h1>${K.pay} 일정</h1><div class="r"><button class="btn" data-act="showpaid" aria-pressed="${S.paid}">${K.pay} 완료 ${all.filter(x => x.p.paid).length}건 ${S.paid ? '숨기기' : '보기'}</button></div></div>
+  return `<section class="card sc" data-k="card"><div class="ph" data-k="ph-sch"><h1>${K.pay} 일정</h1><div class="r"><button class="btn" data-act="showpaid" aria-pressed="${S.paid}">${K.pay} 완료 ${all.filter(x => x.p.paid).length}건 ${S.paid ? '숨기기' : '보기'}</button></div></div>
 <div class="head" data-k="kpi4"><div class="kpi">${kp.map(([n, a], j) => `<div><span>${n}</span><b class="${!j && a.length ? 't-bad' : ''}">${a.length}</b>${amt(a) ? `<span class="amt">${amt(a)}</span>` : ''}</div>`).join('')}</div></div>
-<div class="blk" data-k="stbl">${body ? `<table class="tcard"><thead><tr><th>예정일</th><th>업체 · 계약명</th><th>구분</th><th>금액</th><th>준비 상태</th><th></th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${S.q.trim() ? `'${esc(S.q.trim())}' 검색 결과가 없습니다.` : `표시할 ${K.pay} 건이 없습니다.`}</p>`}</div>`;
+<div class="blk" data-k="stbl">${body ? `<table class="tcard"><thead><tr><th>예정일</th><th>업체 · 계약명</th><th>구분</th><th>금액</th><th>준비 상태</th><th></th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${S.q.trim() ? `'${esc(S.q.trim())}' 검색 결과가 없습니다.` : `표시할 ${K.pay} 건이 없습니다.`}</p>`}</div></section>`;
 }
 
 /* ── 편집 패널 ── */
@@ -715,7 +721,7 @@ function scrollEase(el, x, y) {
 function show(id, at, mark) {
   const sh = $('sheet'), row = sh?.querySelector(`tr[data-id="${CSS.escape(id)}"]`); if (!row) return;
   const td = (at && row.querySelector(`td[data-k="${at}"]`)) || row.querySelector('td[data-k=name]'), fx = [...sh.querySelectorAll('thead tr:last-child .fx')].filter(e => getComputedStyle(e).position === 'sticky' && getComputedStyle(e).left !== 'auto').reduce((n, e) => n + e.offsetWidth, 0);
-  const vw = sh.clientWidth - (S.sel && innerWidth > 1240 ? 456 : 0), hh = sh.querySelector('thead').offsetHeight, fixed = td.classList.contains('fx');
+  const vw = sh.clientWidth - (S.sel && innerWidth > 1240 ? 448 : 0), hh = sh.querySelector('thead').offsetHeight, fixed = td.classList.contains('fx');
   const x = fixed ? 0 : td.offsetLeft - fx - Math.max(0, (vw - fx - td.offsetWidth) / 2), y = row.offsetTop - hh - Math.max(0, (sh.clientHeight - hh - row.offsetHeight) / 2);
   const top = sh.getBoundingClientRect().top + scrollY - $('top').offsetHeight - 64;
   if (mark && top > scrollY) scrollEase(window, null, top);
@@ -777,8 +783,8 @@ function isGray(f) {
 const lines = (t, w) => String(t || '').split('\n').reduce((n, l) => n + Math.max(1, Math.ceil([...l].reduce((s, ch) => s + (ch.charCodeAt(0) > 255 ? 1.75 : 1), 0) / (w || 12))), 0);
 const rowLines = (c, cols, w) => Math.max(...['name','note'].map(k => cols.includes(k) ? lines(c[k], w(cols.indexOf(k))) : 1));
 /* 엑셀 → {list, form, warns} */
-async function readBook(buf) {
-  const E = await lib(), wb = new E.Workbook(); await wb.xlsx.load(buf);
+async function readBook(buf, made) {
+  const E = await lib(), wb = made || new E.Workbook(); if (!made) await wb.xlsx.load(buf);
   let ws, hr = 0;
   for (const s of wb.worksheets) { for (let r = 1; r <= Math.min(10, s.rowCount) && !hr; r++) { const t = []; s.getRow(r).eachCell(c => t.push(squash(xText(c.value)))); if (t.includes('업체명') && t.includes('계약명')) { ws = s; hr = r; } } if (hr) break; }
   if (!ws) throw {msg:"'업체명'과 '계약명' 제목이 있는 줄을 찾지 못했습니다."};
@@ -828,7 +834,7 @@ async function readBook(buf) {
 function mergeRow(old, x, groups) {
   const c = old ? bare(old) : {kind:KIND, amount:null, steps:{}, pays:[], hold:false, createdAt:new Date().toISOString()};
   const hadHold = /홀딩/.test(old?.note || ''), hasHold = /홀딩/.test(x.note);
-  Object.assign(c, {projectId:c.project === x.project && c.projectId || projectId(x.project), project:x.project, vendor:x.vendor, name:x.name, pm:x.pm, start:x.start, end:x.end, note:x.note, order:x.order, fmt:x.fmt, mergeVendor:x.mergeVendor, gray:x.gray, steps:{...c.steps, ...x.steps}, hold:hasHold || (hadHold ? false : !!c.hold)});
+  Object.assign(c, {projectId:c.project === x.project && c.projectId || projectId(x.project), project:x.project, vendor:x.vendor, name:x.name, pm:x.pm, start:x.start, end:x.end, note:x.note, order:x.order, ...(x.fmt ? {fmt:x.fmt} : {}), mergeVendor:x.mergeVendor, gray:x.gray, steps:{...c.steps, ...x.steps}, hold:hasHold || (hadHold ? false : !!c.hold)});
   c.none = [...new Set([...(c.none || []).filter(t => !groups.includes(t)), ...x.none])];
   for (const t of groups) {
     const cur = c.pays.find(p => p.type === t), nx = x.pay[t];
@@ -878,25 +884,59 @@ async function bulk(ops, msg, before) {
   if (bad) { net(`${bad}건을 저장하지 못했습니다. 연결 상태를 확인한 뒤 다시 시도해 주세요.`); toast('일부를 저장하지 못했습니다', !before); } else toast(msg, !before);
 }
 let last = null;
+/* 업로드 창: 파일을 고르거나, 엑셀에 열어 둔 표를 복사해 붙여넣는다. bad 는 직전 실패 이유 */
+function upDlg(bad) {
+  const d = $('dlg'); d.className = ''; d.innerHTML = `<h2>엑셀 업로드</h2>${bad ? `<p class="t-bad">${esc(bad)}</p>` : '<p>바뀌는 내용을 먼저 확인한 뒤 반영합니다.</p>'}
+<div class="way"><div><b>파일로 올리기</b><span>파일을 이 화면에 끌어다 놓아도 됩니다. 마지막으로 저장한 내용이 올라갑니다.</span></div><button class="btn solid" data-act="pickfile">파일 선택</button></div>
+<div class="way"><div><b>엑셀에서 열어 둔 표 붙여넣기</b><span>엑셀에서 <kbd>Ctrl+A</kbd>로 전체를 선택해 <kbd>Ctrl+C</kbd>로 복사한 뒤, 이 화면에서 <kbd>Ctrl+V</kbd>를 누르세요. 저장하지 않은 내용도 올라갑니다.</span></div></div>
+<div class="btns"><button class="btn" data-act="dlgx">닫기</button></div>`;
+  if (!d.open) d.showModal();
+}
+/* 엑셀이 클립보드에 넣는 HTML 표 → 통합 문서. 병합과 회색 칸(해당없음)을 그대로 옮긴다 */
+async function pasted(html) {
+  const doc = new DOMParser().parseFromString(html, 'text/html'), t = [...doc.querySelectorAll('table')].sort((a, b) => b.rows.length - a.rows.length)[0]; if (!t) throw {msg:'복사한 내용에 표가 없습니다.'};
+  const E = await lib(), wb = new E.Workbook(), ws = wb.addWorksheet('붙여넣기'), css = [...doc.querySelectorAll('style')].map(s => s.textContent).join('\n'), bg = {}, used = new Set();
+  const color = v => { const m = /background(?:-color)?\s*:\s*([^;}"]+)/i.exec(v || ''); return m ? m[1].trim() : ''; };
+  for (const m of css.matchAll(/\.([\w-]+)\s*\{([^}]*)\}/g)) { const c = color(m[2]); if (c) bg[m[1]] = c; }
+  const argb = c => { const h = /^#([0-9a-f]{6})$/i.exec(c), s = /^#([0-9a-f]{3})$/i.exec(c), r = /^rgb\((\d+)\D+(\d+)\D+(\d+)/i.exec(c), w = {silver:'C0C0C0', gray:'808080', grey:'808080', lightgrey:'D3D3D3', lightgray:'D3D3D3'}[c.toLowerCase()]; return h ? 'FF' + h[1].toUpperCase() : s ? 'FF' + [...s[1]].map(x => x + x).join('').toUpperCase() : r ? 'FF' + r.slice(1, 4).map(x => (+x).toString(16).padStart(2, '0')).join('').toUpperCase() : w ? 'FF' + w : ''; };
+  const text = td => { const c = td.cloneNode(true), nl = '\u0001'; c.querySelectorAll('br').forEach(b => b.replaceWith(nl)); return c.textContent.replace(/[\s\u00a0]+/g, ' ').replace(/ ?\u0001 ?/g, '\n').trim(); };
+  [...t.rows].forEach((tr, i) => { let j = 0; for (const td of tr.cells) {
+    while (used.has(i + ',' + j)) j++; const rs = td.rowSpan || 1, cs = td.colSpan || 1; for (let a = 0; a < rs; a++) for (let b = 0; b < cs; b++) used.add((i + a) + ',' + (j + b));
+    const c = ws.getCell(i + 1, j + 1), v = text(td), f = argb(color(td.getAttribute('style')) || td.getAttribute('bgcolor') || [...td.classList].map(k => bg[k]).find(Boolean) || '');
+    if (v) c.value = v; if (rs * cs > 1 && cs < 200) ws.mergeCells(i + 1, j + 1, i + rs, j + cs);
+    if (f) for (let b = 0; b < Math.min(cs, 60); b++) ws.getCell(i + 1, j + 1 + b).fill = {type:'pattern', pattern:'solid', fgColor:{argb:f}};
+    j += cs; } });
+  return wb;
+}
+async function paste(html) {
+  if (!db || !ready) return; toast('붙여넣은 표를 읽는 중입니다'); let r;
+  try { r = await readBook(null, await pasted(html)); } catch (e) { $('toast').hidden = true; return upDlg((e?.msg || '붙여넣은 표를 읽지 못했습니다.') + ' 제목 줄까지 포함해 다시 복사해 주세요.'); }
+  r.list.forEach(x => { delete x.fmt; }); review(r, '붙여넣은 엑셀 표', false);
+}
 async function upload(file) {
   if (!file) return; if (!db || !ready) return toast('저장소에 연결된 뒤 올릴 수 있습니다');
   if (!/\.xls[xm]$/i.test(file.name)) return toast('.xlsx 파일만 올릴 수 있습니다');
   toast('엑셀을 읽는 중입니다'); let r;
-  try { r = await readBook(await file.arrayBuffer()); } catch (e) { return ask('엑셀을 읽지 못했습니다', (e?.msg || '파일이 손상됐거나 암호가 걸려 있을 수 있습니다.') + ' 대시보드 내용은 바뀌지 않았습니다.', '확인', () => {}); }
+  let buf; try { buf = await file.arrayBuffer(); } catch { $('toast').hidden = true; return upDlg('다른 프로그램이 파일을 잠그고 있어 읽지 못했습니다. 아래의 붙여넣기 방법을 이용해 주세요.'); }
+  try { r = await readBook(buf); } catch (e) { return ask('엑셀을 읽지 못했습니다', (e?.msg || '파일이 손상됐거나 암호가 걸려 있을 수 있습니다.') + ' 대시보드 내용은 바뀌지 않았습니다.', '확인', () => {}); }
+  review(r, file.name, true);
+}
+/* 바뀌는 내용을 보여 주고, 고른 것만 반영한다 */
+function review(r, title, keepForm) {
   const p = plan(r.list, r.groups), nm = c => `${esc(c.vendor || '업체 미정')} · ${esc(c.name)}`, sec = (t, a, f) => a.length ? `<h3>${t} ${a.length}건</h3>${a.map(f).join('')}` : '';
   $('toast').hidden = true; const d = $('dlg'); d.className = 'wide';
-  d.innerHTML = `<h2>${esc(file.name)}</h2><p>계약 ${r.list.length}건을 읽었습니다. ${p.chg.length + p.add.length + p.gone.length ? `체크한 항목만 반영됩니다. 그대로인 계약은 ${p.same.length}건입니다.` : '대시보드와 내용이 같습니다.'}</p>
+  d.innerHTML = `<h2>${esc(title)}</h2><p>계약 ${r.list.length}건을 읽었습니다. ${p.chg.length + p.add.length + p.gone.length ? `체크한 항목만 반영됩니다. 그대로인 계약은 ${p.same.length}건입니다.` : '대시보드와 내용이 같습니다.'}</p>
 ${p.chg.length + p.add.length + p.gone.length + r.warns.length ? `<div class="imp">${r.warns.map(w => `<div class="warn">${esc(w)}</div>`).join('')}
 ${sec('바뀌는 계약', p.chg, (x, i) => `<label><input type="checkbox" data-g="chg" data-i="${i}" checked><span>${nm(x.set)}${x.d.map(([k, a, b]) => `<small>${esc(k)}: ${esc(a)} → <b>${esc(b)}</b></small>`).join('')}</span></label>`)}
 ${sec('새로 추가되는 계약', p.add, (x, i) => `<label><input type="checkbox" data-g="add" data-i="${i}" checked><span>${nm(x.set)}<small>${esc(x.set.project)}</small></span></label>`)}
 ${sec('엑셀에 없는 계약', p.gone, (c, i) => `<label><input type="checkbox" data-g="gone" data-i="${i}"><span>${nm(c)}<small>체크하면 대시보드에서 삭제합니다. 그대로 두면 남겨 둡니다.</small></span></label>`)}</div>` : ''}
 <div class="btns"><button class="btn" data-act="dlgx">취소</button><button class="btn solid" id="dok">반영하기</button></div>`;
-  d.showModal();
+  if (!d.open) d.showModal();
   $('dok').onclick = async () => {
     const on = g => [...d.querySelectorAll(`[data-g=${g}]`)].filter(e => e.checked).map(e => p[g][+e.dataset.i]);
     const ops = [...on('chg'), ...on('add'), ...p.same.filter(x => x.silent)].map(({id, set}) => ({id, set})), del = on('gone').map(c => ({id:c.id, set:null})), n = on('chg').length + on('add').length + del.length;
-    d.close(); form = r.form; send('form', () => db.doc('templates/' + KIND).set({json:JSON.stringify(r.form), updatedAt:new Date().toISOString()}));
-    Object.assign(S, {st:'all', q:''}); toast('반영하는 중입니다'); await bulk([...ops, ...del], n ? `${n}건을 반영했습니다` : '양식을 저장했습니다');
+    d.close(); if (keepForm) { form = r.form; send('form', () => db.doc('templates/' + KIND).set({json:JSON.stringify(r.form), updatedAt:new Date().toISOString()})); }
+    Object.assign(S, {st:'all', q:''}); toast('반영하는 중입니다'); await bulk([...ops, ...del], n ? `${n}건을 반영했습니다` : '바뀐 내용이 없습니다');
   };
 }
 /* 저장해 둔 양식으로 엑셀 만들기 */
@@ -994,8 +1034,8 @@ ${f === 'project' ? '<p>이 사업에 속한 매입 계약에 모두 적용됩�
   del: () => { const c = get(S.sel); ask('이 계약을 삭제할까요?', `${c.vendor} · ${c.name}`, '삭제', () => {
     const d = bare(c); rows = rows.filter(r => r.id !== c.id); undo = () => { rows.push(norm(c.id, d)); render(); send(c.id, () => db.doc('contracts/' + c.id).set(d)); toast('계약을 복구했습니다'); };
     S.sel = null; render(); send(c.id, () => db.doc('contracts/' + c.id).delete().then(() => toast('계약을 삭제했습니다', true))); }); },
-  tone: () => { const l = document.documentElement.dataset.tone !== 'light'; tone(l); try { localStorage.setItem('pc-tone', l ? 'light' : 'dark'); } catch {} },
-  up: () => db && ready ? $('file').click() : toast('저장소에 연결된 뒤 올릴 수 있습니다'),
+  tone: () => { const l = document.documentElement.dataset.tone !== 'light'; tone(l); try { localStorage.setItem('pc-tone2', l ? 'light' : 'dark'); } catch {} },
+  up: () => db && ready ? upDlg() : toast('저장소에 연결된 뒤 올릴 수 있습니다'), pickfile: () => $('file').click(),
   jump: b => { const {id, at} = b.dataset; if (!visible().some(x => x.c.id === id)) { S.st = 'all'; render(); } show(id, at, true); },
   allpaid: () => {
     const t = filtered().filter(x => x.i.confirm).map(x => x.c);
@@ -1080,13 +1120,17 @@ $('file').addEventListener('change', e => { const f = e.target.files[0]; e.targe
 const hasFile = e => [...(e.dataTransfer?.types || [])].includes('Files');
 addEventListener('dragover', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.add('drop'); } });
 addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classList.remove('drop'); });
-addEventListener('drop', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.remove('drop'); if (!$('dlg').open) upload(e.dataTransfer.files[0]); } });
+addEventListener('drop', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.remove('drop'); upload(e.dataTransfer.files[0]); } });
+addEventListener('paste', e => {
+  if (e.target.closest?.('input,textarea')) return; const h = e.clipboardData?.getData('text/html') || '';
+  if (/<table/i.test(h)) { e.preventDefault(); paste(h); } else if ($('dlg').open && $('dlg').querySelector('.way')) upDlg('복사한 엑셀 표가 없습니다. 엑셀에서 표를 다시 복사해 주세요.');
+});
 document.addEventListener('focusout', () => setTimeout(render, 0));
 const route = () => { S.view = location.hash === '#schedule' ? 'schedule' : 'list'; render(); };
 addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 /* ── 시작 ── */
-try { tone(localStorage.getItem('pc-tone') !== 'dark'); } catch { tone(true); }
+try { tone(localStorage.getItem('pc-tone2') !== 'dark'); } catch { tone(true); }
 try { const v = JSON.parse(localStorage.getItem('pc-view') || '{}'); if (typeof v.pm === 'string') S.pm = v.pm; } catch {}
 S.view = location.hash === '#schedule' ? 'schedule' : 'list';
 const hot = window.claude?.hot;
