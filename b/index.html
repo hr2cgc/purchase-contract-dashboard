@@ -220,7 +220,10 @@ main{padding:0 24px 24px}#hd{display:flex;align-items:stretch;gap:22px;height:va
 .bt .ok{color:var(--sub)}.bt .no{font-weight:650}.bt .gg{position:relative;padding-right:36px}.bt .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(64px,1fr))}.bt .g>button{padding:0;text-align:center;font-size:13px;border-right:1px solid var(--line)}.bt td>button.add{position:absolute;right:0;top:0;width:36px;padding:0;text-align:center;font-size:13px}
 .bt tr.sel>td:not(.pj),.bt tr.sel>td:not(.pj)>button{background:var(--on)}
 @media(max-width:1700px){.bt{font-size:13.5px}.bt th,.bt td>button{padding-left:8px;padding-right:8px}.bt .pr button:first-child{padding-left:8px}}
-@media(max-width:1240px){main{overflow-x:auto}.bt th{position:static}}
+/* 좁은 창: PM과 계약 기간은 접고(업체를 누르면 보인다) 옆으로 넘기지 않아도 지급까지 보이게 한다 */
+@media(max-width:1240px){.bt{min-width:0;font-size:13px}.bt .h0{display:none}.bt .w1{width:150px!important}.bt .w2{width:98px!important}.bt .w4{width:186px!important}.bt .w7{width:86px!important}.bt .w8{width:97px!important}.bt th{padding:0 7px}.bt td>button{padding-left:7px;padding-right:7px}.bt .g{grid-template-columns:repeat(auto-fit,minmax(80px,1fr))}.bt .g>button{font-size:12.5px;height:calc(var(--h) - 1px)}}
+@media(max-width:1180px){.bt th{position:static}}
+@media(max-width:860px){main{overflow-x:auto}.bt{min-width:840px}}
 main{padding-bottom:4px}
 </style>
 </head>
@@ -236,7 +239,7 @@ main{padding-bottom:4px}
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=e8d51646"></script>
+<script src="store.js?v=1ebc6355"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
@@ -529,7 +532,7 @@ const SHORT = {approval:'품의', send:'송부', receive:'회수', bond:'보증'
 /* 한 줄에 계약 하나. 정상은 옅게, 지연과 임박만 칠한다 */
 function listHTML() {
   headPM(); const a = filtered(), gs = groups(), n = gs.flat().length; draw($('hd'), filters(a)); if (!n) return nothing();
-  return `<table class="bt" style="--n:${Math.max(n, 12)}"><colgroup><col style="width:17%"><col style="width:7.4%"><col><col style="width:12.6%"><col style="width:66px"><col style="width:154px"><col style="width:112px"><col style="width:8.2%"><col style="width:8.2%"><col style="width:8.2%"></colgroup><thead><tr><th>매출 계약(사업명)</th><th>매입 업체</th><th>매입 계약명</th><th>지금 할 일</th><th>PM</th><th>계약 기간</th><th>계약 체결</th>${BASE.map(k => `<th>${K.pays[k].name}</th>`).join('')}</tr></thead><tbody>${gs.map(g => g.map((x, j) => lineHTML(x, g, j)).join('')).join('')}</tbody></table>`;
+  return `<table class="bt" style="--n:${Math.max(n, 12)}"><colgroup><col class="w1" style="width:17%"><col class="w2" style="width:7.4%"><col><col class="w4" style="width:12.6%"><col class="h0" style="width:66px"><col class="h0" style="width:154px"><col class="w7" style="width:112px"><col class="w8" style="width:8.2%"><col class="w8" style="width:8.2%"><col class="w8" style="width:8.2%"></colgroup><thead><tr><th>매출 계약(사업명)</th><th>매입 업체</th><th>매입 계약명</th><th>지금 할 일</th><th class="h0">PM</th><th class="h0">계약 기간</th><th>계약 체결</th>${BASE.map(k => `<th>${K.pays[k].name}</th>`).join('')}</tr></thead><tbody>${gs.map(g => g.map((x, j) => lineHTML(x, g, j)).join('')).join('')}</tbody></table>`;
 }
 const schedHTML = () => listHTML();
 function lineHTML(x, g, j) {
@@ -538,7 +541,7 @@ function lineHTML(x, g, j) {
   return `<tr class="fl row${j === g.length - 1 ? ' last' : ''}${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id)}" ${id}>${j ? '' : `<td class="pj${g.length === 1 ? ' o' : ''}" rowspan="${g.length}" data-k="project"><button data-act="edit" ${id} data-f="project">${esc(c.project || '사업명 없음')}</button></td>`}
 <td data-k="name"><button data-act="open" ${id}><b>${esc(c.vendor || '업체 미정')}</b></button></td><td data-k="nm"><button data-act="open" ${id}>${esc(c.name)}</button></td>
 <td data-k="todo">${y ? `<button class="td ${y.k}" ${goA(c, y)}><span>${esc(tName(y))}</span><span>${tDue(y)}${ys.length > 1 ? ` 외 ${ys.length - 1}건` : ''}</span></button>` : `<button data-act="open" ${id} aria-label="할 일 없음">${c.hold ? '보류' : ''}</button>`}</td>
-<td data-k="pm"><button data-act="edit" ${id} data-f="pm">${esc(c.pm)}</button></td><td data-k="term"><div class="pr"><button data-act="edit" ${id} data-f="start" aria-label="계약 시작일">${sd(c.start)}</button><button data-act="edit" ${id} data-f="end" aria-label="계약 종료일">${c.start || c.end ? '~ ' : ''}${sd(c.end)}</button></div></td>
+<td class="h0" data-k="pm"><button data-act="edit" ${id} data-f="pm">${esc(c.pm)}</button></td><td class="h0" data-k="term"><div class="pr"><button data-act="edit" ${id} data-f="start" aria-label="계약 시작일">${sd(c.start)}</button><button data-act="edit" ${id} data-f="end" aria-label="계약 종료일">${c.start || c.end ? '~ ' : ''}${sd(c.end)}</button></div></td>
 <td data-k="sg" class="${all ? 'x0' : ''}"><button class="${una.length ? 'no' : 'ok'}" data-act="steps" ${id} aria-haspopup="dialog">${sg}</button></td>${cellsHTML(x, t)}</tr>`;
 }
 function cellsHTML({c, iss}, t) {
