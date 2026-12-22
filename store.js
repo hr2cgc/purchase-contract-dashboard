@@ -28,6 +28,17 @@
   }};
   window.claude = {use: async n => { if (n === 'downloads') return downloads; if (n !== 'db') return null; await load; return db; }};
 
+  /* 새 버전이 올라오면 새로고침 없이도 최신 화면으로 바꾼다 (입력하거나 대화상자를 연 동안에는 기다림) */
+  const VER = document.currentScript.src.split('v=')[1];
+  async function latest() {
+    try {
+      const v = (await (await fetch('version.json?t=' + Date.now(), {cache:'no-store'})).json()).v;
+      if (v === VER || location.search === '?v=' + v || document.querySelector('dialog[open]') || /INPUT|TEXTAREA/.test(document.activeElement?.tagName)) return;
+      location.replace('?v=' + v + location.hash);
+    } catch {}
+  }
+  latest(); document.addEventListener('visibilitychange', () => { if (!document.hidden) latest(); }); setInterval(latest, 120000);
+
   /* 어디에 저장되는지 늘 보이는 안내 줄 */
   const when = s => { const d = new Date(s), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
   function bar() {
