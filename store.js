@@ -12,7 +12,29 @@
   const one = (c, id) => ({id, exists:id in cur()[c], data:() => copy(cur()[c][id])});
   const fire = () => { subs.forEach(f => f()); bar(); };
   const write = (c, fn) => { const old = mine; mine = copy(cur()); fn(mine[c]); try { put(); } catch (e) { mine = old; fire(); throw e; } fire(); };
-  const load = fetch('data.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { shared = d; mine = read(); if (mine && (!mine.contracts || !mine.templates)) mine = null; bar(); });
+  const load = fetch('data.json', {cache:'no-cache'}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { shared = d; mine = read(); if (mine && (!mine.contracts || !mine.templates)) mine = null; try { join(); } catch {} bar(); });
+  /* 시안에서 따로 저장했던 내용을 한 번 합친다. 한쪽에서만 고친 계약은 그 값을, 양쪽 값이 다르면 물어본다. 원본은 백업 키에 남긴다 */
+  const OLD = 'purchase-contracts:draft';
+  function join() {
+    const raw = localStorage.getItem(OLD); if (!raw) return; const d = JSON.parse(raw), bk = () => { localStorage.setItem(OLD + '-backup', raw); };
+    if (d && d.ask) return askJoin(d.ask);
+    if (!d || !d.contracts) return localStorage.removeItem(OLD);
+    bk(); if (!mine) { mine = d; localStorage.setItem(KEY, JSON.stringify(mine)); return localStorage.removeItem(OLD); }
+    localStorage.setItem(KEY + '-backup', JSON.stringify(mine));
+    const sort = v => v && typeof v === 'object' ? Array.isArray(v) ? v.map(sort) : Object.fromEntries(Object.keys(v).sort().map(k => [k, sort(v[k])])) : v, sig = c => c ? JSON.stringify(sort({...c, updatedAt:0, fmt:0})) : '';
+    const a = mine.contracts, b = d.contracts, s = shared.contracts, out = {}, ask = {};
+    for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) { const x = sig(a[id]), y = sig(b[id]), z = sig(s[id]); if (x === y || y === z) { if (a[id]) out[id] = a[id]; } else if (x === z) { if (b[id]) out[id] = b[id]; } else { if (a[id]) out[id] = a[id]; ask[id] = b[id] || null; } }
+    mine = {...mine, contracts:out}; if (JSON.stringify(mine.templates) === JSON.stringify(shared.templates)) mine.templates = d.templates; put();
+    if (Object.keys(ask).length) { localStorage.setItem(OLD, JSON.stringify({ask})); askJoin(ask); } else localStorage.removeItem(OLD);
+  }
+  function askJoin(ask) {
+    setTimeout(() => {
+      const d = document.getElementById('dlg'), ids = Object.keys(ask), txt = v => { const e = document.createElement('span'); e.textContent = v; return e.innerHTML; }, F = {project:'사업명', vendor:'업체명', name:'계약명', pm:'담당 PM', start:'시작일', end:'종료일', steps:'계약 단계', pays:'지급', none:'지급 방식', payNone:'지급 방식', amount:'계약금액', note:'비고', hold:'홀딩'};
+      const diff = id => { const x = cur().contracts[id], y = ask[id]; return !x ? '기존 화면에서 삭제함' : !y ? '시안에서 삭제함' : '다른 항목: ' + [...new Set(Object.keys(F).filter(k => JSON.stringify(x[k] ?? '') !== JSON.stringify(y[k] ?? '')).map(k => F[k]))].join(', '); };
+      d.className = ''; d.innerHTML = `<h2>어느 값을 사용할까요?</h2><p>기존 화면과 시안에서 서로 다르게 고친 계약이 ${ids.length}건 있습니다.</p>${ids.map(id => { const c = cur().contracts[id] || ask[id]; return `<div class="way"><div><b>${txt(c.vendor)} · ${txt(c.name)}</b><span>${diff(id)}</span></div><select class="field" data-j="${txt(id)}" aria-label="사용할 값"><option value="a">기존 화면 값</option><option value="b">시안 값</option></select></div>`; }).join('')}<div class="btns"><button class="btn" data-act="dlgx">나중에</button><button class="btn solid" id="dok">적용</button></div>`;
+      if (!d.open) d.showModal(); document.getElementById('dok').onclick = () => { const b = [...d.querySelectorAll('[data-j]')].filter(e => e.value === 'b').map(e => e.dataset.j); d.close(); if (b.length) write('contracts', x => b.forEach(id => { ask[id] ? x[id] = copy(ask[id]) : delete x[id]; })); localStorage.removeItem(OLD); };
+    }, 600);
+  }
   const db = {
     collection: c => { const q = {where:() => q, limit:() => q, onSnapshot:f => { const g = () => f(snap(c)); subs.push(g); g(); }}; return q; },
     doc: path => { const [c, id] = path.split('/'); return {
