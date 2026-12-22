@@ -3,20 +3,20 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>매입 계약 진행 현황</title>
+<title>계약 진행 현황</title>
 <meta name="robots" content="noindex,nofollow">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 디자인 규칙: '로봇운행 적합지역 분석' v2 (바탕/패널/상태색/60px 상단 바/가장자리 패널) */
 /* 색은 하나뿐: --bad = 문제, 기한 경과. 나머지는 글자 농도와 굵기로만 구분한다 */
 :root{color-scheme:dark;
-  --bg:#121315;--panel:#121315;--pop:#1C1D20;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.075);
-  --text:#ECECEA;--muted:#A3A4A6;--dim:#85868A;--bad:#F0806A;--accent:var(--text);
+  --bg:#121315;--panel:#121315;--pop:#1C1D20;--line:rgba(255,255,255,.2);--line2:rgba(255,255,255,.075);
+  --text:#F4F4F2;--muted:#D2D3D5;--dim:#BDBEC1;--bad:#FF9A86;--accent:var(--text);
   --chip:rgba(255,255,255,.05);--hover:rgba(255,255,255,.04);--on:rgba(255,255,255,.085);--scrim:rgba(0,0,0,.6);
-  --ease:cubic-bezier(.22,.7,.2,1);--dur:.36s}
+  --ease:cubic-bezier(.32,.04,.08,1)}
 :root[data-tone=light]{color-scheme:light;
   --bg:#fff;--panel:#fff;--pop:#fff;--line:rgba(17,18,20,.18);--line2:rgba(17,18,20,.09);
-  --text:#17181A;--muted:#5B5D61;--dim:#717378;--bad:#BE3A22;
+  --text:#121315;--muted:#33353A;--dim:#45474C;--bad:#961F0A;
   --chip:rgba(17,18,20,.04);--hover:rgba(17,18,20,.035);--on:rgba(17,18,20,.075);--scrim:rgba(17,18,20,.4)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
@@ -39,7 +39,7 @@ nav a{display:flex;align-items:center;padding:0 14px;color:var(--muted);text-dec
 nav a:hover{color:var(--text)}
 nav a[aria-current]{color:var(--text);font-weight:700;border-bottom-color:var(--text)}
 .topr{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
-.btn{height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;line-height:1;height:36px;padding:0 14px;border-radius:4px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
 .btn:hover{border-color:var(--muted)}
 .btn.solid{background:var(--text);border-color:var(--text);color:var(--bg)}
 .btn.solid:hover{opacity:.88}
@@ -49,7 +49,8 @@ nav a[aria-current]{color:var(--text);font-weight:700;border-bottom-color:var(--
 .btn.danger{color:var(--bad)}
 
 .wrap{display:flex;align-items:flex-start}
-main{flex:1;padding:30px 32px 56px}
+main{flex:1;padding:24px 32px 32px}
+@media(min-width:1241px){.has-side.sch main{padding-right:488px}}
 .ph{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;min-height:48px}
 .ph h1{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .ph p{color:var(--muted);margin-top:4px}
@@ -61,7 +62,7 @@ main{flex:1;padding:30px 32px 56px}
 .ck{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;cursor:pointer}
 .ck input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--text)}
 .ck small{display:block;font-size:13px;color:var(--muted)}
-.imp{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:8px}
+.imp{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:4px}
 .imp h3{font-size:14px;padding:12px 14px 6px;position:sticky;top:0;background:var(--pop)}
 .imp label{display:grid;grid-template-columns:18px minmax(0,1fr);gap:10px;padding:8px 14px;border-top:1px solid var(--line2);cursor:pointer}
 .imp input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--accent)}
@@ -83,7 +84,7 @@ body.drop::after{content:"엑셀 파일을 놓으면 변경 내역을 확인한 
 .tools .field{width:auto;height:36px}
 .tools .view button{padding:0 14px;height:30px;font-size:14px}
 
-.field{width:100%;height:38px;border-radius:8px;background:var(--chip);border:1px solid var(--line);padding:0 12px;outline:0}
+.field{width:100%;height:38px;border-radius:4px;background:var(--chip);border:1px solid var(--line);padding:0 12px;outline:0}
 .field:focus{border-color:var(--text)}
 .field::placeholder{color:var(--dim)}
 textarea.field{height:84px;padding:9px 12px;resize:vertical;display:block}
@@ -122,14 +123,14 @@ tr.grp span{font-weight:400;color:var(--dim);margin-left:8px}
 .todo{display:grid;gap:6px}
 .todo>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
 .todo b{font-weight:500}
-.do{height:28px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:none;font-size:13px;font-weight:500;white-space:nowrap;flex:none;color:var(--muted)}
+.do{height:28px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:none;font-size:13px;font-weight:600;white-space:nowrap;flex:none;color:var(--text)}
 .do:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
 .field.cell{margin-top:-5px;margin-bottom:-2px;height:32px;padding:0 8px;background:none;border-color:transparent;margin-left:-8px;font-size:14px}
 .field.cell:hover{border-color:var(--line);background:var(--chip)}
 .field.cell:focus{border-color:var(--text);background:var(--chip)}
 input[type=date].cell{width:138px}input[data-f="p.amount"].cell{width:124px}
 .cks{margin-top:6px;flex-wrap:wrap}
-#menu{position:fixed;z-index:35;width:168px;padding:6px;border-radius:10px;background:var(--pop);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+#menu{position:fixed;z-index:35;width:168px;padding:6px;border-radius:6px;background:var(--pop);border:1px solid var(--line);box-shadow:0 8px 28px rgba(0,0,0,.35)}
 #menu p{padding:5px 10px 6px;font-size:13px;color:var(--muted)}
 #menu button{display:block;width:100%;height:36px;padding:0 10px;border:0;border-radius:6px;background:none;text-align:left}
 #menu button:hover,#menu button:focus-visible{background:var(--on)}
@@ -141,13 +142,14 @@ input[type=date].cell{width:138px}input[data-f="p.amount"].cell{width:124px}
 .none{padding:48px 24px;text-align:center;color:var(--muted)}
 
 /* 오른쪽 편집 패널 */
-#side{position:sticky;top:61px;width:456px;flex:none;height:calc(100vh - 61px);height:calc(100dvh - 61px);overflow:auto;background:var(--panel);border-left:1px solid var(--line);scrollbar-width:thin}
+#side{position:fixed;right:0;top:61px;z-index:15;width:456px;height:calc(100vh - 61px);height:calc(100dvh - 61px);overflow:auto;background:var(--panel);border-left:1px solid var(--line);scrollbar-width:thin}
 .sh{position:sticky;top:0;z-index:2;background:var(--panel);padding:16px 24px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .sh>div{flex:1}
 .sh h2{font-size:17px;line-height:1.4}
 .sh p{color:var(--muted);font-size:14px}
 .sh .prj{color:var(--dim);font-size:13px;margin-top:2px}
-.x{width:32px;height:32px;flex:none;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted)}
+.topr .x{width:36px;height:36px}
+.x{width:32px;height:32px;flex:none;border-radius:4px;border:1px solid var(--line);background:none;color:var(--muted)}
 .x:hover{color:var(--text)}
 .x svg{display:block;margin:auto}
 .sec{padding:18px 24px;border-bottom:1px solid var(--line2)}
@@ -161,18 +163,18 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .alert li{padding:2px 0}
 .stp{display:grid;grid-template-columns:98px minmax(0,1fr);gap:10px;align-items:center;padding:4px 0}
 .stp>span{font-size:13px;color:var(--muted)}
-.seg{display:flex;padding:2px;border-radius:8px;background:var(--chip);border:1px solid var(--line2)}
+.seg{display:flex;padding:2px;border-radius:4px;background:var(--chip);border:1px solid var(--line2)}
 .seg button{flex:1 1 auto;height:30px;border:0;border-radius:6px;background:none;color:var(--dim);font-size:13px;padding:0 4px;white-space:nowrap}
 .seg button:hover{color:var(--text)}
 .seg button[aria-pressed=true]{background:var(--on);color:var(--text);font-weight:600}
 .seg button.X[aria-pressed=true]{color:var(--bad)}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
-.types button{text-align:left;border:1px solid var(--line2);background:var(--chip);border-radius:8px;padding:9px 12px;font-weight:600;min-height:40px}
+.types button{text-align:left;border:1px solid var(--line2);background:var(--chip);border-radius:4px;padding:9px 12px;font-weight:600;min-height:40px}
 .types button:hover{border-color:var(--line)}
 .types button[aria-pressed=true]{border-color:var(--accent);background:var(--on)}
-.pay{border:1px solid var(--line2);border-radius:8px;margin-bottom:8px}
+.pay{border:1px solid var(--line2);border-radius:4px;margin-bottom:8px}
 .pay.open{border-color:var(--line)}
-.ps{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-radius:8px}
+.ps{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-radius:4px}
 .ps:hover{background:var(--hover)}
 .ps b{display:block}
 .ps .sub{color:var(--muted)}
@@ -187,12 +189,12 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
 .sw[aria-checked=true]::after{left:23px;background:var(--bg)}
 
-dialog{border:1px solid var(--line);border-radius:10px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog{border:1px solid var(--line);border-radius:6px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 dialog::backdrop{background:var(--scrim)}
 dialog h2{font-size:19px;margin-bottom:6px}
 dialog p{color:var(--muted);margin-bottom:16px}
 dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
-#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:10px;background:var(--text);color:var(--bg);font-weight:600;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);z-index:40;display:flex;gap:14px;align-items:center;padding:10px 12px 10px 18px;border-radius:6px;background:var(--text);color:var(--bg);font-weight:600;max-width:calc(100vw - 32px)}
 #toast button{border:0;background:none;text-decoration:underline;font-weight:700;height:32px;white-space:nowrap}
 #store{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 32px;font-size:13px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line2)}
 #store:empty{display:none}#store b{color:var(--text)}
@@ -200,48 +202,68 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 @media(max-width:1000px){#store{padding:8px 16px}}
 #net{padding:9px 32px;color:var(--bad);border-bottom:1px solid var(--line2)}
 
-.gh{display:flex;align-items:center;gap:12px;width:0;min-width:100%}
-.gh>button:first-child{appearance:none;border:0;background:none;padding:0;color:inherit;display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;min-height:28px;white-space:nowrap}
-.gh b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
-tr.grp .off{margin:0}
-.gh span{margin:0!important;flex:none;font-size:14px}
-.gh em{font-style:normal;font-weight:400;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:6px}
-.gh i{align-self:center;flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 5px 0 2px;transition:transform var(--dur) var(--ease)}
-.gh [aria-expanded=true] i{transform:rotate(45deg)}
-.tblc tr.grp>td{padding:0 12px;border-bottom:0}
-.tblc tr.grp .gh{margin-top:18px;min-height:46px;gap:20px;border-bottom:1px solid var(--line)}
-.tblc tr.grp:first-child .gh{margin-top:4px}
-.lines .prj .gh b{font-size:16px;font-weight:700;white-space:normal}
-.prj .gh span{font-weight:400;font-size:13px;color:var(--muted);white-space:nowrap}
-.prj .gh .hot{color:var(--bad);font-weight:600;min-width:76px;text-align:right}
-/* 매출 계약 아래 매입 계약을 잇는 가지선 */
-.lines td.c-ven{position:relative;padding-left:40px}
-.br{position:absolute;left:17px;top:0;bottom:0;width:13px;border-left:1px solid var(--line)}
-.br::after{content:"";position:absolute;left:0;top:22px;width:13px;border-top:1px solid var(--line)}
-.last .br{bottom:auto;height:22px}
-.lines tr.last>td{border-bottom-color:transparent}
-.tblc{container-type:inline-size}
-.lines,.tblc td{font-size:14px}
-.lines .nm{font-size:15px}
-.lines{table-layout:fixed}
-.lines tr.row>td{padding-top:11px;padding-bottom:11px}
-.lines .c-ven{width:178px}.lines .c-pm{width:84px}.lines .c-step{width:132px}
-.by{font-size:13px;color:var(--text);margin-left:8px}.lines .c-p{width:142px}.lines .c-todo{width:264px}.lines .c-due{width:96px}.lines .c-end{width:180px;white-space:nowrap}
-.lines td.c-name{color:var(--muted)}
-td.c-due.soft{color:var(--muted);font-weight:400}
-.c-step,.c-p,.c-due{white-space:nowrap}
-.lines .off,.lines .lk.off{color:var(--dim)}
-.lines .lk{height:21px;max-width:100%}
-.tl{display:flex;align-items:flex-start;gap:8px;margin:-3px 0}
-.tl>span{flex:1;padding-top:3px}
-.more{appearance:none;border:0;background:none;padding:0;font-size:13px;color:var(--dim);margin-left:6px;white-space:nowrap}
-.c-due{font-weight:500}
-.lines .c-end .sub{display:inline;margin-left:8px}
-/* display:none 으로 숨기면 묶음 줄의 colspan 때문에 빈 열이 남아 폭을 0으로 둔다 */
-@container(max-width:1320px){.lines .c-end{width:0!important;padding:0!important;font-size:0;line-height:0;white-space:nowrap;overflow:hidden;visibility:hidden}.lines .c-end *{display:none}}
-@container(max-width:1080px){.lines .c-pm{width:0!important;padding:0!important;font-size:0;line-height:0;white-space:nowrap;overflow:hidden;visibility:hidden}}
+.tcard td{font-size:14px}
+.tcard .btn.sm{border-color:transparent;padding:0 4px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--line)}.tcard .btn.sm:hover{text-decoration-color:var(--text)}
+
+/* 급한 항목 세 묶음: 아래 표와 같은 선과 제목 줄 */
+.iss{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid var(--line);border-radius:4px;margin-bottom:20px;overflow:hidden}
+.ic+.ic{border-left:1px solid var(--line)}
+.ic h2{display:flex;align-items:center;justify-content:space-between;height:38px;padding:0 14px;font-size:15px;font-weight:700;background:var(--l-info);border-bottom:1px solid var(--line)}
+.i-late h2 .n,.i-late .wy{color:var(--bad)}
+.ic>p{font-size:13px;color:var(--muted);padding:9px 14px 3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ic>p.zero{padding-top:12px;color:var(--text)}
+.ic ul{list-style:none;margin:0 0 6px;padding:0;height:162px;overflow:auto;scrollbar-width:thin;position:relative}
+.ic li button{width:100%;height:32px;padding:0 14px;border:0;border-radius:0;background:none;display:grid;grid-template-columns:auto minmax(0,1fr) auto 72px;gap:10px;align-items:baseline;line-height:32px;text-align:left;font-size:14px;white-space:nowrap}
+.ic li button:hover{background:var(--hover)}
+.ic li b{font-weight:600}
+.nm2{overflow:hidden;text-overflow:ellipsis;color:var(--text);font-size:13px}
+.it{color:var(--text);font-size:13px}
+.wy{text-align:right;font-weight:600}
+.bar2{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.bar2 h1{font-size:18px;line-height:36px;font-weight:700;letter-spacing:-.01em}
+.cnt{font-size:14px;line-height:36px;color:var(--muted)}
+.bar2 .tools{margin-left:auto;padding:0}
+
+/* 엑셀과 같은 표. 제목 줄과 사업명, 업체명, 계약명은 넘겨도 제자리에 있다 */
+:root{--h-info:#24272D;--h-step:#1F2A38;--h-adv:#1F2F28;--h-mid:#30242F;--h-bal:#322B1E;--h-etc:#26272A;--l-info:#1A1C20;--l-step:#181E26;--l-adv:#18211D;--l-mid:#211A21;--l-bal:#221E17;--l-etc:#1B1C1E;--na:#1E1F22;--rowh:#1A1B1E;--rows:#222428;--grid:#2A2B2F}
+:root[data-tone=light]{--h-info:#D7DDE7;--h-step:#CADDF2;--h-adv:#D5E9DF;--h-mid:#F3E3F3;--h-bal:#F4E6C9;--h-etc:#E1E2E4;--l-info:#EEF0F4;--l-step:#E8F0F9;--l-adv:#EAF5F0;--l-mid:#FAF2FA;--l-bal:#FBF3E4;--l-etc:#F1F2F4;--na:#EFEFF0;--rowh:#F6F7F8;--rows:#EAECEF;--grid:#DFE1E4}
+.sheet{position:relative;overflow:auto;max-height:calc(100dvh - 148px);min-height:300px;border:1px solid var(--line);border-radius:4px;outline:0;overscroll-behavior-x:contain;scrollbar-width:thin}
+#side.on{pointer-events:auto}
+.wrap.has-side .sheet::after{content:"";display:block;height:1px;width:calc(max(var(--sw,100%),1px) + 456px)}
+.xs{table-layout:fixed;border-collapse:separate;border-spacing:0;width:max(var(--sw,100%),100%);min-width:max-content;font-size:13px}
+.xs th,.xs td{padding:0;border:0;border-right:1px solid var(--grid);border-bottom:1px solid var(--grid);background-clip:padding-box}
+.xs th{position:sticky;top:0;z-index:3;height:38px;padding:0 3px;font-size:12px;font-weight:600;line-height:1.3;color:var(--text);text-align:center;white-space:normal}
+.xs .gh{height:30px;font-size:13px;font-weight:700}
+.xs tr:nth-child(2) th{top:30px}
+.gh-info{background:var(--h-info)}.gh-step{background:var(--h-step)}.gh-adv{background:var(--h-adv)}.gh-mid{background:var(--h-mid)}.gh-bal{background:var(--h-bal)}.gh-etc{background:var(--h-etc)}
+.gl-info{background:var(--l-info)}.gl-step{background:var(--l-step)}.gl-adv{background:var(--l-adv)}.gl-mid{background:var(--l-mid)}.gl-bal{background:var(--l-bal)}.gl-etc{background:var(--l-etc)}
+.xs td{height:44px;background-color:var(--bg);vertical-align:middle}
+.xs .g1:not(.fx-project){border-left:1px solid var(--line)}
+.xs tr.first>td,.xs td.fx-project{border-top:1px solid var(--line)}.xs tr.first:first-child>td{border-top:0}
+.xs .fx{position:sticky;z-index:2}.xs th.fx{z-index:4}
+.fx-project{left:0}.fx-vendor{left:180px}.fx-name{left:290px}
+.xs td.fx-name,.xs th.fx-name,.xs th.gh.fx{border-right:1px solid var(--line)}
+.xs tr.row:hover>td:not(.fx-project){background-color:var(--rowh)}
+.xs tr.row.sel>td:not(.fx-project){background-color:var(--rows)}
+.xs td.na,.xs tr.row:hover>td.na{background-color:var(--na)}
+.v{appearance:none;border:0;background:none;width:100%;height:100%;min-height:43px;padding:4px 8px;text-align:left;display:flex;flex-direction:column;justify-content:center;font-size:13px;line-height:1.35;border-radius:0}
+.mid .v{align-items:center;text-align:center;padding:4px 1px;white-space:nowrap}
+.v:hover{box-shadow:inset 0 0 0 1px var(--dim)}
+.v:focus-visible{outline-offset:-2px}
+.v small{font-size:12px;color:var(--text);line-height:1.3}
+.fx-project .v{font-weight:600}.fx-project .v small{font-weight:400;margin-top:2px}
+.fx-vendor .v{font-weight:600}
+td.i-late .v,td.i-late .v small{color:var(--bad);font-weight:700}
+td.i-soon .v,td.i-soon .v small{font-weight:700;color:var(--text)}
+td.i-check .v small{font-weight:600;color:var(--text)}
+#menu.wide{width:268px;padding:10px}
+#menu.wide p{padding:0 2px 6px}
+#menu .field{font-size:14px}#menu .field+p{padding-top:8px;margin:0}
+#menu .mr{display:flex;gap:6px;margin-top:8px}
+#menu .mr button{border:1px solid var(--line);text-align:center;font-size:13px;height:34px}
 @media(max-width:1240px){
-  #side{position:fixed;right:0;top:0;height:100dvh;z-index:30;width:min(456px,100vw);box-shadow:0 0 0 100vmax var(--scrim)}
+  #side{top:0;height:100dvh;z-index:30;width:min(456px,100vw);box-shadow:0 0 0 100vmax transparent}#side.on{box-shadow:0 0 0 100vmax var(--scrim)}
+  .wrap.has-side .sheet::after{display:none}
   #top{padding:0 20px;gap:18px}
   main{padding:24px 20px 48px}
 }
@@ -257,85 +279,74 @@ td.c-due.soft{color:var(--muted);font-weight:400}
   .tools{width:100%;order:-1}.tools .view{flex:1}.tools .view button,.tools .field{height:40px}
   .topr{gap:6px}.topr .btn{padding:0 9px;height:36px;font-size:13px}.topr .xb svg{display:none}.topr .x{width:36px;height:36px}
   .field,label.f .field{font-size:16px}
-  thead{display:none}
-  tbody,tr{display:block}
-  tr{border-bottom:1px solid var(--line2);padding:12px 0}
-  tr.grp{padding:16px 0 8px;border-color:var(--line)}
-  td,.has-side .c-end{display:block;border:0;padding:3px 0!important}
-  tr.grp>td{padding:0!important}
+  .tcard,.tcard tbody,.tcard tr{display:block}
+  .tcard thead{display:none}
+  .tcard tr{border-bottom:1px solid var(--line2);padding:12px 0}
+  .tcard tr.grp{padding:16px 0 8px;border-color:var(--line)}
+  .tcard td{display:block;border:0;padding:3px 0!important}
+  .tcard tr.grp>td{padding:0!important}
   td[data-l]:not([data-l=""]){display:grid!important;grid-template-columns:82px minmax(0,1fr)}
   td[data-l]:not([data-l=""])::before{content:attr(data-l);color:var(--dim);font-size:13px;line-height:21px}
-  .c-pm{display:none!important}
   .sec,.sh{padding-left:16px;padding-right:16px}
   .seg button{height:38px}
   .ph .r .btn{height:44px}
-  .lines tr.row{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
-  .lines tr.row>td{width:auto;font-size:14px;visibility:visible}
-  .lines tr.row>.c-name{grid-column:1/-1;order:2}
-  .lines tr.row>.c-due{text-align:right;order:1}
-  .lines tr.row>.c-todo{grid-column:1/-1;order:3}
-  .tblc tr.grp{padding:0;border:0}.tblc tr.grp .gh{gap:2px 12px;padding:8px 0}.tblc tr.grp .gh>button:first-child{flex:1 0 100%;height:auto;min-height:32px}
-  .tblc .gh span:first-of-type{margin-left:24px!important}.prj .gh .hot{margin-left:auto!important}
-  .lines tr.row{position:relative;margin-left:6px;padding-left:20px}.lines tr.row>td{position:static}
-  .lines tr.row>td.c-ven{padding-left:0!important}.br{left:0}
-  .lines tr.row>.c-step,.lines tr.row>.c-p,.lines tr.row>.c-end,.lines tr.row>.c-pm{display:none}
-  table{display:block}
-  .gh{flex-wrap:wrap}
+  .iss{grid-template-columns:minmax(0,1fr)}.ic+.ic{border-left:0;border-top:1px solid var(--line)}.ic ul{height:auto;max-height:176px}.ic li button{height:44px;line-height:44px}
+  .bar2 .tools{margin:0;order:0;width:100%}.bar2 .tools .field{flex:1}.bar2 .tools .btn{height:40px;padding:0 12px}
+  .sheet{max-height:calc(100dvh - 24px)}
+  .xs .fx-project,.xs th.gh.fx{position:static}.xs th.gh.fx{position:sticky;left:auto;z-index:3}.xs th.fx-project{position:sticky;left:auto;z-index:3}
+  .xs .fx-vendor{left:0;border-right:1px solid var(--line)}.xs td.fx-name{position:static}.xs th.fx-name{left:auto;z-index:3}
   .steps button,.pips button,.do{height:36px}
 }
 
-/* 움직임: 화면·정렬·펼치기·패널은 View Transitions 로 이어지고, 줄은 제자리에서 새 자리로 미끄러진다 */
-a,button,input,select,textarea,tr.row>td{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),box-shadow .25s var(--ease),opacity .2s var(--ease)}
-#top{view-transition-name:top}
-#side{view-transition-name:side}
-#toast{view-transition-name:toast}
-::view-transition{pointer-events:none}
-::view-transition-group(*){animation-duration:var(--dur);animation-timing-function:var(--ease)}
-::view-transition-old(*),::view-transition-new(*){animation-duration:var(--dur);animation-timing-function:var(--ease);height:100%;width:auto;object-fit:none;object-position:0 0;overflow:clip}
-::view-transition-old(root),::view-transition-new(root){width:100%;height:auto}
-::view-transition-group(top){z-index:5}::view-transition-group(side){z-index:4}::view-transition-group(toast){z-index:6}
-::view-transition-new(side):only-child{animation:in-r var(--dur) var(--ease) both}
-::view-transition-old(side):only-child{animation:out-r var(--dur) var(--ease) both}
-@keyframes in-r{from{transform:translateX(48px);opacity:0}}
-@keyframes out-r{to{transform:translateX(48px);opacity:0}}
-@keyframes rise{from{opacity:0;transform:translateY(8px)}}
-main{animation:rise .5s var(--ease) both}
-#menu{animation:rise .2s var(--ease)}
-dialog,dialog::backdrop{opacity:0;transition:opacity .26s var(--ease),transform .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
+/* 움직임: 모두 같은 곡선. 천천히 떠나 천천히 멈춘다 */
+a,button,input,select,textarea,.xs td{transition:background-color .32s var(--ease),color .32s var(--ease),border-color .32s var(--ease),box-shadow .32s var(--ease),opacity .32s var(--ease)}
+#side{transform:translateX(calc(100% + 24px));visibility:hidden;transition:transform .62s var(--ease),visibility 0s .62s,box-shadow .62s var(--ease)}
+#side.on{transform:none;visibility:visible;transition:transform .62s var(--ease),visibility 0s,box-shadow .62s var(--ease)}
+main{transition:padding .62s var(--ease)}
+dialog,dialog::backdrop{opacity:0;transition:opacity .42s var(--ease),transform .42s var(--ease),overlay .42s allow-discrete,display .42s allow-discrete}
 dialog{transform:translateY(12px)}
 dialog[open],dialog[open]::backdrop{opacity:1;transform:none}
 @starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{opacity:0}}
-#toast{transition:opacity .26s var(--ease),transform .26s var(--ease),display .26s allow-discrete}
+#toast{transition:opacity .42s var(--ease),transform .42s var(--ease),display .42s allow-discrete}
 #toast[hidden]{opacity:0;transform:translate(-50%,10px);pointer-events:none}
 @starting-style{#toast:not([hidden]){opacity:0;transform:translate(-50%,10px)}}
-@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header id="top">
   <div class="brand">
-    <b>매입 계약 진행 현황</b>
+    <b>계약 진행 현황</b>
   </div>
-  <nav aria-label="화면"><a href="#list" id="n-list">계약</a><a href="#schedule" id="n-schedule">지급 일정</a></nav>
+  <nav aria-label="화면"><a href="#list" id="n-list">매입 계약</a><a href="#schedule" id="n-schedule">지급 일정</a></nav>
   <div class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input class="field" id="q" type="search" placeholder="업체, 계약명, 사업명, 담당자 검색" aria-label="계약 검색" autocomplete="off"></div>
   <div class="topr"><button class="btn solid xb" data-act="up"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 10.5V2.5M4.8 5.6L8 2.5l3.2 3.1M2.5 10.5v3h11v-3"/></svg>엑셀 업로드</button><button class="btn solid xb" id="xl" data-act="xlsx"><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 2.5v8M4.8 7.4L8 10.5l3.2-3.1M2.5 10.5v3h11v-3"/></svg><span>엑셀 내보내기</span></button><button class="x" id="tone" data-act="tone"></button></div>
 </header>
 <div id="store" role="status"></div>
 <div id="net" role="status" hidden></div>
-<div class="wrap" id="wrap"><main id="main"><p class="none">계약 정보를 불러오는 중입니다.</p></main><aside id="side" aria-label="계약 수정" hidden></aside></div>
+<div class="wrap" id="wrap"><main id="main"><p class="none">계약 정보를 불러오는 중입니다.</p></main><aside id="side" aria-label="계약 수정" inert></aside></div>
 <div id="menu" role="menu" hidden></div>
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=1d4e4b58"></script>
+<script src="store.js?v=0125f885"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
    모든 계약은 contracts 컬렉션에 kind 로 구분해 저장한다.
-   매출 현황을 추가할 때는 KINDS 에 sales(업체→발주처, 지급→수금 등)를 넣고 화면에서 KIND 만 바꾸면 된다. */
+   사업(원 매출 계약)은 이름이 아니라 projectId 로 묶는다. 매출 계약도 같은 projectId 를 쓰면 매입 계약과 이어진다.
+   매출 현황을 추가할 때는 KINDS 에 sales(업체→발주처, 지급→수금, 표의 열)를 넣고 KIND 만 바꾸면
+   표, 지연 판단, 엑셀 가져오기와 내보내기가 그 설정을 따른다. */
 const KINDS = {
   purchase: {
-    party: '업체명', pay: '지급',
+    title: '매입 계약 진행 현황', party: '업체명', pay: '지급',
+    /* 표의 열: [묶음, 묶음 이름, [[열, 이름], …]]. 엑셀을 올리면 그 엑셀의 열 이름과 순서를 따른다 */
+    cols: [['info','기본 정보',[['project','사업명'],['vendor','업체명'],['name','계약명'],['pm','담당 PM']]],
+      ['step','계약 단계',[['start','계약 시작일'],['end','계약 종료일'],['s.approval','계약 품의'],['s.send','계약서 송부'],['s.receive','계약서 회수'],['s.bond','계약보증증권']]],
+      ['adv','선금 단계',[['p.adv.bond','선금보증증권'],['p.adv.tax','세금계산서 발행'],['p.adv.appr','자금집행 품의'],['p.adv.date','집행(예정)일']]],
+      ['mid','중도금 단계',[['p.mid.tax','세금계산서 발행'],['p.mid.appr','자금집행 품의'],['p.mid.date','집행(예정)일']]],
+      ['bal','잔금 단계',[['p.bal.tax','세금계산서 발행'],['p.bal.appr','자금집행 품의'],['p.bal.date','집행(예정)일']]],
+      ['etc','기타',[['note','비고']]]],
     steps: [['approval','계약 품의','품의'],['send','계약서 송부','송부'],['receive','계약서 회수','회수'],['bond','계약보증증권','보증']],
     signedBy: ['receive','bond'],
     pays: {
@@ -356,7 +367,7 @@ const TYPES = {
 };
 const BASE = ['adv','mid','bal'];   // 엑셀 양식에 칸이 있는 지급 구분
 const ORDER = {adv:0, mid:1, prog:2, bal:3};
-const MARKS = [['','미완료',''],['O','완료','O'],['대체','각서','S'],['X','문제','X'],['NA','해당없음','N']];
+const MARKS = [['','미완료',''],['O','완료','O'],['대체','각서 대체','S'],['X','문제','X'],['NA','해당없음','N']];
 
 /* ── 도우미 ── */
 const $ = id => document.getElementById(id);
@@ -461,9 +472,12 @@ function info(c) {
 
 /* ── 상태 ── */
 let rows = [], ready = false, db = null, undo = null, toastT, dlFn = null;
-const S = {view:'list', sel:null, open:null, st:'all', q:'', pm:'', type:'', paid:false, fold:{}};
+const S = {view:'list', sel:null, open:null, st:'all', q:'', pm:'', type:'', paid:false};
 const get = id => rows.find(r => r.id === id);
-const norm = (id, d) => ({project:'', vendor:'', name:'', pm:'', start:'', end:'', amount:null, note:'', hold:false, order:0, ...d,
+/* 사업 번호: 한 번 정해지면 사업명을 고쳐도 그대로 남아 매입과 매출을 잇는다 */
+const pidOf = name => { const k = (name || '').replace(/\s+/g, ''); let h = 5381; for (const x of k) h = (h * 33 ^ x.charCodeAt(0)) >>> 0; return 'p-' + h.toString(36); };
+const projectId = name => rows.find(r => r.project === name)?.projectId || pidOf(name);
+const norm = (id, d) => ({projectId:pidOf(d.project), project:'', vendor:'', name:'', pm:'', start:'', end:'', amount:null, note:'', hold:false, order:0, ...d,
   id, none:d.none || [], gray:d.gray || [], steps:{...(d.steps || {})}, pays:(d.pays || []).filter(p => K.pays[p.type]).map(p => ({date:'', amount:null, ratio:null, paid:false, ...p, checks:{...(p.checks || {})}}))});
 const bare = c => { const {id, ...d} = JSON.parse(JSON.stringify(c)); return d; };
 
@@ -506,86 +520,98 @@ function net(m) { $('net').hidden = !m; $('net').textContent = m || ''; }
 
 /* ── 화면: 계약 현황 ── */
 const opt = (v, n, cur) => `<option value="${esc(v)}"${v === cur ? ' selected' : ''}>${esc(n)}</option>`;
-const matchSt = ({c, i}, s) => s === 'all' || (s === 'now' ? urgency(c, i).k === 'now' : s === 'confirm' ? i.confirm : i.base === s);
+const matchSt = (x, s) => s === 'all' || (ISS.some(g => g[0] === s) ? x.iss.some(y => y.k === s) : x.i.base === s);
 /* 띄어쓰기와 대소문자를 가리지 않고, 여러 낱말을 쓰면 모두 들어 있는 계약만 찾는다 */
 const words = () => S.q.toLowerCase().split(/\s+/).filter(Boolean);
 const found = c => { const t = [c.project, c.vendor, c.name, c.pm, c.note].join(' ').toLowerCase(), u = t.replace(/\s+/g, ''), w = words(); return w.every(x => t.includes(x) || u.includes(x)) || (w.length > 1 && u.includes(w.join(''))); };
 function filtered() {
-  return rows.map(c => ({c, i:info(c)})).filter(({c}) =>
+  return rows.map(c => { const i = info(c); return {c, i, iss:issues(c, i)}; }).filter(({c}) =>
     (!S.pm || c.pm === S.pm) &&
     found(c));
 }
 const markName = v => (MARKS.find(m => m[0] === (v || '')) || [0, esc(v)])[1];   // 엑셀에 적힌 다른 글자는 원문 그대로
-const steps = c => `<div class="steps">${K.steps.map(([k, n, sh]) => `<button class="${cls(c.steps[k] || '')}" data-act="menu" data-id="${esc(c.id)}" data-step="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(c.steps[k])}" title="${n}: ${markName(c.steps[k])}">${sh}<b>${markName(c.steps[k])}</b></button>`).join('')}</div>`;
-function pips(c, short) {
-  const at = p => `data-act="open" data-id="${esc(c.id)}"${p ? ` data-pay="${esc(p.id)}"` : ''}`, t = typeOf(c);
-  if (t === 'unset' || !c.pays.length) return `<button ${at()}>${t === 'unset' ? '조건 미정' : K.pay + ' 없음'}</button>`;
-  if (t === 'progress') {
-    const n = c.pays.filter(p => p.paid).length, st = c.pays.map(payState), bad = st.find(s => s.t === 'bad');
-    return `<button class="${bad ? 't-' + bad.t : ''}" ${at(c.pays.find(p => !p.paid))}>기성금 ${n}/${c.pays.length}회</button>`;
-  }
-  return (short && live(c).length ? live(c) : c.pays).map(p => { const s = payState(p), d = parse(p.date); return `<button class="${s.k === 'na' ? 'na' : s.t && 't-' + s.t}" title="${s.s}${p.date ? ' · ' + ymd(p.date) : ''}" ${at(p)}>${payName(c, p)}${p.paid ? ' 완료' : d ? ` ${d.getMonth()+1}/${d.getDate()}` : ''}</button>`; }).join('');
-}
-/* 매입 계약마다 지금 할 일과 급한 정도를 정한다 */
+/* 급한 정도. 기준 문구(셋째 값)는 화면에 그대로 보인다 */
 const SOON = 7;
-function urgency(c, i) {
-  const n = i.next, d = n && diff(n.date), pay = n && i.todo.find(t => t.pay === n.id), al = k => i.alerts.find(a => a[2] === k), first = i.todo[0];
-  if (c.hold) return {k:'idle', what:'홀딩'};
-  if (al('bad')) return {k:'now', tone:'bad', why:'문제', what:al('bad')[1].replace(/ 문제$/, ' 확인')};
-  if (al('late')) return {k:'now', tone:'bad', why:dday(d), t:pay || first};
-  if (n && d !== null && d >= 0 && d <= SOON) return {k:'now', why:dday(d), t:pay || first};
-  if (al('ended') && !i.signed) return {k:'now', tone:'bad', why:'기간 만료', t:first};
-  if (first && i.end !== null && i.end >= 0 && i.end <= SOON) return {k:'now', why:i.end ? `만료 ${dday(i.end)}` : '금일 만료', t:first};
-  if (i.confirm) { const t = i.todo.find(t => t.b === `${K.pay} 완료`) || first, p = c.pays.find(p => p.id === t.pay); return {k:'confirm', why:p ? dday(diff(p.date)) : '', t}; }
-  if (al('ended')) return {k:'ended', why:'', t:first};
-  return first ? {k:'going', t:first} : {k:'idle', what:i.closed ? `${K.pay} 완료` : ''};
-}
-/* 목록은 언제나 원 매출 계약(사업명) 아래에 매입 계약을 둔다. 매출 데이터가 생기면 사업명으로 이어 붙인다 */
-const gkey = x => x.c.project || '사업명 없음';
-const filtering = () => !!S.q.trim() || S.st !== 'all' || !!S.pm;
-const isOpen = k => filtering() || !S.fold[k];
-function visible() {
-  const g = new Map(); filtered().filter(x => matchSt(x, S.st)).sort((a, b) => a.c.order - b.c.order)
-    .forEach(x => { x.u = urgency(x.c, x.i); const k = gkey(x); g.has(k) ? g.get(k).push(x) : g.set(k, [x]); });
-  return [...g.values()].flat();
+const ISS = [['late','지연 · 문제','문제(X) 표시, 품의 전 예정일 경과, 체결 전 계약 기간 만료'], ['soon',`${SOON}일 이내`,`예정일 또는 계약 종료일이 ${SOON}일 이내`], ['check',`${K.pay} 확인 필요`,`품의 후 예정일이 지났으나 ${K.pay} 완료 표시가 없는 항목`]];
+/* 계약 하나에서 급한 항목을 모두 찾는다: k 구분, at 표의 칸, t 항목, why 이유, n 남은 날짜 */
+function issues(c, i) {
+  const out = [], left = n => n < 0 ? `${-n}일 지남` : n ? `D-${n}` : '오늘';
+  if (c.hold || i.closed) return out;
+  K.steps.forEach(([k, n]) => { if (c.steps[k] === 'X') out.push({k:'late', at:'s.' + k, t:n, why:'문제', n:-9999}); });
+  live(c).filter(p => !p.paid).forEach(p => {
+    const nm = payName(c, p), at = f => p.type === 'prog' ? 'name' : `p.${p.type}.${f}`, d = diff(p.date), st = payState(p).k;
+    K.pays[p.type].checks.forEach(([k, n]) => { if (p.checks[k] === 'X') out.push({k:'late', at:at(k), t:n.startsWith(nm) ? n : `${nm} ${n}`, why:'문제', n:-9999, pay:p.id}); });
+    if (st === 'late') out.push({k:'late', at:at('date'), t:`${nm} ${K.pay}`, why:left(d), n:d, pay:p.id});
+    else if (st === 'confirm') out.push({k:'check', at:at('date'), t:`${nm} ${K.pay}`, why:left(d), n:d, pay:p.id});
+    else if (d !== null && d >= 0 && d <= SOON) out.push({k:'soon', at:at('date'), t:`${nm} ${K.pay}`, why:left(d), n:d, pay:p.id});
+  });
+  if (i.end !== null && i.end < 0 && !i.signed) out.push({k:'late', at:'end', t:'체결 전 기간 만료', why:left(i.end), n:i.end});
+  else if (i.end !== null && i.end < 0 && !out.length && i.todo.length) out.push({k:'check', at:'end', t:'계약 종료 후 잔여 업무', why:left(i.end), n:i.end});
+  else if (i.end !== null && i.end >= 0 && i.end <= SOON && i.todo.length) out.push({k:'soon', at:'end', t:'계약 종료', why:left(i.end), n:i.end});
+  return out;
 }
 const doBtn = (c, t) => `<button class="do" data-act="${t.step || t.pay ? 'done' : 'open'}" data-id="${esc(c.id)}" ${t.step ? `data-step="${t.step}"` : ''} ${t.pay ? `data-pay="${esc(t.pay)}"` : ''} ${t.check ? `data-check="${t.check}"` : ''} aria-label="${esc(t.t)} ${t.b}">${t.b}</button>`;
-/* 다음 지급: 아직 지급 전인 것 중 가장 빠른 건 */
-function nextPay({c, i}) {
-  const open = live(c).filter(p => !p.paid), p = i.next || open[0];
-  if (!p) return `<span class="off">${live(c).length ? `${K.pay} 완료` : '–'}</span>`;
-  const d = parse(p.date), prog = c.pays.filter(q => q.type === 'prog');
-  return `<button class="lk ${d ? '' : 'off'}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}" title="${payState(p).s}">${p.type === 'prog' ? `기성 ${prog.indexOf(p) + 1}/${prog.length}회` : payName(c, p)} ${d ? `${pad(d.getMonth()+1)}.${pad(d.getDate())}` : '미정'}</button>`;
+/* 사업(원 매출 계약)별로 모은 매입 계약 */
+function groups() {
+  const g = new Map(); filtered().filter(x => matchSt(x, S.st)).sort((a, b) => a.c.order - b.c.order).forEach(x => { const k = x.c.projectId; g.has(k) ? g.get(k).push(x) : g.set(k, [x]); });
+  return [...g.values()];
 }
-const vt = k => { let h = 5381; for (const x of k) h = (h * 33 ^ x.charCodeAt(0)) >>> 0; return `style="view-transition-name:r-${h.toString(36)}"`; };
-function lineHTML({c, i, u}, end) {
-  const next = i.miss[0], more = i.todo.length - (u.t ? 1 : 0), d = parse(c.end), rest = i.todo.filter(t => t !== u.t).map(t => t.t).join(', ');
-  return `<tr class="row${S.sel === c.id ? ' sel' : ''}${end ? ' last' : ''}" data-k="${esc(c.id)}" data-act="open" data-id="${esc(c.id)}" ${vt(c.id)}>
-<td class="c-ven"><i class="br"></i><button class="nm">${esc(c.vendor || '업체 미정')}</button></td>
-<td class="c-name" title="${esc([c.project, c.note].filter(Boolean).join('\n'))}">${esc(c.name)}</td>
-<td class="c-pm">${esc(c.pm || '–')}</td>
-<td class="c-step">${c.hold ? '<span class="off">홀딩</span>' : next ? `<button class="lk ${c.steps[next[0]] === 'X' ? 't-bad' : ''}" data-act="menu" data-id="${esc(c.id)}" data-step="${next[0]}" aria-haspopup="menu" title="${K.steps.map(([k, n]) => `${n}: ${markName(c.steps[k])}`).join('\n')}">${next[2]} ${c.steps[next[0]] === 'X' ? '문제' : '대기'}</button>` : '<span class="off">체결 완료</span>'}${c.steps.bond === '대체' ? '<span class="by">각서</span>' : ''}</td>
-<td class="c-p">${nextPay({c, i})}</td>
-<td class="c-todo"><div class="tl"><span${u.t || i.alerts.length ? '' : ' class="off"'}>${esc(u.t ? u.t.t : u.what || '–')}${more > 0 && u.t ? `<button class="more" title="${esc(rest)}">외 ${more}건</button>` : ''}</span>${u.t ? doBtn(c, u.t) : ''}</div></td>
-<td class="c-due ${u.tone ? 't-' + u.tone : u.k === 'confirm' ? 'soft' : ''}">${esc(u.why || '')}</td>
-<td class="c-end">${d ? ymd(c.end) : '<span class="off">미정</span>'}<span class="sub ${i.alerts.some(a => a[2] === 'ended') ? 't-bad' : ''}">${i.end !== null && i.end < 0 ? dday(i.end) : ''}</span></td></tr>`;
+const visible = () => groups().flat();
+/* 표의 열: 올린 엑셀이 있으면 그 제목 줄을, 없으면 기본 열을 쓴다 */
+function sheetCols() {
+  if (!form?.cols?.includes('name')) return K.cols;
+  const top = form.head[form.headRow - 2]?.cells, low = form.head[form.headRow - 1].cells, out = []; let title = '';
+  form.cols.forEach((k, i) => {
+    if (top?.[i]?.v) title = top[i].v; if (!k) return;
+    const id = k.startsWith('p.') ? k.split('.')[1] : k.startsWith('s.') || k === 'start' || k === 'end' ? 'step' : k === 'note' ? 'etc' : 'info', last = out.at(-1);
+    last && last[1] === title && last[0] === id ? last[2].push([k, low[i].v]) : out.push([id, title, [[k, low[i].v]]]);
+  });
+  return out;
+}
+const W = {project:180, vendor:110, name:230, pm:62, start:88, end:88, note:66}, colW = (k, note) => k === 'note' && note ? 280 : W[k] || (k.endsWith('.date') ? 88 : /bond$/.test(k) ? 80 : k.startsWith('s.') ? 68 : 64);
+const iso = d => esc(d || '');
+/* 표의 칸 하나. 엑셀에 적힌 글자를 그대로 보이고, 이유는 칸 안에 글로 적는다 */
+function cell(k, x) {
+  const {c, i, iss} = x, id = `data-id="${esc(c.id)}"`, y = iss.find(y => y.at === k), why = y && y.why !== '문제' ? `<small>${y.why}</small>` : '', tone = y ? ' i-' + y.k : '';
+  if (k === 'vendor') return ['', `<button class="v" data-act="open" ${id}>${esc(c.vendor || '업체 미정')}</button>`];
+  if (k === 'name') { const pr = live(c).filter(p => p.type === 'prog'); return ['', `<button class="v" data-act="open" ${id}>${esc(c.name)}${pr.length ? `<small>기성금 ${pr.length}회 중 ${pr.filter(p => p.paid).length}회 ${K.pay}${y ? ` · ${y.t} ${y.why}` : ''}</small>` : ''}</button>`]; }
+  if (k === 'pm' || k === 'note') { const t = c[k] || (k === 'note' && c.hold ? '홀딩' : ''); return ['', `<button class="v" data-act="edit" ${id} data-f="${k}" aria-label="${k === 'pm' ? '담당 PM' : '비고'}: ${esc(t || '빈칸')}">${esc(t)}</button>`]; }
+  if (k === 'start' || k === 'end') { const past = k === 'end' && !y && !c.hold && !i.closed && i.end < 0 && i.todo.length; return [(!c[k] && c.gray.includes(k) ? 'na' : '') + tone, `<button class="v" data-act="edit" ${id} data-f="${k}" aria-label="${k === 'end' ? '계약 종료일' : '계약 시작일'}: ${c[k] || '빈칸'}">${iso(c[k])}${why || (past ? `<small>${-i.end}일 지남</small>` : '')}</button>`]; }
+  const [a, t, f] = k.split('.');
+  if (a === 's') { const v = c.steps[t] || ''; return [(v === 'NA' ? 'na' : '') + tone, `<button class="v" data-act="menu" ${id} data-step="${t}" aria-haspopup="menu" aria-label="${K.steps.find(s => s[0] === t)?.[1] || ''}: ${markName(v)}">${sign(v)}</button>`]; }
+  const p = c.pays.find(p => p.type === t), at = `${id} data-pt="${t}" ${p ? `data-pay="${esc(p.id)}"` : ''}`, nm = K.pays[t].name;
+  if (f === 'date') { const v = p?.date || p?.dateText || '', na = !v && (p ? p.dateNA || isNA(p) : c.none.includes(t)), old = !y && p?.date && !p.paid && !c.hold && diff(p.date) < 0;
+    return [(na ? 'na' : '') + tone, `<button class="v" data-act="edit" ${at} data-f="p.date" aria-label="${nm} 집행(예정)일: ${esc(v || (na ? '해당없음' : '빈칸'))}">${esc(v)}${p?.paid ? `<small>${K.pay} 완료</small>` : why || (old ? `<small>${-diff(p.date)}일 지남</small>` : '')}</button>`]; }
+  const v = p ? p.checks[f] || '' : c.none.includes(t) ? 'NA' : '';
+  return [(v === 'NA' ? 'na' : '') + tone, `<button class="v" data-act="menu" ${at} data-check="${f}" aria-haspopup="menu" aria-label="${nm} ${K.pays[t].checks.find(q => q[0] === f)?.[1] || ''}: ${markName(v)}">${sign(v)}</button>`];
+}
+const sign = v => v === 'NA' || !v ? '' : v === '대체' ? '각서 대체' : esc(v);
+function sheetHTML(gs) {
+  const cols = sheetCols(), flat = cols.flatMap(g => g[2].map(([k, n], j) => [k, n, g[0], !j])), note = rows.some(c => c.note);
+  const fix = ['project','vendor','name']; let x = 0; const pos = {}; flat.forEach(([k]) => { if (fix.includes(k)) { pos[k] = x; x += colW(k); } });
+  const cls = (k, first) => `${fix.includes(k) ? `fx fx-${k}` : ''}${first ? ' g1' : ''}${/^(s|p)\.|^(start|end)$/.test(k) ? ' mid' : ''}`;
+  const head = `<tr>${cols.map(([id, t, a]) => id === 'info' && a.length > 3 ? `<th class="gh gh-${id} fx fx-project" colspan="3">${esc(t)}</th><th class="gh gh-${id}" colspan="${a.length - 3}"></th>` : `<th class="gh gh-${id} g1" colspan="${a.length}">${esc(t)}</th>`).join('')}</tr><tr>${flat.map(([k, n, g, f]) => `<th class="gl-${g} ${cls(k, f)}">${esc(n)}</th>`).join('')}</tr>`;
+  const body = gs.map(a => a.map((r, j) => {
+    const c = r.c, up = a[j - 1]?.c, vm = up && c.mergeVendor && up.vendor === c.vendor; let vs = 1; while (a[j + vs]?.c.mergeVendor && a[j + vs].c.vendor === c.vendor) vs++;
+    return `<tr class="row${S.sel === c.id ? ' sel' : ''}${j ? '' : ' first'}" data-k="${esc(c.id)}" data-id="${esc(c.id)}">${flat.map(([k, , , f]) => {
+      if (k === 'project') return j ? '' : `<td class="${cls(k, f)}" rowspan="${a.length}" data-k="project"><button class="v" data-act="edit" data-id="${esc(c.id)}" data-f="project">${esc(c.project || '사업명 없음')}</button></td>`;
+      if (k === 'vendor' && vm) return '';
+      const [st, h] = cell(k, r); return `<td class="${cls(k, f)} ${st}" data-k="${k}"${k === 'vendor' && vs > 1 ? ` rowspan="${vs}"` : ''}>${h}</td>`; }).join('')}</tr>`; }).join('')).join('');
+  return `<div class="sheet" id="sheet" tabindex="-1"><table class="xs"><colgroup>${flat.map(([k]) => `<col style="width:${colW(k, note)}px">`).join('')}</colgroup><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+/* 맨 위: 무엇이 지연이고 무엇이 급한지. 누르면 표의 그 칸으로 간다 */
+function issHTML(all) {
+  return `<section class="iss" data-k="iss" aria-label="급한 항목">${ISS.map(([k, n, rule]) => {
+    const a = all.flatMap(x => x.iss.filter(y => y.k === k).map(y => ({...y, c:x.c}))).sort((x, y) => x.n - y.n || x.c.order - y.c.order);
+    return `<div class="ic i-${k}" data-k="${k}"><h2><b>${n}</b><span class="n">${a.length}건</span></h2><p>${rule}</p>
+${a.length ? `<ul>${a.map(y => `<li data-k="${esc(y.c.id + y.at + (y.pay || ''))}"><button data-act="jump" data-id="${esc(y.c.id)}" data-at="${y.at}"><b>${esc(y.c.vendor || '업체 미정')}</b><span class="nm2">${esc(y.c.name)}</span><span class="it">${esc(y.t)}</span><span class="wy">${y.why}</span></button></li>`).join('')}</ul>` : '<p class="zero">해당 항목이 없습니다.</p>'}</div>`; }).join('')}</section>`;
 }
 function listHTML() {
-  const base = filtered(), cnt = s => base.filter(x => matchSt(x, s)).length;
-  const kp = [['all','전체'],['now','조치 필요'],['confirm',`${K.pay} 확인 필요`],['going','체결 진행'],['signed','체결 완료'],['hold','홀딩']];
-  const groups = new Map(); visible().forEach(x => { const k = gkey(x); groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]); });
-  let body = '';
-  groups.forEach((a, k) => {
-    const op = isOpen(k), act = a.filter(y => !y.c.hold), hot = a.filter(y => y.u.k === 'now').length;
-    body += `<tr class="grp prj" data-k="g:${esc(k)}" ${vt('g:' + k)}><td colspan="8"><div class="gh"><button data-act="foldg" data-g="${esc(k)}" aria-expanded="${!!op}"><i></i><b>${esc(k)}</b></button><span>매입 계약 ${a.length}건</span><span>${act.length ? `체결 ${act.filter(y => y.i.signed).length}/${act.length}` : '홀딩'}</span><span class="hot">${hot ? `조치 필요 ${hot}건` : ''}</span></div></td></tr>`;
-    if (op) a.forEach((x, j) => { body += lineHTML(x, j === a.length - 1); });
-  });
-  const names = [...groups.keys()], shut = !filtering() && names.every(k => S.fold[k]);
-  const pms = [...new Set(rows.map(r => r.pm).filter(Boolean))].sort();
-  return `<div class="ph" data-k="ph-list"><h1>매출 계약별 매입 계약</h1><div class="r"><button class="btn" data-act="new">계약 추가</button></div></div>
-<div class="head" data-k="head"><div class="kpi">${kp.map(([k, n]) => `<button data-act="st" data-st="${k}" aria-pressed="${S.st === k}"><span>${n}</span><b class="${k === 'now' && cnt(k) ? 't-bad' : ''}">${cnt(k)}</b></button>`).join('')}</div>
-<div class="tools">${S.st === 'confirm' && cnt('confirm') ? `<button class="btn" data-act="allpaid">${cnt('confirm')}건 일괄 ${K.pay} 완료</button>` : ''}${filtering() ? '' : `<button class="btn" data-act="foldall">${shut ? '모두 펼치기' : '모두 접기'}</button>`}<select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select></div></div>
-<div class="blk tblc" data-k="tbl">${body ? `<table class="lines"><thead><tr><th class="c-ven">매입 업체</th><th class="c-name">매입 계약명</th><th class="c-pm">담당 PM</th><th class="c-step">계약 단계</th><th class="c-p">다음 지급</th><th class="c-todo">조치 사항</th><th class="c-due">기한</th><th class="c-end">계약 종료일</th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가를 눌러 시작하세요.'}</p>`}</div>`;
+  const base = filtered(), gs = groups(), n = gs.flat().length, pms = [...new Set(rows.map(r => r.pm).filter(Boolean))].sort();
+  const sts = [['all','전체 상태'], ...ISS.map(g => [g[0], g[1]]), ['going','체결 진행'], ['signed','체결 완료'], ['hold','홀딩']];
+  return `${rows.length ? issHTML(base) : ''}
+<div class="bar2" data-k="bar"><h1>매출 계약별 매입 계약</h1><span class="cnt">매출 계약 ${gs.length}건 · 매입 계약 ${n}건</span><div class="tools">${S.st === 'check' && base.some(x => x.i.confirm) ? `<button class="btn" data-act="allpaid">일괄 ${K.pay} 완료</button>` : ''}<select class="field" id="st" aria-label="상태" data-v="${S.st}">${sts.map(([k, t]) => opt(k, `${t} ${base.filter(x => matchSt(x, k)).length}`, S.st)).join('')}</select><select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select><button class="btn" data-act="new">계약 추가</button></div></div>
+<div data-k="tbl">${n ? sheetHTML(gs) : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가 또는 엑셀 업로드로 시작하세요.'}</p>`}</div>`;
 }
 
 /* ── 화면: 지급 일정 ── */
@@ -603,14 +629,14 @@ function schedHTML() {
   const amt = a => { const v = a.filter(x => x.p.amount); return v.length ? won(v.reduce((s, x) => s + x.p.amount, 0)) + '원' + (v.length < a.length ? ` (금액 입력 ${v.length}건)` : '') : ''; };
   const left = a => a.filter(x => !x.p.paid), kp = [['예정일 경과', left(past)], ['이번 달 예정', left(fut).filter(x => x.p.date.startsWith(m0))], ['다음 달 예정', left(fut).filter(x => x.p.date.startsWith(m1))], ['일정 미정', left(nod)]];
   const by = (a, b) => (a.p.date || '') < (b.p.date || '') ? -1 : (a.p.date || '') > (b.p.date || '') ? 1 : a.c.order - b.c.order;
-  const body = G.filter(g => g[2].length).map(([k, n, a]) => `<tr class="grp" data-k="g:${k}" ${vt('s:' + k)}><td colspan="6">${n}<span>${a.length}건${amt(a) ? ' · ' + amt(a) : ''}</span></td></tr>` + a.sort(by).map(({c, p, s}) => { const d = diff(p.date), at = `data-id="${esc(c.id)}" data-pay="${esc(p.id)}"`;
-    return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id + p.id)}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}" ${vt(c.id + p.id)}><td data-l="예정일"><div><input class="field cell" type="date" data-f="p.date" ${at} data-v="${esc(p.date)}" aria-label="${esc(c.vendor)} ${payName(c, p)} 집행(예정)일"><span class="sub ${!p.paid && d !== null && d < 0 && s.k === 'late' ? 't-bad' : ''}">${p.paid ? '' : dday(d)}</span></div></td>
+  const body = G.filter(g => g[2].length).map(([k, n, a]) => `<tr class="grp" data-k="g:${k}"><td colspan="6">${n}<span>${a.length}건${amt(a) ? ' · ' + amt(a) : ''}</span></td></tr>` + a.sort(by).map(({c, p, s}) => { const d = diff(p.date), at = `data-id="${esc(c.id)}" data-pay="${esc(p.id)}"`;
+    return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id + p.id)}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}"><td data-l="예정일"><div><input class="field cell" type="date" data-f="p.date" ${at} data-v="${esc(p.date)}" aria-label="${esc(c.vendor)} ${payName(c, p)} 집행(예정)일"><span class="sub ${!p.paid && d !== null && d < 0 && s.k === 'late' ? 't-bad' : ''}">${p.paid ? '' : dday(d)}</span></div></td>
 <td data-l=""><button class="nm">${esc(c.vendor || '업체 미정')}</button><div>${esc(c.name)}</div></td><td class="nw" data-l="구분">${payName(c, p)}</td><td class="nw" data-l="금액"><input class="field cell" data-f="p.amount" ${at} data-v="${won(p.amount)}" inputmode="numeric" placeholder="금액 입력" aria-label="${esc(c.vendor)} ${payName(c, p)} 금액(원)"></td>
 <td data-l="준비"><div><span class="tag ${s.t && 't-' + s.t}">${s.s}</span><div class="steps cks">${K.pays[p.type].checks.map(([k, n]) => `<button class="${cls(p.checks[k] || '')}" data-act="menu" ${at} data-check="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(p.checks[k])}" title="${n}: ${markName(p.checks[k])}">${n}<b>${markName(p.checks[k])}</b></button>`).join('')}</div></div></td>
 <td data-l=""><button class="btn sm" data-act="paid" data-id="${esc(c.id)}" data-pay="${esc(p.id)}">${p.paid ? '완료 취소' : K.pay + ' 완료'}</button></td></tr>`; }).join('')).join('');
   return `<div class="ph" data-k="ph-sch"><h1>${K.pay} 일정</h1><div class="r"><button class="btn" data-act="showpaid" aria-pressed="${S.paid}">${K.pay} 완료 ${all.filter(x => x.p.paid).length}건 ${S.paid ? '숨기기' : '보기'}</button></div></div>
 <div class="head" data-k="kpi4"><div class="kpi">${kp.map(([n, a], j) => `<div><span>${n}</span><b class="${!j && a.length ? 't-bad' : ''}">${a.length}</b>${amt(a) ? `<span class="amt">${amt(a)}</span>` : ''}</div>`).join('')}</div></div>
-<div class="blk" data-k="stbl">${body ? `<table><thead><tr><th>예정일</th><th>업체 · 계약명</th><th>구분</th><th>금액</th><th>준비 상태</th><th></th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${S.q.trim() ? `'${esc(S.q.trim())}' 검색 결과가 없습니다.` : `표시할 ${K.pay} 건이 없습니다.`}</p>`}</div>`;
+<div class="blk" data-k="stbl">${body ? `<table class="tcard"><thead><tr><th>예정일</th><th>업체 · 계약명</th><th>구분</th><th>금액</th><th>준비 상태</th><th></th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${S.q.trim() ? `'${esc(S.q.trim())}' 검색 결과가 없습니다.` : `표시할 ${K.pay} 건이 없습니다.`}</p>`}</div>`;
 }
 
 /* ── 편집 패널 ── */
@@ -619,8 +645,9 @@ const marks = (cur, attr, only) => `<div class="seg">${MARKS.map(([v, n, k]) => 
 function sideHTML(c) {
   const i = info(c), t = typeOf(c), sum = c.pays.reduce((s, p) => s + (p.amount || 0), 0);
   const uniq = k => [...new Set(rows.map(r => r[k]).filter(Boolean))].map(v => `<option value="${esc(v)}"></option>`).join('');
-  return `<div class="sh"><div><h2>${esc(c.vendor || '업체 미정')}</h2><p>${esc(c.name)}</p><p class="prj">${esc(c.project)}</p></div><span class="tag ${i.tag[0] && 't-' + i.tag[0]}">${i.tag[1]}</span><span class="mv"><button class="x" data-act="prev" aria-label="이전 계약" title="이전 계약">↑</button><button class="x" data-act="next" aria-label="다음 계약" title="다음 계약">↓</button></span><button class="x" data-act="close" aria-label="닫기">✕</button></div>
+  return `<div class="sh"><div><h2>${esc(c.vendor || '업체 미정')}</h2><p>${esc(c.name)}</p><p class="prj">${esc(c.project)}</p></div><span class="tag ${i.tag[0] && 't-' + i.tag[0]}">${i.tag[1]}</span><span class="mv"><button class="x" data-act="prev" aria-label="이전 계약">↑</button><button class="x" data-act="next" aria-label="다음 계약">↓</button></span><button class="x" data-act="close" aria-label="닫기">✕</button></div>
 ${i.alerts.length ? `<div class="sec" data-k="al"><h3>지연 · 문제</h3><ul class="alert">${i.alerts.map(a => `<li class="t-${a[0]}">${esc(a[1])}</li>`).join('')}</ul></div>` : ''}
+${i.todo.length ? `<div class="sec" data-k="todo"><h3>다음 할 일</h3><div class="todo">${i.todo.map(t => `<div data-k="${esc((t.step || '') + (t.pay || '') + (t.check || ''))}"><span>${esc(t.t)}</span>${doBtn(c, t)}</div>`).join('')}</div></div>` : ''}
 <div class="sec" data-k="st"><h3>계약 단계<span>${i.miss.length ? '다음: ' + i.miss[0][1] : '모든 단계 완료'}</span></h3>${K.steps.map(([k, n]) => `<div class="stp"><span>${n}</span>${marks(c.steps[k], `data-step="${k}"`)}</div>`).join('')}</div>
 <div class="sec" data-k="pay"><h3>${K.pay} 조건<span>${typeName(c)}</span></h3>
 <div class="types">${Object.entries(TYPES).map(([k, x]) => `<button data-act="type" data-t="${k}" aria-pressed="${t === k}">${x.name}</button>`).join('')}</div>
@@ -645,15 +672,63 @@ function render() {
   const c = S.sel && get(S.sel); if (!c) S.sel = null;
   $('xl').disabled = !!S.busy; $('xl').lastChild.textContent = S.busy ? '파일 생성 중' : '엑셀 내보내기';
   if ($('q') !== document.activeElement && $('q').value !== S.q) $('q').value = S.q;
-  $('wrap').classList.toggle('has-side', !!c);
-  draw($('main'), S.view === 'schedule' ? schedHTML() : listHTML());
-  $('side').hidden = !c; if (c) draw($('side'), sideHTML(c));
+  $('wrap').classList.toggle('has-side', !!c); $('wrap').classList.toggle('sch', S.view === 'schedule');
+  const side = $('side'), was = shown; shown = S.view + (c ? ':' + c.id : '');
+  flow(MOVE, () => { draw($('main'), S.view === 'schedule' ? schedHTML() : listHTML()); if (c) draw(side, sideHTML(c)); });
+  side.classList.toggle('on', !!c); side.inert = !c; fit();
+  if (was && was.split(':')[0] !== S.view) glide($('main'), [{opacity:0, transform:'translateY(14px)'}, {opacity:1, transform:'none'}]);
+  if (c && was && was.includes(':') && was.split(':')[1] !== c.id) [...side.children].forEach(e => glide(e, [{opacity:.2}, {opacity:1}], 420));
 }
+/* 움직임: 자리가 바뀐 줄은 지금 보이는 위치에서 새 위치로 미끄러진다. 도중에 다시 바뀌어도 그 자리에서 이어진다.
+   transform 과 opacity 만 움직여 표가 커도 끊기지 않고, 움직이는 동안에도 바로 누를 수 있다 */
+const EASE = 'cubic-bezier(.32,.04,.08,1)', DUR = 640, MOVE = '#main tr[data-k],#main .iss li,#side .sec,#side .pay,#side .pb,#side .todo>div'; let shown = '';
+const still = matchMedia('(prefers-reduced-motion: reduce)');
+const glide = (e, frames, ms = DUR) => still.matches || document.hidden ? null : e.animate(frames, {duration:ms, easing:EASE});
+function flow(sel, change) {
+  if (still.matches || document.hidden) return change();
+  const key = e => (e.closest('.ic')?.dataset.k || '') + (e.closest('.pay')?.dataset.k || '') + e.className.split(' ')[0] + '|' + (e.dataset.k || '');
+  const pos = e => { const m = getComputedStyle(e).transform; return e.offsetTop + (m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0); };
+  const old = new Map([...document.querySelectorAll(sel)].map(e => [key(e), [e, e.offsetTop, pos(e)]])), n0 = $('main').childElementCount;
+  change();
+  const now = [...document.querySelectorAll(sel)].map(e => [e, old.get(key(e)), e.offsetTop]), jobs = [];
+  for (const [e, o, top] of now) {
+    if (!o) { if (old.size && n0 > 1) jobs.push([e, [{opacity:0}, {opacity:1}]]); continue; }
+    if (o[0] === e && Math.abs(o[1] - top) < 1) continue;
+    const d = Math.max(-900, Math.min(900, o[2] - top)); if (Math.abs(d) > .5) jobs.push([e, [{transform:`translateY(${d}px)`}, {transform:'none'}], 1]);
+  }
+  for (const [e, f, mv] of jobs) { if (mv) e.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel()); glide(e, f); }
+}
+/* 부드러운 스크롤. 사용자가 휠이나 손가락을 대면 바로 멈춘다 */
+const roll = new Map();
+function scrollEase(el, x, y) {
+  const box = el === window ? document.scrollingElement : el; roll.get(el)?.(); const x0 = box.scrollLeft, y0 = box.scrollTop;
+  x = Math.max(0, Math.min(x ?? x0, box.scrollWidth - box.clientWidth)); y = Math.max(0, Math.min(y ?? y0, box.scrollHeight - box.clientHeight));
+  if (still.matches || document.hidden) { box.scrollLeft = x; box.scrollTop = y; return Promise.resolve(); }
+  if (Math.abs(x - x0) + Math.abs(y - y0) < 1) return Promise.resolve();
+  return new Promise(ok => {
+    const ms = Math.min(1100, 520 + Math.hypot(x - x0, y - y0) * .35); let t0 = 0, on = true; const stop = () => { on = false; for (const k of ['wheel','touchstart','pointerdown']) removeEventListener(k, stop, true); roll.delete(el); ok(); };
+    for (const k of ['wheel','touchstart','pointerdown']) addEventListener(k, stop, {capture:true, passive:true}); roll.set(el, stop);
+    const step = t => { if (!on) return; t0 ||= t; const q = Math.min(1, (t - t0) / ms), e = q < .5 ? 16 * q ** 5 : 1 - (-2 * q + 2) ** 5 / 2; box.scrollTo({left:x0 + (x - x0) * e, top:y0 + (y - y0) * e, behavior:'instant'}); q < 1 ? requestAnimationFrame(step) : stop(); };
+    requestAnimationFrame(step);
+  });
+}
+function show(id, at, mark) {
+  const sh = $('sheet'), row = sh?.querySelector(`tr[data-id="${CSS.escape(id)}"]`); if (!row) return;
+  const td = (at && row.querySelector(`td[data-k="${at}"]`)) || row.querySelector('td[data-k=name]'), fx = [...sh.querySelectorAll('thead tr:last-child .fx')].filter(e => getComputedStyle(e).position === 'sticky' && getComputedStyle(e).left !== 'auto').reduce((n, e) => n + e.offsetWidth, 0);
+  const vw = sh.clientWidth - (S.sel && innerWidth > 1240 ? 456 : 0), hh = sh.querySelector('thead').offsetHeight, fixed = td.classList.contains('fx');
+  const x = fixed ? 0 : td.offsetLeft - fx - Math.max(0, (vw - fx - td.offsetWidth) / 2), y = row.offsetTop - hh - Math.max(0, (sh.clientHeight - hh - row.offsetHeight) / 2);
+  const top = sh.getBoundingClientRect().top + scrollY - $('top').offsetHeight - 64;
+  if (mark && top > scrollY) scrollEase(window, null, top);
+  scrollEase(sh, x, y).then(() => mark && still.matches === false && td.animate([{boxShadow:'inset 0 0 0 2px var(--text)', offset:0}, {boxShadow:'inset 0 0 0 2px var(--text)', offset:.45}, {boxShadow:'inset 0 0 0 2px transparent'}], {duration:2400, easing:'ease-in-out'}));
+  if (mark) td.querySelector('button')?.focus({preventScroll:true});
+}
+/* 표의 너비는 창 크기로만 정한다: 패널이 열려도 표를 다시 그리지 않는다 */
+function fit() { const s = $('sheet'); if (s) { const w = s.clientWidth + 'px', r = document.documentElement.style; if (r.getPropertyValue('--sw') !== w) r.setProperty('--sw', w); } }
 function openC(id, pay) {
   const c = get(id); if (!c) return;
   const ae = document.activeElement; if ($('side').contains(ae)) ae.blur();
-  if (S.sel !== id) $('side').replaceChildren();
-  S.sel = id; S.open = pay || info(c).next?.id || c.pays.find(p => !p.paid)?.id || null; render(); $('side').scrollTop = 0;
+  
+  S.sel = id; S.open = pay || info(c).next?.id || c.pays.find(p => !p.paid)?.id || null; render(); scrollEase($('side'), null, 0);
 }
 function closeC() { document.activeElement?.blur?.(); S.sel = null; render(); }
 
@@ -670,7 +745,7 @@ function newDlg(v = {}) {
   $('nf').onsubmit = e => {
     e.preventDefault(); const g = k => $(k).value.trim(), id = uid(), ty = $('ntype').value;
     const same = rows.filter(r => r.project === g('nproject')).map(r => r.order), all = rows.map(r => r.order);
-    const c = {kind:KIND, project:g('nproject'), vendor:g('nvendor'), name:g('nname'), pm:g('npm'), start:'', end:'', amount:null, steps:{}, pays:(TYPES[ty]?.pays || []).map(k => newPay(k)), none:TYPES[ty] ? BASE.filter(k => !TYPES[ty].pays.includes(k)) : [], note:'', hold:false,
+    const c = {kind:KIND, projectId:projectId(g('nproject')), project:g('nproject'), vendor:g('nvendor'), name:g('nname'), pm:g('npm'), start:'', end:'', amount:null, steps:{}, pays:(TYPES[ty]?.pays || []).map(k => newPay(k)), none:TYPES[ty] ? BASE.filter(k => !TYPES[ty].pays.includes(k)) : [], note:'', hold:false,
       order: same.length ? Math.max(...same) + .01 : Math.max(0, ...all) + 1, createdAt:new Date().toISOString(), updatedAt:new Date().toISOString()};
     rows.push(norm(id, c)); d.close();
     undo = () => { rows = rows.filter(r => r.id !== id); render(); send(id, () => db.doc('contracts/' + id).delete()); toast('추가를 취소했습니다'); };
@@ -753,7 +828,7 @@ async function readBook(buf) {
 function mergeRow(old, x, groups) {
   const c = old ? bare(old) : {kind:KIND, amount:null, steps:{}, pays:[], hold:false, createdAt:new Date().toISOString()};
   const hadHold = /홀딩/.test(old?.note || ''), hasHold = /홀딩/.test(x.note);
-  Object.assign(c, {project:x.project, vendor:x.vendor, name:x.name, pm:x.pm, start:x.start, end:x.end, note:x.note, order:x.order, fmt:x.fmt, mergeVendor:x.mergeVendor, gray:x.gray, steps:{...c.steps, ...x.steps}, hold:hasHold || (hadHold ? false : !!c.hold)});
+  Object.assign(c, {projectId:c.project === x.project && c.projectId || projectId(x.project), project:x.project, vendor:x.vendor, name:x.name, pm:x.pm, start:x.start, end:x.end, note:x.note, order:x.order, fmt:x.fmt, mergeVendor:x.mergeVendor, gray:x.gray, steps:{...c.steps, ...x.steps}, hold:hasHold || (hadHold ? false : !!c.hold)});
   c.none = [...new Set([...(c.none || []).filter(t => !groups.includes(t)), ...x.none])];
   for (const t of groups) {
     const cur = c.pays.find(p => p.type === t), nx = x.pay[t];
@@ -871,14 +946,8 @@ function detail(wb, all) {
 }
 
 /* ── 조작 ── */
-/* 화면이 바뀌는 조작은 앞뒤 화면을 부드럽게 잇는다. 지원하지 않는 브라우저에서는 바로 바뀐다 */
-const SMOOTH = new Set(['st','foldall','foldg','open','close','prev','next','tone','fold','type','addpay','delpay','done','paid','pick','mark','hold','showpaid','undo']);
-function smooth(fn) {
-  if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
-  const t = document.startViewTransition(fn); for (const k of ['ready','finished','updateCallbackDone']) t[k].catch(() => {});
-}
 const ACT = {
-  open: b => openC(b.dataset.id, b.dataset.pay), close: closeC, new: () => db ? newDlg() : toast('저장소에 연결된 뒤 추가할 수 있습니다'),
+  open: b => { hideMenu(); openC(b.dataset.id, b.dataset.pay); }, close: closeC, new: () => db ? newDlg() : toast('저장소에 연결된 뒤 추가할 수 있습니다'),
   done: b => {
     const c = get(b.dataset.id), {step, pay, check} = b.dataset;
     if (step) return save(c.id, {steps:{[step]:'O'}}, `${c.vendor} ${K.steps.find(s => s[0] === step)[1]} 완료로 저장했습니다`);
@@ -886,18 +955,25 @@ const ACT = {
     save(c.id, {pays:editPay(c, pay, q => { check ? q.checks[check] = 'O' : q.paid = true; })}, `${c.vendor} ${check ? (n.startsWith(payName(c, p)) ? n : payName(c, p) + ' ' + n) : payName(c, p) + ' ' + K.pay} 완료로 저장했습니다`);
   },
   menu: b => {
-    const m = $('menu'), c = get(b.dataset.id), {pay, check} = b.dataset, k = b.dataset.step || check, p = pay && c.pays.find(p => p.id === pay), cur = p ? p.checks[k] : c.steps[k]; menuFrom = b;
-    m.innerHTML = `<p>${esc((p ? K.pays[p.type].checks : K.steps).find(s => s[0] === k)[1])}</p>` + MARKS.map(([v, n]) => `<button role="menuitemradio" aria-checked="${(cur || '') === v}" data-act="pick" data-id="${esc(c.id)}" ${p ? `data-pay="${esc(pay)}" data-check` : 'data-step'}="${k}" data-m="${v}">${n}</button>`).join('');
-    m.hidden = false; const r = b.getBoundingClientRect(), h = m.offsetHeight;
-    m.style.left = Math.max(8, Math.min(r.left, innerWidth - 176)) + 'px'; m.style.top = (r.bottom + 6 + h > innerHeight ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
-    m.querySelector('[aria-checked=true]')?.focus();
+    const c = get(b.dataset.id), {pay, check, pt} = b.dataset, k = b.dataset.step || check, p = c.pays.find(p => p.id === pay), ty = p?.type || pt;
+    const cur = check ? (p ? p.checks[k] || '' : c.none.includes(pt) ? 'NA' : '') : c.steps[k] || '';
+    popup(b, `<p>${check ? `${K.pays[ty].name} · ` : ''}${esc((check ? K.pays[ty].checks : K.steps).find(s => s[0] === k)?.[1] || '')}</p>` + MARKS.map(([v, n]) => `<button role="menuitemradio" aria-checked="${cur === v}" data-act="pick" data-id="${esc(c.id)}" ${check ? `data-pay="${esc(pay || '')}" data-pt="${ty}" data-check` : 'data-step'}="${k}" data-m="${v}">${n}</button>`).join(''));
+    $('menu').querySelector('[aria-checked=true]')?.focus({preventScroll:true});
   },
-  pick: b => { const {id, step, m, pay, check} = b.dataset, c = get(id); hideMenu(true);
-    if (c && check) { const p = c.pays.find(p => p.id === pay); if (p && (p.checks[check] || '') !== m) save(id, {pays:editPay(c, pay, q => { q.checks[check] = m; })}, `${c.vendor} ${payName(c, p)}: ${markName(m)}`); return; }
+  /* 날짜와 글자 칸: 그 자리에서 고친다 */
+  edit: b => {
+    const {id, f, pay, pt} = b.dataset, c = get(id), p = c.pays.find(p => p.id === pay), at = `data-id="${esc(id)}" data-f="${f}" ${pt ? `data-pt="${pt}" data-pay="${esc(pay || '')}"` : ''}`;
+    const v = f === 'p.date' ? p?.date || '' : c[f] || '', name = f === 'p.date' ? `${K.pays[pt].name} 집행(예정)일` : FNAME[f], long = f === 'note' || f === 'project';
+    popup(b, `<p>${name}</p>${long ? `<textarea class="field" ${at} aria-label="${name}">${esc(v)}</textarea>` : `<input class="field" ${f === 'pm' ? 'list="dl-pm2"' : 'type="date"'} ${at} value="${esc(v)}" aria-label="${name}">`}${f === 'pm' ? `<datalist id="dl-pm2">${[...new Set(rows.map(r => r.pm).filter(Boolean))].map(v => `<option value="${esc(v)}"></option>`).join('')}</datalist>` : ''}
+${f === 'project' ? '<p>이 사업에 속한 매입 계약에 모두 적용됩니다.</p>' : ''}<div class="mr">${f === 'p.date' && p ? `<button data-act="paid" data-id="${esc(id)}" data-pay="${esc(pay)}">${K.pay} 완료${p.paid ? ' 취소' : ' 처리'}</button>` : ''}<button data-act="open" data-id="${esc(id)}" ${pay ? `data-pay="${esc(pay)}"` : ''}>계약 상세</button></div>`, true);
+    $('menu').querySelector('.field').focus({preventScroll:true});
+  },
+  pick: b => { const {id, step, m, pay, check, pt} = b.dataset, c = get(id); hideMenu(true);
+    if (c && check) return setPay(c, pay, pt, q => { q.checks[check] = m; }, (p, none) => (p ? p.checks[check] || '' : none ? 'NA' : '') === m, m, `: ${markName(m)}`);
     if (c && (c.steps[step] || '') !== m) save(id, {steps:{[step]:m}}, `${c.vendor} ${K.steps.find(s => s[0] === step)[1]}: ${markName(m)}`); },
   prev: () => move(-1), next: () => move(1),
   dlgx: () => $('dlg').close(), undo: () => { const u = undo; undo = null; u?.(); },
-  st: b => { S.st = S.st === b.dataset.st ? 'all' : b.dataset.st; render(); },
+  st: b => { S.st = S.st === b.dataset.st ? 'all' : b.dataset.st; render(); if ($('sheet')) scrollEase($('sheet'), null, 0); },
   showpaid: () => { S.paid = !S.paid; render(); },
   fold: b => { S.open = S.open === b.dataset.pay ? null : b.dataset.pay; render(); },
   hold: () => { const c = get(S.sel); save(c.id, {hold:!c.hold}); },
@@ -906,7 +982,7 @@ const ACT = {
     if (b.dataset.step) { if ((c.steps[b.dataset.step] || '') !== m) save(c.id, {steps:{[b.dataset.step]:m}}); }
     else save(c.id, {pays:editPay(c, b.dataset.pay, p => { p.checks[b.dataset.check] = m; })});
   },
-  paid: b => { const c = get(b.dataset.id), p = c.pays.find(x => x.id === b.dataset.pay); if (S.view === 'schedule') recent.add(p.id); save(c.id, {pays:editPay(c, p.id, q => { q.paid = !p.paid; })}, `${c.vendor} ${payName(c, p)} ${p.paid ? '완료를 취소했습니다' : K.pay + ' 완료로 저장했습니다'}`); },
+  paid: b => { hideMenu(); const c = get(b.dataset.id), p = c.pays.find(x => x.id === b.dataset.pay); if (S.view === 'schedule') recent.add(p.id); save(c.id, {pays:editPay(c, p.id, q => { q.paid = !p.paid; })}, `${c.vendor} ${payName(c, p)} ${p.paid ? '완료를 취소했습니다' : K.pay + ' 완료로 저장했습니다'}`); },
   type: b => {
     const c = get(S.sel), t = b.dataset.t; if (typeOf(c) === t) return;
     const keep = c.pays.filter(p => TYPES[t].pays.includes(p.type)).map(p => isNA(p) ? {...p, dateNA:false, checks:{...p.checks, tax:'', appr:''}} : p), lost = c.pays.filter(p => !TYPES[t].pays.includes(p.type) && !isNA(p) && filled(p));
@@ -920,8 +996,7 @@ const ACT = {
     S.sel = null; render(); send(c.id, () => db.doc('contracts/' + c.id).delete().then(() => toast('계약을 삭제했습니다', true))); }); },
   tone: () => { const l = document.documentElement.dataset.tone !== 'light'; tone(l); try { localStorage.setItem('pc-tone', l ? 'light' : 'dark'); } catch {} },
   up: () => db && ready ? $('file').click() : toast('저장소에 연결된 뒤 올릴 수 있습니다'),
-  foldall: () => { const n = [...new Set(rows.map(c => gkey({c})))], shut = n.every(k => S.fold[k]); S.fold = shut ? {} : Object.fromEntries(n.map(k => [k, true])); keep(); render(); },
-  foldg: b => { if (filtering()) return toast('검색 또는 필터 적용 중에는 전체 목록이 표시됩니다'); const k = b.dataset.g; S.fold = {...S.fold, [k]:!S.fold[k]}; keep(); render(); },
+  jump: b => { const {id, at} = b.dataset; if (!visible().some(x => x.c.id === id)) { S.st = 'all'; render(); } show(id, at, true); },
   allpaid: () => {
     const t = filtered().filter(x => x.i.confirm).map(x => x.c);
     ask(`${t.length}건을 모두 ${K.pay} 완료로 바꿀까요?`, `품의가 끝났고 예정일이 지난 항목만 바뀝니다: ${t.map(c => c.vendor || c.name).join(', ')}`, `모두 ${K.pay} 완료`, () => {
@@ -940,37 +1015,52 @@ ${more ? `<label class="ck"><input type="checkbox" id="more"><span>'지급 내�
     S.busy = true; render();
     try {
       const data = await workbook(more), t = today();
-      await dlFn({filename:`매입 계약 진행 현황_${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}.xlsx`, data});
+      await dlFn({filename:`${K.title}_${t.getFullYear()}${pad(t.getMonth()+1)}${pad(t.getDate())}.xlsx`, data});
       toast('엑셀 파일로 내보냈습니다');
     } catch (e) { toast(e?.code === 'declined' ? '내보내기를 취소했습니다' : '엑셀 파일을 내보내지 못했습니다. 잠시 뒤 다시 눌러 주세요.'); }
     S.busy = false; render();
   }
 };
-let menuFrom = null;
-function hideMenu(back) { if ($('menu').hidden) return; $('menu').hidden = true; if (back) menuFrom?.focus(); menuFrom = null; }
-function move(n) {
-  const ids = S.view === 'schedule' ? [...new Set([...document.querySelectorAll('#main tr.row')].map(r => r.dataset.id))] : visible().filter(x => isOpen(gkey(x)) || x.c.id === S.sel).map(x => x.c.id), i = ids.indexOf(S.sel), to = ids[i < 0 ? 0 : i + n];
-  if (!to) return toast(n > 0 ? '마지막 계약입니다' : '첫 계약입니다');
-  openC(to); [...document.querySelectorAll('#main tr.row')].find(r => r.dataset.id === to)?.scrollIntoView({block:'nearest'});
+/* 표에서 고친 지급 칸을 저장한다. 아직 없는 지급 구분(예: 빈 중도금 칸)이면 새로 만든다 */
+function setPay(c, pay, type, fn, same, v, msg) {
+  const p = c.pays.find(p => p.id === pay), none = c.none.includes(type); if (same(p, none)) return render();
+  if (p) return save(c.id, {pays:editPay(c, pay, fn)}, `${c.vendor} ${payName(c, p)}${msg}`);
+  if (!v) return save(c.id, {none:c.none.filter(k => k !== type)}, `${c.vendor} ${K.pays[type].name}${msg}`);
+  const q = newPay(type); fn(q); save(c.id, {pays:sortPays([...c.pays, q]), none:c.none.filter(k => k !== type)}, `${c.vendor} ${K.pays[type].name}${msg}`);
 }
-addEventListener('scroll', () => hideMenu(), true); addEventListener('resize', () => hideMenu());
-function keep() { try { localStorage.setItem('pc-view', JSON.stringify({v:3, pm:S.pm, fold:S.fold})); } catch {} }
-function tone(light) { document.documentElement.dataset.tone = light ? 'light' : 'dark'; const b = $('tone'); b.ariaLabel = b.title = light ? '다크 모드' : '라이트 모드';
+let menuFrom = null, menuAt = [0, 0];
+function popup(b, html, wide) {
+  const m = $('menu'), r = b.getBoundingClientRect(); menuFrom = b; menuAt = [r.left, r.top]; m.innerHTML = html; m.classList.toggle('wide', !!wide); m.hidden = false;
+  const h = m.offsetHeight, up = r.bottom + 6 + h > innerHeight; m.style.transformOrigin = up ? '50% 100%' : '50% 0';
+  m.style.left = Math.max(8, Math.min(r.left, innerWidth - m.offsetWidth - 8)) + 'px'; m.style.top = (up ? Math.max(8, r.top - h - 6) : r.bottom + 6) + 'px';
+  glide(m, [{opacity:0, transform:`translateY(${up ? 6 : -6}px) scale(.98)`}, {opacity:1, transform:'none'}], 320);
+}
+function hideMenu(back) { if ($('menu').hidden) return; const f = $('menu').querySelector('.field'); if (f && f === document.activeElement) f.blur(); $('menu').hidden = true; if (back && menuFrom?.isConnected) menuFrom.focus({preventScroll:true}); menuFrom = null; }
+function move(n) {
+  const ids = S.view === 'schedule' ? [...new Set([...document.querySelectorAll('#main tr.row')].map(r => r.dataset.id))] : visible().map(x => x.c.id), i = ids.indexOf(S.sel), to = ids[i < 0 ? 0 : i + n];
+  if (!to) return toast(n > 0 ? '마지막 계약입니다' : '첫 계약입니다');
+  openC(to); if (S.view === 'schedule') { const r = [...document.querySelectorAll('#main tr.row')].find(r => r.dataset.id === to)?.getBoundingClientRect(); if (r && (r.top < 80 || r.bottom > innerHeight)) scrollEase(window, null, scrollY + r.top - innerHeight / 2); } else show(to);
+}
+addEventListener('scroll', e => { if ($('menu').hidden || $('menu').contains(e.target)) return; const r = menuFrom?.isConnected && menuFrom.getBoundingClientRect(); if (!r || Math.hypot(r.left - menuAt[0], r.top - menuAt[1]) > 6) hideMenu(); }, true); addEventListener('resize', () => { if (!$('menu').contains(document.activeElement)) hideMenu(); fit(); });
+function keep() { try { localStorage.setItem('pc-view', JSON.stringify({v:4, pm:S.pm})); } catch {} }
+function tone(light) { document.documentElement.dataset.tone = light ? 'light' : 'dark'; const b = $('tone'); b.ariaLabel = light ? '다크 모드' : '라이트 모드';
   b.innerHTML = light ? '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg>' : '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></svg>'; }
-document.addEventListener('click', e => { const b = e.target.closest('input[data-f],[data-act]'); if (!e.target.closest('#menu')) hideMenu(); const a = b?.dataset.act; if (!a) return; SMOOTH.has(a) ? smooth(() => ACT[a](b)) : ACT[a](b); });
+document.addEventListener('click', e => { const b = e.target.closest('input[data-f],[data-act]'); if (!e.target.closest('#menu')) hideMenu(); const a = b?.dataset.act; if (!a) return; ACT[a](b); });
 document.addEventListener('keydown', e => { if (!$('menu').hidden) {
-    if (e.key === 'Escape') return hideMenu(true);
+    const f = $('menu').querySelector('.field'); if (e.key === 'Escape') { if (f) f.value = f.defaultValue; return hideMenu(true); }
+    if (f) { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); hideMenu(true); } return; }
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const a = [...$('menu').querySelectorAll('button')], i = a.indexOf(document.activeElement); a[(i + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length].focus(); return; }
   }
-  if (e.key === 'Escape' && S.sel && !$('dlg').open) smooth(closeC); });
+  if (e.key === 'Escape' && S.sel && !$('dlg').open) closeC(); });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 document.addEventListener('change', e => {
-  const t = e.target; if (t.id === 'pm') { S[t.id] = t.value; keep(); return smooth(render); }
+  const t = e.target; if (t.id === 'pm' || t.id === 'st') { S[t.id] = t.value; keep(); return render(); }
   const f = t.dataset.f, c = get(t.dataset.id || S.sel); if (!f || !c) return;
   let v = t.value.trim();
   if (t.type === 'date' && v && +v.slice(0, 4) < 2000) return;      // 연도를 입력하는 중
   if (f.startsWith('p.')) {
-    const k = f.slice(2), p = c.pays.find(x => x.id === t.dataset.pay); if (!p) return;
+    const k = f.slice(2), p = c.pays.find(x => x.id === t.dataset.pay);
+    if (!p) { if (k === 'date' && v && t.dataset.pt) setPay(c, '', t.dataset.pt, q => { q.date = v; }, () => false, v, ` 집행(예정)일 ${v}`); return; }
     if (k !== 'date') { v = num(v); if (k === 'amount' && v !== null) v = Math.round(v); }
     if ((p[k] ?? '') === (v ?? '')) return render();
     return save(c.id, {pays:editPay(c, p.id, q => { q[k] = v; if (k === 'date') { q.dateText = ''; q.dateNA = false; }
@@ -979,7 +1069,10 @@ document.addEventListener('change', e => {
   }
   if (f === 'amount') { v = num(v); if (v !== null) v = Math.round(v); }
   if ((c[f] ?? '') === (v ?? '')) return render();
-  const patch = {[f]:v};
+  if (f === 'project' && $('menu').contains(t)) {                    // 표의 사업명 칸: 같은 사업의 계약을 함께 고친다. 사업 번호는 그대로
+    if (!v) return render(); const a = rows.filter(r => r.projectId === c.projectId); return void bulk(a.map(r => ({id:r.id, set:{...bare(r), project:v}})), `사업명을 고쳤습니다. 매입 계약 ${a.length}건에 적용했습니다`);
+  }
+  const patch = {[f]:v}; if (f === 'project') patch.projectId = projectId(v);
   if (f === 'amount' && v && c.pays.some(p => p.ratio)) patch.pays = c.pays.map(p => p.ratio ? {...p, amount:Math.round(v * p.ratio / 100)} : p);
   save(c.id, patch);
 });
@@ -990,11 +1083,11 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classLi
 addEventListener('drop', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.remove('drop'); if (!$('dlg').open) upload(e.dataTransfer.files[0]); } });
 document.addEventListener('focusout', () => setTimeout(render, 0));
 const route = () => { S.view = location.hash === '#schedule' ? 'schedule' : 'list'; render(); };
-addEventListener('hashchange', () => smooth(() => { route(); scrollTo(0, 0); }));
+addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
 
 /* ── 시작 ── */
-try { tone(localStorage.getItem('pc-tone') === 'light'); } catch { tone(false); }
-try { const v = JSON.parse(localStorage.getItem('pc-view') || '{}'); if (typeof v.pm === 'string') S.pm = v.pm; if (v.v === 3) { S.fold = v.fold && typeof v.fold === 'object' ? v.fold : {}; } } catch {}
+try { tone(localStorage.getItem('pc-tone') !== 'dark'); } catch { tone(true); }
+try { const v = JSON.parse(localStorage.getItem('pc-view') || '{}'); if (typeof v.pm === 'string') S.pm = v.pm; } catch {}
 S.view = location.hash === '#schedule' ? 'schedule' : 'list';
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({S:{...S, busy:false, lock:false}, draft: $('nf') && $('dlg').open ? Object.fromEntries(['nproject','nvendor','npm','nname','ntype'].map(k => [k, $(k).value])) : null}));
@@ -1006,7 +1099,7 @@ hot?.ready ? hot.ready(back) : back(hot?.data);
   use('downloads').then(d => { if (d) { dlFn = x => d.save(x); render(); } });
   db = await use('db');
   if (!db) { clearTimeout(slow); net(''); $('main').innerHTML = '<p class="none">저장소에 연결할 수 없어 계약 정보를 표시하지 못했습니다. 인터넷 연결을 확인한 뒤 새로 고쳐 주세요.</p>'; return; }
-  db.doc('templates/' + KIND).onSnapshot(s => { try { form = s.exists ? JSON.parse(s.data().json) : null; } catch { form = null; } }, () => {});
+  db.doc('templates/' + KIND).onSnapshot(s => { try { form = s.exists ? JSON.parse(s.data().json) : null; } catch { form = null; } render(); }, () => {});
   db.collection('contracts').where('kind', '==', KIND).limit(1000).onSnapshot(s => {
     if (s.metadata.fromCache && s.empty) return;
     if (!s.metadata.fromCache) { clearTimeout(slow); net(''); }
