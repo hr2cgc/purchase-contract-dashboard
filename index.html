@@ -70,7 +70,7 @@ body{height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;
 /* 전체 계약: 원 매출 계약 한 칸 옆에 그 매입 계약들이 붙는 표. 스크롤해도 사업명이 묶음 안에서 따라온다 */
 .two.all{grid-template-columns:minmax(0,1fr)}.all #l{padding:0 20px 20px}.all{--g:120px minmax(0,1fr) 52px 48px 72px 72px 72px 72px 172px;--p:272px}
 .ch{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:var(--p) minmax(0,1fr);height:36px;background:var(--face);font-size:var(--f1);line-height:36px;color:var(--sub)}.ch>span{padding-left:20px}.ch>div{display:grid;grid-template-columns:var(--g);gap:0 14px;padding:0 18px}.ch .r{text-align:right}
-.pg{position:relative;display:grid;grid-template-columns:var(--p) minmax(0,1fr);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line2)}.pg+.pg{margin-top:14px}
+.rise .ch,.rise .ph>div{position:static}.pg{position:relative;display:grid;grid-template-columns:var(--p) minmax(0,1fr);border-radius:14px;box-shadow:inset 0 0 0 1px var(--line2)}.pg+.pg{margin-top:14px}
 .ph{padding:16px 20px;border-radius:14px 0 0 14px;background:var(--head);box-shadow:inset 0 0 0 1px var(--line2)}.ph>div{position:sticky;top:52px}.ph h2{font-size:var(--f2);font-weight:var(--w8);line-height:22px;letter-spacing:-.02em}.ph p{margin-top:6px;font-size:var(--f1);line-height:20px;color:var(--sub)}.ph p b{color:var(--text)}.ph p b.late{color:var(--bad)}.ph p b.soon{color:var(--blue)}
 .all .u{border-radius:0}.all .u+.u{border-top:1px solid var(--line)}.all .u.on{background:var(--on)}.all .u:first-child{border-top-right-radius:14px}.all .u:last-child{border-bottom-right-radius:14px}.all .u{margin:0 1px 0 0}.all .u:first-child{margin-top:1px}.all .u:last-child{margin-bottom:1px}
 .pg>div:last-child{display:grid}.all .go{grid-template-columns:var(--g);gap:0 14px;height:100%;min-height:52px;padding:0 18px;font-size:var(--f2);line-height:20px}.all .go>span,.all .go>b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.all .go .m{color:var(--sub)}.all .go .r{text-align:right;font-weight:var(--w7)}.all .go .r.no{font-weight:var(--w4);color:var(--sub)}.all .go .r.ck1{font-weight:var(--w4)}.all .go .x3{grid-column:span 3}.all .go .late{color:var(--bad)}.all .go .soon{color:var(--blue)}
@@ -192,7 +192,7 @@ dialog{transform:translateY(16px)}dialog[open],dialog[open]::backdrop{opacity:1;
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=516f73cb"></script>
+<script src="store.js?v=25af82cc"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
@@ -587,9 +587,9 @@ function flow(sel, change, swap) {
   const pos = e => { const m = getComputedStyle(e).transform; return e.offsetTop + (m && m !== 'none' ? new DOMMatrixReadOnly(m).m42 : 0); };
   const seen = e => { const r = e.getBoundingClientRect(); return r.bottom > -80 && r.top < innerHeight + 80; };
   const old = new Map([...document.querySelectorAll(sel)].map(e => [key(e), [e, e.offsetTop, pos(e), seen(e)]])), n0 = $('main').childElementCount;
-  const txt = new Map([...document.querySelectorAll(TEXT)].map(e => [spot(e), e.textContent])), had = !!$('det'), w0 = document.querySelector('.lp')?.offsetWidth;
+  const txt = new Map([...document.querySelectorAll(TEXT)].map(e => [spot(e), e.textContent])), had = !!$('det');
   change();
-  if (swap) return morph(w0);
+  if (swap) return morph();
   const now = [...document.querySelectorAll(sel)].map(e => [e, old.get(key(e)), e.offsetTop, seen(e)]), jobs = [];
   for (const [e, o, top, on] of now) {
     if (!o) { if (old.size && n0 > 1 && on) jobs.push([e, [{opacity:0}, {opacity:1}]]); continue; }
@@ -599,11 +599,11 @@ function flow(sel, change, swap) {
   if (had) document.querySelectorAll(TEXT).forEach(e => { if (txt.has(spot(e)) && txt.get(spot(e)) !== e.textContent) jobs.push([e, [{opacity:.15}, {opacity:1}]]); });
   for (const [e, f, mv] of jobs) { if (mv) e.getAnimations().forEach(a => a instanceof CSSTransition || a.cancel()); glide(e, f); }
 }
-/* 처리할 일과 전체 계약 전환: 카드가 넓어지며 내용이 한 번에 떠오른다. 글자는 날아다니지 않게 제자리에 둔다 */
-function morph(w0) {
-  const lp = document.querySelector('.lp'), w1 = lp?.offsetWidth;
-  if (lp && w0 && w1 > w0) glide(lp, [{clipPath:`inset(0 ${w1 - w0}px 0 0 round 18px)`}, {clipPath:'inset(0 0 0 0 round 18px)'}]);
-  if ($('l')) glide($('l'), [{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}]);
+/* 처리할 일과 전체 계약 전환: 내용이 한 장으로 떠오른다. 카드 폭을 늘리는 움직임은 매번 다시 그려 끊기므로 쓰지 않는다. 글자는 날아다니지 않게 제자리에 둔다 */
+function morph() {
+  /* 떠오르는 동안만 따라오는 칸 고정을 푼다. 고정된 칸마다 따로 그리느라 끊기는 것을 막는다 */
+  const l = $('l'), m = $('main'), a = l && glide(l, [{opacity:0, transform:'translateY(10px)'}, {opacity:1, transform:'none'}]);
+  if (a && !l.scrollTop) { m.classList.add('rise'); a.onfinish = a.oncancel = () => m.classList.remove('rise'); l.addEventListener('scroll', () => m.classList.remove('rise'), {once:true}); }
   if ($('det')) glide($('det'), [{opacity:0, transform:'translateX(28px)'}, {opacity:1, transform:'none'}]);
 }
 /* 부드러운 스크롤. 사용자가 휠이나 손가락을 대면 바로 멈춘다 */
