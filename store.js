@@ -62,7 +62,7 @@
   latest(); document.addEventListener('visibilitychange', () => { if (!document.hidden) latest(); }); setInterval(latest, 120000);
 
   /* 어디에 저장되는지 늘 보이는 안내 줄 */
-  const when = s => { const d = new Date(s), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
+  const when = s => { const d = new Date(s), p = n => String(n).padStart(2, '0'); return `${String(d.getFullYear()).slice(2)}.${p(d.getMonth()+1)}.${p(d.getDate())} ${p(d.getHours())}:${p(d.getMinutes())}`; };
   function bar() {
     const el = document.getElementById('store'); if (!el || !shared) return;
     const b = document.createElement('b'), s = document.createElement('span'); el.replaceChildren(b, s);
