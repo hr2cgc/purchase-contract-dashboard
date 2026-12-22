@@ -224,7 +224,7 @@ main{padding:0 24px 24px}#hd{display:flex;align-items:stretch;gap:22px;height:va
 @media(max-width:1700px){.cw{font-size:13.5px}.mk span{font-size:12.5px;padding:0 3px}}
 @media(max-width:1240px){.cw{min-width:0;font-size:13px;--p:140px;--v:160px;--u:86px;--z:184px}.ch>div{padding:0 7px}.gp>button,.rr>.n{padding:0 7px}.zz{padding:0 7px}}
 @media(max-width:1180px){.ch{position:static}}
-@media(max-width:860px){main{overflow-x:auto}.cw{min-width:900px}}
+@media(max-width:1010px){main{overflow-x:auto}.cw{min-width:976px}}
 main{padding-bottom:4px}
 </style>
 </head>
@@ -240,7 +240,7 @@ main{padding-bottom:4px}
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=80d2d54b"></script>
+<script src="store.js?v=f217a9ee"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
@@ -539,14 +539,14 @@ function listHTML() {
   if (!n) return nothing();
   const mon = []; for (let d = new Date(A); d < B; d = new Date(d.getFullYear(), d.getMonth() + 1, 1)) mon.push(d);
   const t = today(), tx = X(t), inT = tx >= 0 && tx <= 100, lines = mon.slice(1).map(d => `<span class="tl1" style="left:${X(d)}%"></span>`).join('') + (inT ? `<span class="tl1 w" style="left:${tx}%;width:${Math.min(100, X(new Date(+t + SOON * DAYMS))) - tx}%"></span><span class="tl1 t" style="left:${tx}%"></span>` : '');
-  const nar = innerWidth <= 1240, vw = Math.max(nar ? 900 : 1180, innerWidth - 48), cl = (lo, v, hi) => Math.max(lo, Math.min(hi, v * innerWidth / 100)), W = nar ? vw - 570 : vw - cl(180, 15.2, 292) - cl(230, 16.6, 320) - cl(100, 6.6, 128) - cl(196, 12, 232);
+  const nar = innerWidth <= 1240, vw = Math.max(nar ? 976 : 1180, innerWidth - 48), cl = (lo, v, hi) => Math.max(lo, Math.min(hi, v * innerWidth / 100)), W = nar ? vw - 570 : vw - cl(180, 15.2, 292) - cl(230, 16.6, 320) - cl(100, 6.6, 128) - cl(196, 12, 232);
   return `<div class="cw" style="--n:${Math.max(n, 12)}"><div class="ch" data-k="ch"><div>매출 계약(사업명)</div><div>매입 계약</div><div class="ax">${mon.map((d, j) => `<span style="left:${X(d)}%">${nar || j && d.getMonth() ? '' : d.getFullYear() + '년 '}${d.getMonth() + 1}월</span>`).join('')}${inT ? `<span class="now" style="left:${tx}%">오늘 ${pad(t.getMonth() + 1)}.${pad(t.getDate())}</span>` : ''}</div><div>날짜 미정</div><div>지금 할 일</div></div>
 ${gs.map(g => `<div class="gp fl${g.length === 1 ? ' o' : ''}" data-k="${esc(g[0].c.projectId)}"><button data-act="edit" ${idA(g[0].c)} data-f="project">${esc(g[0].c.project || '사업명 없음')}</button><div>${g.map(x => barHTML(x, X, lines, W)).join('')}</div></div>`).join('')}</div>`;
 }
 function barHTML({c, iss}, X, lines, W) {
   const id = idA(c), ys = [...iss].sort(byUrgent), y = S.st !== 'all' && ys.find(y => y.k === S.st) || ys[0], t = typeOf(c), ps = live(c), s = c.start && X(parse(c.start)), e = c.end && X(parse(c.end));
   const on = ps.filter(p => p.date).map(p => ({p, x:X(parse(p.date))})).sort((a, b) => a.x - b.x), vis = on.filter(o => o.x >= 0 && o.x < 100), L = on.filter(o => o.x < 0), R = on.filter(o => o.x >= 100), und = ps.filter(p => !p.date && !p.paid);
-  const marks = vis.map((o, j) => { const p = o.p, z = p.paid ? null : iss.filter(y => y.pay === p.id).sort(byUrgent)[0], bad = z?.why === '문제', nx = vis[j + 1], tight = (100 - o.x) / 100 * W < 104 && o.x / 100 * W > 104 || nx && (nx.x - o.x) / 100 * W < 92;
+  const marks = vis.map((o, j) => { const p = o.p, z = p.paid ? null : iss.filter(y => y.pay === p.id).sort(byUrgent)[0], bad = z?.why === '문제', nx = vis[j + 1], room = (payName(c, p).length + 6) * 8.2 + 12 + (bad ? 40 : 0), tight = (100 - o.x) / 100 * W < room && o.x / 100 * W > room || nx && (nx.x - o.x) / 100 * W < 92;
     return `<button class="mk ${p.paid ? 'paid' : z && z.k !== 'check' ? z.k : ''}${tight ? ' lf' : ''}" style="left:${o.x}%" data-k="${esc(p.id)}" data-p="${esc(p.id)}" data-act="pay" ${id} data-pay="${esc(p.id)}" aria-label="${payName(c, p)} ${p.date}${p.paid ? ' 지급 완료' : ''}"><i></i><span>${payName(c, p)} ${mdd(p.date)}${bad ? ` ${DOC[z.at.split(/[.]/).at(-1)] || ''} X` : ''}</span></button>`; }).join('');
   const go = (a, k) => a.length ? `<button class="off ${k}" data-act="tm" data-to="${a.at(k === 'l' ? -1 : 0).p.date}">${k === 'l' ? '이전' : '이후'} ${a.length}건</button>` : '';
   /* 날짜 없는 지급: 기성은 이어진 회차를 묶어 보인다 */
