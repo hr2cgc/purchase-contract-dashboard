@@ -1,0 +1,2318 @@
+{
+ "updated": "2026-12-22T02:08:24Z",
+ "contracts": {
+  "c01": {
+   "kind": "purchase",
+   "project": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
+   "vendor": "케이시스",
+   "name": "경상남도 AI 관광 통합포털 구축",
+   "pm": "Martin",
+   "start": "2026-10-15",
+   "end": "2027-06-30",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-11-13",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c01a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c01z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 1,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "1afit07",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.226Z",
+   "note": ""
+  },
+  "c02": {
+   "kind": "purchase",
+   "project": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
+   "vendor": "네오비트",
+   "name": "AI 플랫폼 시스템 장비 솔루션 공급",
+   "pm": "Louis",
+   "start": "2026-10-15",
+   "end": "2027-06-30",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-12-10",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c02a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c02z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 2,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.226Z",
+   "note": ""
+  },
+  "c03": {
+   "kind": "purchase",
+   "project": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
+   "vendor": "에스엠에스",
+   "name": "통합로그분석 솔루션 공급",
+   "pm": "Louis",
+   "start": "2026-11-02",
+   "end": "2026-12-20",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-12-10",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c03a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "2026-12-24",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c03z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 3,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "6nip89",
+     "6nip89",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "4w2e6k3n375v": {
+   "kind": "purchase",
+   "project": "데이터허브 시범솔루션 발굴사업(경남AI관광서비스 플랫폼 구축)",
+   "vendor": "개발공작실",
+   "name": "AI 분석·추천 솔루션 공급",
+   "pm": "Louis",
+   "start": "2026-12-03",
+   "end": "2027-06-30",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "",
+    "receive": "",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "",
+      "tax": "O"
+     },
+     "date": "2026-12-24",
+     "dateNA": false,
+     "dateText": "",
+     "id": "053b0g3o6f1u",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "503x6w5q2q3n",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 4,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "6nip89",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:56:51.075Z",
+   "updatedAt": "2026-12-22T01:56:51.232Z",
+   "note": ""
+  },
+  "c04": {
+   "kind": "purchase",
+   "project": "도서형 기후·해양 재난 AX 실증사업(NIA)_제주",
+   "vendor": "제이디원",
+   "name": "VLM 솔루션 라이선스 구매_1차년도",
+   "pm": "David",
+   "start": "2026-11-04",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "NA",
+      "tax": "O"
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c04a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c04z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 5,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "1afit07",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "c05": {
+   "kind": "purchase",
+   "project": "도서형 기후·해양 재난 AX 실증사업(NIA)_제주",
+   "vendor": "개발공작실",
+   "name": "재난대응 AX HUB 서비스 UIUX 개발지원 용역",
+   "pm": "David",
+   "start": "2026-11-04",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-11-30",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c05a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "2026-12-24",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c05z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 6,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1flhh6h",
+     "1p6dycu",
+     "1p6dycu",
+     "1flhh6h",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "c06": {
+   "kind": "purchase",
+   "project": "도서형 기후·해양 재난 AX 실증사업(NIA)_제주",
+   "vendor": "순수소프트",
+   "name": "AX 실증서비스 AX HUB 분석 모듈 구축 용역",
+   "pm": "David",
+   "start": "2026-11-04",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-11-30",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c06a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "2026-12-24",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c06z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 7,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1flhh6h",
+     "1p6dycu",
+     "1p6dycu",
+     "1flhh6h",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "c07": {
+   "kind": "purchase",
+   "project": "수원시 포트홀 탐지 데이터플랫폼 인프라 구축",
+   "vendor": "소노텍",
+   "name": "데이터플랫폼 인프라용 서버 납품외 건",
+   "pm": "Louis",
+   "start": "2026-11-04",
+   "end": "2026-12-22",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "bond": "O",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c07a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c07z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 8,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "122qzl0",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "c08": {
+   "kind": "purchase",
+   "project": "평택시 탄소중립 도시통합 데이터허브 구축사업",
+   "vendor": "이노팸",
+   "name": "대시민 온라인 포털 서비스 (경기도) 개발",
+   "pm": "David",
+   "start": "2026-09-01",
+   "end": "2026-11-26",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-10-12",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c08a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c08z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 9,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "1afit07",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.232Z",
+   "note": ""
+  },
+  "c09": {
+   "kind": "purchase",
+   "project": "평택시 탄소중립 도시통합 데이터허브 구축사업",
+   "vendor": "소다시스템",
+   "name": "데이터 분석 패키지 및 데이터 마켓플레이스 모듈 구매",
+   "pm": "David",
+   "start": "2026-09-02",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "",
+    "legal": "",
+    "receive": "",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "bond": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "6d3s29105f0r",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "413x5c284d57",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 10,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.227Z",
+   "note": ""
+  },
+  "c10": {
+   "kind": "purchase",
+   "project": "평택시 탄소중립 도시통합 데이터허브 구축사업",
+   "vendor": "디엔에이클라우드",
+   "name": "클라우드 서비스 제공 계약",
+   "pm": "David",
+   "start": "2027-01-01",
+   "end": "2029-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "NA",
+    "bond": "NA",
+    "legal": "O",
+    "receive": "NA",
+    "send": "NA"
+   },
+   "pays": [],
+   "none": [
+    "adv",
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": true,
+   "order": 11,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.229Z",
+   "note": ""
+  },
+  "c11": {
+   "kind": "purchase",
+   "project": "25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+   "vendor": "엘지경영개발원",
+   "name": "Amendment to EXAONE Partnership Agreement",
+   "pm": "David",
+   "start": "2026-02-02",
+   "end": "2027-02-01",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "NA",
+    "legal": "O",
+    "receive": "NA",
+    "send": "NA"
+   },
+   "pays": [],
+   "none": [
+    "adv",
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 12,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "1afit07",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.229Z",
+   "note": ""
+  },
+  "c12": {
+   "kind": "purchase",
+   "project": "25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+   "vendor": "개발공작실",
+   "name": "제주 데이터 카탈로그 개발 용역",
+   "pm": "David",
+   "start": "2026-08-10",
+   "end": "2026-11-26",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-09-23",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c12a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c12z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 13,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.232Z",
+   "note": ""
+  },
+  "c13": {
+   "kind": "purchase",
+   "project": "25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+   "vendor": "메티스정보",
+   "name": "데이터 연계 및 수집 파이프라인 구축 용역",
+   "pm": "David",
+   "start": "2026-08-03",
+   "end": "2026-11-26",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-09-10",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c13a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c13z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 14,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.232Z",
+   "note": ""
+  },
+  "c14": {
+   "kind": "purchase",
+   "project": "25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+   "vendor": "사운드마인드",
+   "name": "제주스마트도시 데이터허브 시범솔루션 발굴사업 음성녹취전사 및 텍스트 분석 AI 솔루션 공급 및 연계 개발 용역",
+   "pm": "David",
+   "start": "2026-06-08",
+   "end": "2026-11-26",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-08-31",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c14a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c14z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 15,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 31.2,
+    "n": 2,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.233Z",
+   "note": ""
+  },
+  "c15": {
+   "kind": "purchase",
+   "project": "25년 제주스마트도시 데이터허브 시범솔루션 발굴사업",
+   "vendor": "티플리스",
+   "name": "콜센터 주정차 상담이력 전송 개발 용역",
+   "pm": "David",
+   "start": "2026-09-18",
+   "end": "2026-11-26",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": "O"
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "6w1t0l131v6p",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [
+    "adv",
+    "mid"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 16,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.229Z",
+   "note": ""
+  },
+  "c16": {
+   "kind": "purchase",
+   "project": "스마트도시 데이터허브 시범솔루션 발굴사업(충청북도)",
+   "vendor": "시큐웨어",
+   "name": "(변경) 충청북도 LLM기반 챗봇 및 관광정보서비스 플랫폼 납품 구매",
+   "pm": "David",
+   "start": "2026-04-13",
+   "end": "2026-12-15",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "NA",
+      "bond": "O",
+      "tax": "NA"
+     },
+     "date": "",
+     "dateNA": true,
+     "dateText": "",
+     "id": "c16a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    }
+   ],
+   "none": [
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 17,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 2,
+    "s": [
+     "1afit07",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.229Z",
+   "note": ""
+  },
+  "c17": {
+   "kind": "purchase",
+   "project": "스마트도시 데이터허브 시범솔루션 발굴사업(충청북도)",
+   "vendor": "시큐웨어",
+   "name": "(변경) 충청북도 대국민·행정용AI 분석모델 기반 대시보드 개발",
+   "pm": "David",
+   "start": "2026-04-08",
+   "end": "2026-12-15",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "NA",
+      "bond": "O",
+      "tax": "NA"
+     },
+     "date": "",
+     "dateNA": true,
+     "dateText": "",
+     "id": "c17a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    }
+   ],
+   "none": [
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 18,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 2,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.229Z",
+   "note": ""
+  },
+  "c18": {
+   "kind": "purchase",
+   "project": "스마트도시 데이터허브 시범솔루션 발굴사업(충청북도)",
+   "vendor": "에이테크",
+   "name": "충북 스마트시티 데이터허브 연계 업무 (울산 시범솔루션 연계를 위한 광역 데이터허브 연계)",
+   "pm": "David",
+   "start": "",
+   "end": "",
+   "amount": null,
+   "steps": {
+    "approval": "NA",
+    "bond": "NA",
+    "legal": "",
+    "receive": "NA",
+    "send": "NA"
+   },
+   "pays": [],
+   "none": [
+    "adv",
+    "mid",
+    "bal"
+   ],
+   "gray": [
+    "start",
+    "end"
+   ],
+   "hold": true,
+   "order": 19,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 31.2,
+    "n": 2,
+    "s": [
+     "",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "l4pypb",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.230Z",
+   "note": ""
+  },
+  "c19": {
+   "kind": "purchase",
+   "project": "2026년 스마트도시 데이터허브 유지관리 용역_제주특별자치도",
+   "vendor": "유비즈정보기술",
+   "name": "데이터 품질 및 정합성 검증 용역",
+   "pm": "David",
+   "start": "2026-08-01",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "X",
+      "tax": "O"
+     },
+     "date": "2026-08-31",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c19a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c19z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 20,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "122qzl0",
+     "3lewn",
+     "3lewn",
+     "3lewn",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "1p6dycu",
+     "3lewn"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T02:06:00.000Z",
+   "note": ""
+  },
+  "c20": {
+   "kind": "purchase",
+   "project": "스마트시티 데이터허브 외 유지보수_경상남도",
+   "vendor": "시큐웨어",
+   "name": "경남 데이터허브 SW 기술지원 계약",
+   "pm": "David",
+   "start": "2026-08-01",
+   "end": "2026-12-31",
+   "amount": 11880000,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": 1694000,
+     "checks": {},
+     "date": "",
+     "id": "c20p1",
+     "paid": false,
+     "ratio": null,
+     "type": "prog"
+    },
+    {
+     "amount": 1694000,
+     "checks": {},
+     "date": "",
+     "id": "c20p2",
+     "paid": false,
+     "ratio": null,
+     "type": "prog"
+    },
+    {
+     "amount": 1694000,
+     "checks": {},
+     "date": "",
+     "id": "c20p3",
+     "paid": false,
+     "ratio": null,
+     "type": "prog"
+    },
+    {
+     "amount": 1694000,
+     "checks": {},
+     "date": "",
+     "id": "c20p4",
+     "paid": false,
+     "ratio": null,
+     "type": "prog"
+    },
+    {
+     "amount": 5104000,
+     "checks": {},
+     "date": "",
+     "id": "c20p5",
+     "paid": false,
+     "ratio": null,
+     "type": "prog"
+    }
+   ],
+   "none": [
+    "adv",
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 21,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 31.2,
+    "n": 2,
+    "s": [
+     "1x83y6c",
+     "1afit07",
+     "1afit07",
+     "1afit07",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1xc5clr",
+     "1afit07"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.230Z",
+   "note": ""
+  },
+  "c21": {
+   "kind": "purchase",
+   "project": "아산시 강소형 스마트시티 조성사업 서비스 인프라 구축 용역",
+   "vendor": "데이터센트릭",
+   "name": "정보관리서비스 분석 모듈 구매",
+   "pm": "David",
+   "start": "2026-08-01",
+   "end": "2026-10-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "O",
+      "tax": "O"
+     },
+     "date": "2026-09-15",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c21a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c21z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 22,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 31.2,
+    "n": 2,
+    "s": [
+     "1o4vo83",
+     "18uq9tm",
+     "18uq9tm",
+     "1afit07",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1flhh6h",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1flhh6h",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm",
+     "1nmzbcj"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.230Z",
+   "note": ""
+  },
+  "c22": {
+   "kind": "purchase",
+   "project": "아산시 강소형 스마트시티 조성사업 서비스 인프라 구축 용역",
+   "vendor": "데이터센트릭",
+   "name": "(변경) 정보관리서비스 분석 모듈 구매",
+   "pm": "David",
+   "start": "2026-08-01",
+   "end": "2026-12-15",
+   "amount": null,
+   "steps": {
+    "approval": "",
+    "bond": "",
+    "legal": "",
+    "receive": "",
+    "send": ""
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "NA",
+      "bond": "",
+      "tax": "NA"
+     },
+     "date": "",
+     "dateNA": true,
+     "dateText": "",
+     "id": "1k6e0c2o6k54",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "2h1t6f27072f",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 23,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 31.2,
+    "n": 2,
+    "s": [
+     "",
+     "18uq9tm",
+     "18uq9tm",
+     "1afit07",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1gmlj7y",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "1gmlj7y",
+     "1gmlj7y",
+     "1flhh6h",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm",
+     "1nmzbcj"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.230Z",
+   "note": ""
+  },
+  "c23": {
+   "kind": "purchase",
+   "project": "아산시 강소형 스마트시티 조성사업 서비스 인프라 구축 용역",
+   "vendor": "엔투엠",
+   "name": "(변경) 아산시 강소형 스마트도시 데이터 마켓플레이스 모듈 구매",
+   "pm": "David",
+   "start": "2026-02-01",
+   "end": "2026-12-15",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "NA",
+      "bond": "O",
+      "tax": "NA"
+     },
+     "date": "",
+     "dateNA": true,
+     "dateText": "",
+     "id": "c23a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "tax": "O"
+     },
+     "date": "2026-12-10",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c23m",
+     "paid": false,
+     "ratio": null,
+     "type": "mid"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c23z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 24,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 2,
+    "s": [
+     "",
+     "18uq9tm",
+     "18uq9tm",
+     "1afit07",
+     "1flhh6h",
+     "1gmlj7y",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "1flhh6h",
+     "1flhh6h",
+     "1p6dycu",
+     "1flhh6h",
+     "18uq9tm",
+     "1flhh6h",
+     "18uq9tm"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.230Z",
+   "note": ""
+  },
+  "c24": {
+   "kind": "purchase",
+   "project": "아산시 강소형 스마트시티 조성사업 서비스 인프라 구축 용역",
+   "vendor": "지미디어",
+   "name": "(변경) 아산시 강소형 스마트도시 조성사업용 AI관제 플랫폼 구매",
+   "pm": "David",
+   "start": "2026-02-01",
+   "end": "2026-12-15",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "NA",
+      "bond": "O",
+      "tax": "NA"
+     },
+     "date": "",
+     "dateNA": true,
+     "dateText": "",
+     "id": "c24a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "tax": "O"
+     },
+     "date": "2026-11-30",
+     "dateNA": false,
+     "dateText": "",
+     "id": "282d6b0i5d3t",
+     "paid": false,
+     "ratio": null,
+     "type": "mid"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c24z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 25,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 2,
+    "s": [
+     "",
+     "18uq9tm",
+     "18uq9tm",
+     "1afit07",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.231Z",
+   "note": ""
+  },
+  "c25": {
+   "kind": "purchase",
+   "project": "AI 기반 도로 포트홀 검출 및 알림 서비스 구축사업",
+   "vendor": "소다시스템",
+   "name": "도로위험정보 분석용 예측, 공간처리 모듈 구매",
+   "pm": "David",
+   "start": "2026-08-20",
+   "end": "2027-01-19",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "대체",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "대체",
+      "tax": "O"
+     },
+     "date": "2026-08-31",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c25a",
+     "paid": true,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c25z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 26,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm",
+     "1afit07",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm",
+     "18uq9tm"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T02:04:11.147Z",
+   "note": ""
+  },
+  "c26": {
+   "kind": "purchase",
+   "project": "한국전력공사 154kV 방여울SS 전력통신설비 시설공사",
+   "vendor": "융창",
+   "name": "(변경) 스마트정류장 통합플랫폼 구매",
+   "pm": "Solbi",
+   "start": "2026-09-24",
+   "end": "2026-12-19",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "O",
+    "legal": "",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [],
+   "none": [
+    "adv",
+    "mid",
+    "bal"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 27,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "t0nncg",
+     "t0nncg",
+     "t0nncg",
+     "t0nncg",
+     "1t41303",
+     "1t41303",
+     "1t41303",
+     "1t41303",
+     "1t41303",
+     "1t41303",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "vgsamp",
+     "vgsamp",
+     "vgsamp",
+     "t0nncg"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.231Z",
+   "note": ""
+  },
+  "c27": {
+   "kind": "purchase",
+   "project": "클라우드 인프라 및 통합 운영 서버 공급",
+   "vendor": "에스비정보기술",
+   "name": "클라우드 인프라 및 통합 운영 서버 공급",
+   "pm": "Morgan",
+   "start": "2026-11-02",
+   "end": "2026-12-31",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "대체",
+    "legal": "O",
+    "receive": "O",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "bond": "대체",
+      "tax": "O"
+     },
+     "date": "2026-12-10",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c27a",
+     "paid": false,
+     "ratio": null,
+     "type": "adv"
+    },
+    {
+     "amount": null,
+     "checks": {
+      "appr": "O",
+      "tax": "O"
+     },
+     "date": "",
+     "dateNA": false,
+     "dateText": "미정",
+     "id": "c27z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [],
+   "gray": [],
+   "hold": false,
+   "order": 28,
+   "mergeVendor": false,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "td2ju1",
+     "td2ju1",
+     "tk7qm2",
+     "tk7qm2",
+     "qu6vzy",
+     "6nip89",
+     "6nip89",
+     "6nip89",
+     "6nip89",
+     "1flhh6h",
+     "1flhh6h",
+     "1flhh6h",
+     "6nip89",
+     "1cjtz09",
+     "1flhh6h",
+     "6nip89",
+     "1cjtz09",
+     "6nip89",
+     "6nip89",
+     "1cjtz09",
+     "tk7qm2"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.231Z",
+   "note": ""
+  },
+  "c28": {
+   "kind": "purchase",
+   "project": "클라우드 인프라 및 통합 운영 서버 공급",
+   "vendor": "에스비정보기술",
+   "name": "IoT 보안 솔루션 설치 및 컨설팅(이에스엘)",
+   "pm": "Morgan",
+   "start": "2026-12-01",
+   "end": "2027-02-28",
+   "amount": null,
+   "steps": {
+    "approval": "O",
+    "bond": "대체",
+    "legal": "O",
+    "receive": "",
+    "send": "O"
+   },
+   "pays": [
+    {
+     "amount": null,
+     "checks": {
+      "appr": "",
+      "tax": ""
+     },
+     "date": "2026-12-15",
+     "dateNA": false,
+     "dateText": "",
+     "id": "c28z",
+     "paid": false,
+     "ratio": null,
+     "type": "bal"
+    }
+   ],
+   "none": [
+    "adv",
+    "mid"
+   ],
+   "gray": [],
+   "hold": false,
+   "order": 29,
+   "mergeVendor": true,
+   "fmt": {
+    "h": 0,
+    "n": 1,
+    "s": [
+     "",
+     "",
+     "tk7qm2",
+     "tk7qm2",
+     "qu6vzy",
+     "6nip89",
+     "6nip89",
+     "6nip89",
+     "1cjtz09",
+     "1flhh6h",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "18ud49e",
+     "tk7qm2",
+     "tk7qm2",
+     "1cjtz09",
+     "tk7qm2"
+    ]
+   },
+   "createdAt": "2026-12-22T01:30:00.000Z",
+   "updatedAt": "2026-12-22T01:56:51.231Z",
+   "note": ""
+  }
+ },
+ "templates": {
+  "purchase": {
+   "json": "{\"sheet\":\"매입 계약 진행 현황\",\"cols\":[\"project\",\"vendor\",\"name\",\"pm\",\"start\",\"end\",\"s.approval\",\"s.send\",\"s.receive\",\"s.bond\",\"p.adv.bond\",\"p.adv.tax\",\"p.adv.appr\",\"p.adv.date\",\"p.mid.tax\",\"p.mid.appr\",\"p.mid.date\",\"p.bal.tax\",\"p.bal.appr\",\"p.bal.date\",\"note\"],\"headRow\":2,\"view\":{\"workbookViewId\":0,\"rightToLeft\":false,\"state\":\"frozen\",\"xSplit\":3,\"ySplit\":1,\"showRuler\":true,\"showRowColHeaders\":true,\"showGridLines\":false,\"zoomScale\":145,\"zoomScaleNormal\":145},\"widths\":[50.69921875,14.69921875,52.19921875,10.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,14.69921875,80.69921875],\"defH\":15.6,\"gray\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"theme\":0,\"tint\":-0.0499893185216834},\"bgColor\":{\"indexed\":64}},\"theme\":\"<?xml version=\\\"1.0\\\" encoding=\\\"UTF-8\\\" standalone=\\\"yes\\\"?>\\r\\n<a:theme xmlns:a=\\\"http://schemas.openxmlformats.org/drawingml/2006/main\\\" name=\\\"Office 테마\\\"><a:themeElements><a:clrScheme name=\\\"Office\\\"><a:dk1><a:sysClr val=\\\"windowText\\\" lastClr=\\\"000000\\\"/></a:dk1><a:lt1><a:sysClr val=\\\"window\\\" lastClr=\\\"FFFFFF\\\"/></a:lt1><a:dk2><a:srgbClr val=\\\"0E2841\\\"/></a:dk2><a:lt2><a:srgbClr val=\\\"E8E8E8\\\"/></a:lt2><a:accent1><a:srgbClr val=\\\"156082\\\"/></a:accent1><a:accent2><a:srgbClr val=\\\"E97132\\\"/></a:accent2><a:accent3><a:srgbClr val=\\\"196B24\\\"/></a:accent3><a:accent4><a:srgbClr val=\\\"0F9ED5\\\"/></a:accent4><a:accent5><a:srgbClr val=\\\"A02B93\\\"/></a:accent5><a:accent6><a:srgbClr val=\\\"4EA72E\\\"/></a:accent6><a:hlink><a:srgbClr val=\\\"467886\\\"/></a:hlink><a:folHlink><a:srgbClr val=\\\"96607D\\\"/></a:folHlink></a:clrScheme><a:fontScheme name=\\\"Office\\\"><a:majorFont><a:latin typeface=\\\"Aptos Display\\\" panose=\\\"02110004020202020204\\\"/><a:ea typeface=\\\"\\\"/><a:cs typeface=\\\"\\\"/><a:font script=\\\"Jpan\\\" typeface=\\\"游ゴシック Light\\\"/><a:font script=\\\"Hang\\\" typeface=\\\"맑은 고딕\\\"/><a:font script=\\\"Hans\\\" typeface=\\\"等线 Light\\\"/><a:font script=\\\"Hant\\\" typeface=\\\"新細明體\\\"/><a:font script=\\\"Arab\\\" typeface=\\\"Times New Roman\\\"/><a:font script=\\\"Hebr\\\" typeface=\\\"Times New Roman\\\"/><a:font script=\\\"Thai\\\" typeface=\\\"Tahoma\\\"/><a:font script=\\\"Ethi\\\" typeface=\\\"Nyala\\\"/><a:font script=\\\"Beng\\\" typeface=\\\"Vrinda\\\"/><a:font script=\\\"Gujr\\\" typeface=\\\"Shruti\\\"/><a:font script=\\\"Khmr\\\" typeface=\\\"MoolBoran\\\"/><a:font script=\\\"Knda\\\" typeface=\\\"Tunga\\\"/><a:font script=\\\"Guru\\\" typeface=\\\"Raavi\\\"/><a:font script=\\\"Cans\\\" typeface=\\\"Euphemia\\\"/><a:font script=\\\"Cher\\\" typeface=\\\"Plantagenet Cherokee\\\"/><a:font script=\\\"Yiii\\\" typeface=\\\"Microsoft Yi Baiti\\\"/><a:font script=\\\"Tibt\\\" typeface=\\\"Microsoft Himalaya\\\"/><a:font script=\\\"Thaa\\\" typeface=\\\"MV Boli\\\"/><a:font script=\\\"Deva\\\" typeface=\\\"Mangal\\\"/><a:font script=\\\"Telu\\\" typeface=\\\"Gautami\\\"/><a:font script=\\\"Taml\\\" typeface=\\\"Latha\\\"/><a:font script=\\\"Syrc\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Orya\\\" typeface=\\\"Kalinga\\\"/><a:font script=\\\"Mlym\\\" typeface=\\\"Kartika\\\"/><a:font script=\\\"Laoo\\\" typeface=\\\"DokChampa\\\"/><a:font script=\\\"Sinh\\\" typeface=\\\"Iskoola Pota\\\"/><a:font script=\\\"Mong\\\" typeface=\\\"Mongolian Baiti\\\"/><a:font script=\\\"Viet\\\" typeface=\\\"Times New Roman\\\"/><a:font script=\\\"Uigh\\\" typeface=\\\"Microsoft Uighur\\\"/><a:font script=\\\"Geor\\\" typeface=\\\"Sylfaen\\\"/><a:font script=\\\"Armn\\\" typeface=\\\"Arial\\\"/><a:font script=\\\"Bugi\\\" typeface=\\\"Leelawadee UI\\\"/><a:font script=\\\"Bopo\\\" typeface=\\\"Microsoft JhengHei\\\"/><a:font script=\\\"Java\\\" typeface=\\\"Javanese Text\\\"/><a:font script=\\\"Lisu\\\" typeface=\\\"Segoe UI\\\"/><a:font script=\\\"Mymr\\\" typeface=\\\"Myanmar Text\\\"/><a:font script=\\\"Nkoo\\\" typeface=\\\"Ebrima\\\"/><a:font script=\\\"Olck\\\" typeface=\\\"Nirmala UI\\\"/><a:font script=\\\"Osma\\\" typeface=\\\"Ebrima\\\"/><a:font script=\\\"Phag\\\" typeface=\\\"Phagspa\\\"/><a:font script=\\\"Syrn\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Syrj\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Syre\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Sora\\\" typeface=\\\"Nirmala UI\\\"/><a:font script=\\\"Tale\\\" typeface=\\\"Microsoft Tai Le\\\"/><a:font script=\\\"Talu\\\" typeface=\\\"Microsoft New Tai Lue\\\"/><a:font script=\\\"Tfng\\\" typeface=\\\"Ebrima\\\"/></a:majorFont><a:minorFont><a:latin typeface=\\\"Aptos Narrow\\\" panose=\\\"02110004020202020204\\\"/><a:ea typeface=\\\"\\\"/><a:cs typeface=\\\"\\\"/><a:font script=\\\"Jpan\\\" typeface=\\\"游ゴシック\\\"/><a:font script=\\\"Hang\\\" typeface=\\\"맑은 고딕\\\"/><a:font script=\\\"Hans\\\" typeface=\\\"等线\\\"/><a:font script=\\\"Hant\\\" typeface=\\\"新細明體\\\"/><a:font script=\\\"Arab\\\" typeface=\\\"Arial\\\"/><a:font script=\\\"Hebr\\\" typeface=\\\"Arial\\\"/><a:font script=\\\"Thai\\\" typeface=\\\"Tahoma\\\"/><a:font script=\\\"Ethi\\\" typeface=\\\"Nyala\\\"/><a:font script=\\\"Beng\\\" typeface=\\\"Vrinda\\\"/><a:font script=\\\"Gujr\\\" typeface=\\\"Shruti\\\"/><a:font script=\\\"Khmr\\\" typeface=\\\"DaunPenh\\\"/><a:font script=\\\"Knda\\\" typeface=\\\"Tunga\\\"/><a:font script=\\\"Guru\\\" typeface=\\\"Raavi\\\"/><a:font script=\\\"Cans\\\" typeface=\\\"Euphemia\\\"/><a:font script=\\\"Cher\\\" typeface=\\\"Plantagenet Cherokee\\\"/><a:font script=\\\"Yiii\\\" typeface=\\\"Microsoft Yi Baiti\\\"/><a:font script=\\\"Tibt\\\" typeface=\\\"Microsoft Himalaya\\\"/><a:font script=\\\"Thaa\\\" typeface=\\\"MV Boli\\\"/><a:font script=\\\"Deva\\\" typeface=\\\"Mangal\\\"/><a:font script=\\\"Telu\\\" typeface=\\\"Gautami\\\"/><a:font script=\\\"Taml\\\" typeface=\\\"Latha\\\"/><a:font script=\\\"Syrc\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Orya\\\" typeface=\\\"Kalinga\\\"/><a:font script=\\\"Mlym\\\" typeface=\\\"Kartika\\\"/><a:font script=\\\"Laoo\\\" typeface=\\\"DokChampa\\\"/><a:font script=\\\"Sinh\\\" typeface=\\\"Iskoola Pota\\\"/><a:font script=\\\"Mong\\\" typeface=\\\"Mongolian Baiti\\\"/><a:font script=\\\"Viet\\\" typeface=\\\"Arial\\\"/><a:font script=\\\"Uigh\\\" typeface=\\\"Microsoft Uighur\\\"/><a:font script=\\\"Geor\\\" typeface=\\\"Sylfaen\\\"/><a:font script=\\\"Armn\\\" typeface=\\\"Arial\\\"/><a:font script=\\\"Bugi\\\" typeface=\\\"Leelawadee UI\\\"/><a:font script=\\\"Bopo\\\" typeface=\\\"Microsoft JhengHei\\\"/><a:font script=\\\"Java\\\" typeface=\\\"Javanese Text\\\"/><a:font script=\\\"Lisu\\\" typeface=\\\"Segoe UI\\\"/><a:font script=\\\"Mymr\\\" typeface=\\\"Myanmar Text\\\"/><a:font script=\\\"Nkoo\\\" typeface=\\\"Ebrima\\\"/><a:font script=\\\"Olck\\\" typeface=\\\"Nirmala UI\\\"/><a:font script=\\\"Osma\\\" typeface=\\\"Ebrima\\\"/><a:font script=\\\"Phag\\\" typeface=\\\"Phagspa\\\"/><a:font script=\\\"Syrn\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Syrj\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Syre\\\" typeface=\\\"Estrangelo Edessa\\\"/><a:font script=\\\"Sora\\\" typeface=\\\"Nirmala UI\\\"/><a:font script=\\\"Tale\\\" typeface=\\\"Microsoft Tai Le\\\"/><a:font script=\\\"Talu\\\" typeface=\\\"Microsoft New Tai Lue\\\"/><a:font script=\\\"Tfng\\\" typeface=\\\"Ebrima\\\"/></a:minorFont></a:fontScheme><a:fmtScheme name=\\\"Office\\\"><a:fillStyleLst><a:solidFill><a:schemeClr val=\\\"phClr\\\"/></a:solidFill><a:gradFill rotWithShape=\\\"1\\\"><a:gsLst><a:gs pos=\\\"0\\\"><a:schemeClr val=\\\"phClr\\\"><a:lumMod val=\\\"110000\\\"/><a:satMod val=\\\"105000\\\"/><a:tint val=\\\"67000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"50000\\\"><a:schemeClr val=\\\"phClr\\\"><a:lumMod val=\\\"105000\\\"/><a:satMod val=\\\"103000\\\"/><a:tint val=\\\"73000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"100000\\\"><a:schemeClr val=\\\"phClr\\\"><a:lumMod val=\\\"105000\\\"/><a:satMod val=\\\"109000\\\"/><a:tint val=\\\"81000\\\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\\\"5400000\\\" scaled=\\\"0\\\"/></a:gradFill><a:gradFill rotWithShape=\\\"1\\\"><a:gsLst><a:gs pos=\\\"0\\\"><a:schemeClr val=\\\"phClr\\\"><a:satMod val=\\\"103000\\\"/><a:lumMod val=\\\"102000\\\"/><a:tint val=\\\"94000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"50000\\\"><a:schemeClr val=\\\"phClr\\\"><a:satMod val=\\\"110000\\\"/><a:lumMod val=\\\"100000\\\"/><a:shade val=\\\"100000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"100000\\\"><a:schemeClr val=\\\"phClr\\\"><a:lumMod val=\\\"99000\\\"/><a:satMod val=\\\"120000\\\"/><a:shade val=\\\"78000\\\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\\\"5400000\\\" scaled=\\\"0\\\"/></a:gradFill></a:fillStyleLst><a:lnStyleLst><a:ln w=\\\"12700\\\" cap=\\\"flat\\\" cmpd=\\\"sng\\\" algn=\\\"ctr\\\"><a:solidFill><a:schemeClr val=\\\"phClr\\\"/></a:solidFill><a:prstDash val=\\\"solid\\\"/><a:miter lim=\\\"800000\\\"/></a:ln><a:ln w=\\\"19050\\\" cap=\\\"flat\\\" cmpd=\\\"sng\\\" algn=\\\"ctr\\\"><a:solidFill><a:schemeClr val=\\\"phClr\\\"/></a:solidFill><a:prstDash val=\\\"solid\\\"/><a:miter lim=\\\"800000\\\"/></a:ln><a:ln w=\\\"25400\\\" cap=\\\"flat\\\" cmpd=\\\"sng\\\" algn=\\\"ctr\\\"><a:solidFill><a:schemeClr val=\\\"phClr\\\"/></a:solidFill><a:prstDash val=\\\"solid\\\"/><a:miter lim=\\\"800000\\\"/></a:ln></a:lnStyleLst><a:effectStyleLst><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst/></a:effectStyle><a:effectStyle><a:effectLst><a:outerShdw blurRad=\\\"57150\\\" dist=\\\"19050\\\" dir=\\\"5400000\\\" algn=\\\"ctr\\\" rotWithShape=\\\"0\\\"><a:srgbClr val=\\\"000000\\\"><a:alpha val=\\\"63000\\\"/></a:srgbClr></a:outerShdw></a:effectLst></a:effectStyle></a:effectStyleLst><a:bgFillStyleLst><a:solidFill><a:schemeClr val=\\\"phClr\\\"/></a:solidFill><a:solidFill><a:schemeClr val=\\\"phClr\\\"><a:tint val=\\\"95000\\\"/><a:satMod val=\\\"170000\\\"/></a:schemeClr></a:solidFill><a:gradFill rotWithShape=\\\"1\\\"><a:gsLst><a:gs pos=\\\"0\\\"><a:schemeClr val=\\\"phClr\\\"><a:tint val=\\\"93000\\\"/><a:satMod val=\\\"150000\\\"/><a:shade val=\\\"98000\\\"/><a:lumMod val=\\\"102000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"50000\\\"><a:schemeClr val=\\\"phClr\\\"><a:tint val=\\\"98000\\\"/><a:satMod val=\\\"130000\\\"/><a:shade val=\\\"90000\\\"/><a:lumMod val=\\\"103000\\\"/></a:schemeClr></a:gs><a:gs pos=\\\"100000\\\"><a:schemeClr val=\\\"phClr\\\"><a:shade val=\\\"63000\\\"/><a:satMod val=\\\"120000\\\"/></a:schemeClr></a:gs></a:gsLst><a:lin ang=\\\"5400000\\\" scaled=\\\"0\\\"/></a:gradFill></a:bgFillStyleLst></a:fmtScheme></a:themeElements><a:objectDefaults><a:lnDef><a:spPr/><a:bodyPr/><a:lstStyle/><a:style><a:lnRef idx=\\\"2\\\"><a:schemeClr val=\\\"accent1\\\"/></a:lnRef><a:fillRef idx=\\\"0\\\"><a:schemeClr val=\\\"accent1\\\"/></a:fillRef><a:effectRef idx=\\\"1\\\"><a:schemeClr val=\\\"accent1\\\"/></a:effectRef><a:fontRef idx=\\\"minor\\\"><a:schemeClr val=\\\"tx1\\\"/></a:fontRef></a:style></a:lnDef></a:objectDefaults><a:extraClrSchemeLst/><a:extLst><a:ext uri=\\\"{05A4C25C-085E-4340-85A3-A5531E510DB2}\\\"><thm15:themeFamily xmlns:thm15=\\\"http://schemas.microsoft.com/office/thememl/2012/main\\\" name=\\\"Office Theme\\\" id=\\\"{2E142A2C-CD16-42D6-873A-C26D2A0506FA}\\\" vid=\\\"{1BDDFF52-6CD6-40A5-AB3C-68EB2F1E4D0A}\\\"/></a:ext></a:extLst></a:theme>\",\"head\":[{\"h\":21,\"cells\":[{\"v\":\"기본 정보\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD7DDE7\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD7DDE7\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD7DDE7\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD7DDE7\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":\"계약 단계\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFCADDF2\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":\"선금 단계\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD5E9DF\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD5E9DF\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD5E9DF\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFD5E9DF\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":\"중도금 단계\",\"s\":{\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF002060\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF002060\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF002060\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":\"잔금 단계\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFF4E6C9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFF4E6C9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":null,\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFF4E6C9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},{\"v\":\"기타\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":14,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"bottom\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE1E2E4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}}]},{\"h\":17.4,\"cells\":[{\"v\":\"사업명\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEEF0F4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"업체명\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEEF0F4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약명\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEEF0F4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"담당 PM\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEEF0F4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약 시작일\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약 종료일\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약 품의\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약서 송부\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약서 회수\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"계약보증증권\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFE8F0F9\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"선금보증증권\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEAF5F0\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"세금계산서 발행\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEAF5F0\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"자금집행 품의\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEAF5F0\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"집행(예정)일\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFEAF5F0\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"세금계산서 발행\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"자금집행 품의\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"집행(예정)일\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFCEEFC\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"세금계산서 발행\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFBF3E4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"자금집행 품의\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFBF3E4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"집행(예정)일\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFFBF3E4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}},{\"v\":\"비고\",\"s\":{\"numFmt\":\"@\",\"font\":{\"bold\":true,\"size\":10,\"color\":{\"argb\":\"FF0B2F63\"},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"right\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}},\"top\":{\"style\":\"thin\",\"color\":{\"argb\":\"FFD5DAE1\"}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"solid\",\"fgColor\":{\"argb\":\"FFF1F2F4\"},\"bgColor\":{\"indexed\":64}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\",\"wrapText\":true}}}]}],\"merges\":[\"E1:J1\",\"K1:N1\",\"R1:T1\",\"A1:D1\",\"O1:Q1\"],\"styles\":{\"1afit07\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\",\"wrapText\":true}},\"3lewn\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\",\"wrapText\":true}},\"1p6dycu\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"16hfxeb\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\",\"wrapText\":true}},\"6nip89\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.1498764000366222}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.1498764000366222}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.1498764000366222}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.1498764000366222}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"wv63w3\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\",\"wrapText\":true}},\"l4pypb\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"1flhh6h\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"122qzl0\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\",\"wrapText\":true}},\"1x83y6c\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\",\"wrapText\":true}},\"1gmlj7y\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"1xc5clr\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14996795556505021}}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"1o4vo83\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\"}},\"18uq9tm\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\"}},\"1nmzbcj\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\",\"wrapText\":true}},\"1ux4val\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\"}},\"18ud49e\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"r091yf\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\"}},\"t0nncg\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\"}},\"1t41303\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"vgsamp\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14993743705557422}}},\"alignment\":{\"vertical\":\"middle\"}},\"td2ju1\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"left\",\"vertical\":\"middle\"}},\"tk7qm2\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"vertical\":\"middle\"}},\"qu6vzy\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}},\"1cjtz09\":{\"numFmt\":\"@\",\"font\":{\"size\":10,\"color\":{\"theme\":1},\"name\":\"맑은 고딕\",\"family\":3,\"charset\":129,\"scheme\":\"minor\"},\"border\":{\"left\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"right\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"top\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}},\"bottom\":{\"style\":\"thin\",\"color\":{\"theme\":0,\"tint\":-0.14990691854609822}}},\"fill\":{\"type\":\"pattern\",\"pattern\":\"none\"},\"alignment\":{\"horizontal\":\"center\",\"vertical\":\"middle\"}}},\"body\":[\"1afit07\",\"3lewn\",\"3lewn\",\"3lewn\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"1p6dycu\",\"3lewn\"],\"textDates\":[\"start\",\"end\",\"p.adv.date\",\"p.bal.date\",\"p.mid.date\"],\"page\":{\"fitToPage\":false,\"margins\":{\"left\":0.7,\"right\":0.7,\"top\":0.75,\"bottom\":0.75,\"header\":0.3,\"footer\":0.3}}}",
+   "updatedAt": "2026-12-22T01:56:51.226Z"
+  }
+ }
+}
