@@ -165,7 +165,6 @@ body.drop::after{content:"엑셀 파일을 놓으면 바뀌는 내용을 먼저 
 @media(max-width:1400px){.ct .w-pj{width:13%}.ct .w-ct{width:17%}.ct .w-st{width:50px}}
 @media(max-width:1240px){#top,#store,#net,main{padding-left:20px;padding-right:20px}#top{gap:16px}.ct .w-pm{width:62px}.ct .w-dt{width:108px}.ct .w-st{width:46px}.dts button{padding:0 8px}.ct .c1,.slot,.un{padding-left:10px;padding-right:8px}.ct .c .c1{padding:4px 1px}.pj .c1{padding-left:16px}.s2{gap:0 6px}}
 @media(max-width:1100px){
-  :root{--top:112px}#top{flex-wrap:wrap;align-content:center;gap:8px 12px}.topr{order:2}.find{order:4}nav{order:3}
   .ct,.ct tbody,.ct tr,.ct td{display:block;width:auto}.ct thead,.ct colgroup{display:none}.ct td{height:auto;border:0!important}
   .ct tr{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}.ct tr.last{border-bottom:0}
   .ct td.pj{grid-column:1/-1;background:var(--field)}.pj .c1{min-height:48px;font-size:15px;padding-left:20px}
@@ -173,6 +172,9 @@ body.drop::after{content:"엑셀 파일을 놓으면 바뀌는 내용을 먼저 
   .ct td.c .c1{min-height:52px;font-size:14px}.ct td.c .c1::before{content:attr(data-h);font-size:12px;color:var(--sub)}
   .ct .sl{grid-column:span 4}.ct .sl .slot{display:grid;grid-template-columns:56px minmax(0,1fr);min-height:52px;padding:6px 20px}.ct .sl>.slot::before{content:attr(data-h);font-weight:600;grid-row:span 2}.sl .s1{justify-content:flex-start}
   .ct td.pays{grid-column:1/-1}.pays .slot{padding-left:20px}.un{padding-left:20px}.pg .ph2{padding:6px 12px 6px 20px;height:auto;min-height:36px;flex-wrap:wrap;gap:2px 12px}.ct .sl.na{display:none}
+}
+@media(max-width:760px){
+  :root{--top:112px}#top{flex-wrap:wrap;align-content:center;gap:8px 12px}.topr{order:2}.find{order:4}nav{order:3}
 }
 @media(max-width:760px){
   #top{padding:0 16px;gap:8px}:root{--top:156px}main,#store,#net{padding-left:16px;padding-right:16px}
@@ -209,7 +211,7 @@ dialog{transform:translateY(16px)}dialog[open],dialog[open]::backdrop{opacity:1;
 <input type="file" id="file" accept=".xlsx,.xlsm" hidden aria-label="엑셀 파일">
 <dialog id="dlg"></dialog>
 <div id="toast" role="status" hidden></div>
-<script src="store.js?v=cc30934b"></script>
+<script src="store.js?v=6bccc30b"></script>
 <script>
 {
 /* ── 계약 종류별 설정 ─────────────────────────────────────────────
