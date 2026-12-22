@@ -8,16 +8,18 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 /* 디자인 규칙: '로봇운행 적합지역 분석' v2 (바탕/패널/상태색/60px 상단 바/가장자리 패널) */
+/* 색은 하나뿐: --bad = 문제, 기한 경과. 나머지는 글자 농도와 굵기로만 구분한다 */
 :root{color-scheme:dark;
-  --bg:#111417;--panel:#15181C;--pop:#171A1E;--line:rgba(255,255,255,.09);--line2:rgba(255,255,255,.055);
-  --text:#E4E7EB;--muted:#9AA2AC;--dim:#7D858F;--ok:#4FB37F;--bad:#D9645C;--unk:#D2A03F;--info:#8FB4EA;
-  --accent:#3F72D8;--chip:rgba(255,255,255,.045);--hover:rgba(255,255,255,.035);--on:rgba(255,255,255,.1);--empty:rgba(255,255,255,.13);--scrim:rgba(2,5,9,.62)}
+  --bg:#121315;--panel:#121315;--pop:#1C1D20;--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.075);
+  --text:#ECECEA;--muted:#A3A4A6;--dim:#85868A;--bad:#F0806A;--accent:var(--text);
+  --chip:rgba(255,255,255,.05);--hover:rgba(255,255,255,.04);--on:rgba(255,255,255,.085);--scrim:rgba(0,0,0,.6);
+  --ease:cubic-bezier(.22,.7,.2,1);--dur:.36s}
 :root[data-tone=light]{color-scheme:light;
-  --bg:#E9EDF2;--panel:#fff;--pop:#fff;--line:rgba(15,23,42,.13);--line2:rgba(15,23,42,.07);
-  --text:#0E1726;--muted:#51627A;--dim:#66758A;--ok:#047857;--bad:#B91C1C;--unk:#96480A;--info:#1D4ED8;
-  --chip:rgba(15,23,42,.04);--hover:rgba(15,23,42,.04);--on:rgba(15,23,42,.1);--empty:rgba(15,23,42,.16);--scrim:rgba(20,30,50,.35)}
+  --bg:#fff;--panel:#fff;--pop:#fff;--line:rgba(17,18,20,.18);--line2:rgba(17,18,20,.09);
+  --text:#17181A;--muted:#5B5D61;--dim:#717378;--bad:#BE3A22;
+  --chip:rgba(17,18,20,.04);--hover:rgba(17,18,20,.035);--on:rgba(17,18,20,.075);--scrim:rgba(17,18,20,.4)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--text);font:14px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:anywhere;overflow-x:clip;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 "Pretendard Variable",Pretendard,"Noto Sans KR","Malgun Gothic",system-ui,sans-serif;font-variant-numeric:tabular-nums;word-break:keep-all;overflow-wrap:break-word;overflow-x:clip;-webkit-font-smoothing:antialiased}
 html{scroll-padding-top:72px}
 [hidden]{display:none!important}
 button,input,select,textarea{font:inherit;color:inherit}
@@ -25,11 +27,10 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--text);outline-offset:2px}
 h1,h2,h3,p{margin:0}
 
-#top{position:sticky;top:0;z-index:20;min-height:60px;display:flex;align-items:center;gap:32px;padding:0 24px;background:var(--panel);border-bottom:1px solid var(--line)}
+#top{position:sticky;top:0;z-index:20;min-height:60px;display:flex;align-items:center;gap:28px;padding:0 32px;background:var(--panel);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:11px;flex:none}
 .brand svg{display:block}
-.brand b{display:block;font-size:15px;line-height:19px}
-.brand small{display:block;font-size:12.5px;line-height:17px;color:var(--dim)}
+.brand b{font-size:16px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}
 nav{display:flex;gap:4px;align-self:stretch}
 .find{position:relative;flex:1 1 200px;max-width:460px}
 .find svg{position:absolute;left:12px;top:11px;color:var(--muted);pointer-events:none}
@@ -37,18 +38,19 @@ nav{display:flex;gap:4px;align-self:stretch}
 nav a{display:flex;align-items:center;padding:0 14px;color:var(--muted);text-decoration:none;font-size:15px;white-space:nowrap;border-bottom:2px solid transparent;border-top:2px solid transparent}
 nav a:hover{color:var(--text)}
 nav a[aria-current]{color:var(--text);font-weight:700;border-bottom-color:var(--text)}
-.topr{margin-left:auto;display:flex;gap:8px;align-items:center}
-.btn{height:36px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
+.topr{margin-left:auto;flex:none;display:flex;gap:8px;align-items:center}
+.btn{height:36px;padding:0 14px;border-radius:6px;border:1px solid var(--line);background:transparent;font-weight:600;white-space:nowrap}
 .btn:hover{border-color:var(--muted)}
-.btn.solid{background:var(--accent);border-color:var(--accent);color:#fff}
+.btn.solid{background:var(--text);border-color:var(--text);color:var(--bg)}
+.btn.solid:hover{opacity:.88}
 .btn.sm{height:32px;padding:0 12px;font-size:13px}
 .btn.quiet{border-color:transparent;color:var(--muted)}
 .btn.danger{color:var(--bad)}
 
 .wrap{display:flex;align-items:flex-start}
-main{flex:1;padding:22px 32px 40px}
-.ph{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:16px}
-.ph h1{font-size:22px;font-weight:700;letter-spacing:-.01em;line-height:1.35}
+main{flex:1;padding:30px 32px 56px}
+.ph{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;min-height:48px}
+.ph h1{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.3}
 .ph p{color:var(--muted);margin-top:4px}
 .ph .r{display:flex;gap:8px;flex-wrap:wrap}
 .btn[disabled]{opacity:.5}
@@ -59,22 +61,22 @@ main{flex:1;padding:22px 32px 40px}
 .imp input{width:16px;height:16px;margin:3px 0 0;accent-color:var(--accent)}
 .imp small{display:block;font-size:13px;color:var(--muted)}
 .imp small b{color:var(--text);font-weight:600}
-.imp .warn{padding:4px 14px;font-size:13px;color:var(--unk)}
-body.drop::after{content:"엑셀 파일을 놓으면 바뀌는 내용을 먼저 보여 줍니다";position:fixed;inset:12px;z-index:50;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:12px;background:var(--scrim);color:#fff;font-size:18px;font-weight:700}
-.blk{background:var(--panel);border:1px solid var(--line2);border-radius:8px}
+.imp .warn{padding:4px 14px;font-size:13px;color:var(--bad)}
+body.drop::after{content:"엑셀 파일을 놓으면 변경 내역을 확인한 뒤 반영합니다";position:fixed;inset:12px;z-index:50;display:grid;place-items:center;border:2px dashed var(--accent);border-radius:12px;background:var(--scrim);color:#fff;font-size:18px;font-weight:700}
 
-.kpi{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-bottom:16px;overflow:hidden}
-.kpi>*{appearance:none;border:0;background:none;text-align:left;padding:14px 24px 13px;border-right:1px solid var(--line2);box-shadow:inset 0 -2px transparent}
-.kpi>*:last-child{border-right:0}
-.kpi button:hover{background:var(--hover)}
-.kpi button[aria-pressed=true]{background:var(--hover);box-shadow:inset 0 -2px var(--text)}
-.kpi span{display:block;color:var(--muted)}
-.kpi b{font-size:28px;line-height:1.25;font-weight:700;letter-spacing:-.02em}
-.kpi small{font-size:14px;color:var(--muted);margin-left:3px}
-.kpi.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+/* 현황 숫자(누르면 걸러 보기)와 보기 전환을 한 줄에 */
+.head,.blk{margin-left:-12px;margin-right:-12px}
+.head{padding:0 12px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 24px;border-bottom:1px solid var(--line);margin-bottom:6px}
+.kpi{display:flex;flex-wrap:wrap;gap:0 28px}
+.kpi>*{appearance:none;border:0;background:none;text-align:left;height:52px;padding:0;display:flex;align-items:center;gap:8px;font-size:15px;white-space:nowrap;color:var(--muted);box-shadow:inset 0 -2px transparent;margin-bottom:-1px}
+.kpi button:hover,.kpi button[aria-pressed=true]{color:var(--text)}
+.kpi button[aria-pressed=true]{box-shadow:inset 0 -2px var(--text);font-weight:600}
+.kpi b{font-weight:600;color:var(--text)}
+.kpi .amt{font-size:13px}
+.tools{display:flex;gap:8px;align-items:center;padding:8px 0}
+.tools .field{width:auto;height:36px}
+.tools .view button{padding:0 14px;height:30px;font-size:14px}
 
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px}
-.bar .sp{flex:1}
 .field{width:100%;height:38px;border-radius:8px;background:var(--chip);border:1px solid var(--line);padding:0 12px;outline:0}
 .field:focus{border-color:var(--text)}
 .field::placeholder{color:var(--dim)}
@@ -85,45 +87,38 @@ select option{background:var(--pop);color:var(--text)}
 .bar input.field{width:260px}
 
 table{width:100%;border-collapse:collapse}
-th{font-size:13px;font-weight:500;color:var(--dim);text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
-td{padding:11px 14px;border-bottom:1px solid var(--line2);vertical-align:top}
-tr:last-child>td{border-bottom:0}
-th:first-child,td:first-child{padding-left:24px}
-th:last-child,td:last-child{padding-right:24px}
+th{font-size:13px;font-weight:500;color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:13px 12px;border-bottom:1px solid var(--line2);vertical-align:top}
+th:first-child,td:first-child{padding-left:12px}
+th:last-child,td:last-child{padding-right:12px}
 tr.row{cursor:pointer}
 tr.row:hover>td{background:var(--hover)}
 tr.row.sel>td{background:var(--on)}
-tr.grp>td{padding-top:18px;padding-bottom:8px;font-weight:700}
+tr.grp>td{padding-top:26px;padding-bottom:10px;font-weight:700;font-size:15px;border-bottom-color:var(--line)}
 tr.grp span{font-weight:400;color:var(--dim);margin-left:8px}
-.nm{appearance:none;border:0;background:none;padding:0;text-align:left;font-weight:700;display:block}
+.nm{appearance:none;border:0;background:none;padding:0;text-align:left;font-weight:600;display:block}
 .nm+div{color:var(--muted)}
 .memo{color:var(--dim);font-size:13px;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
 .nw{white-space:nowrap}
 .sub{display:block;font-size:13px;color:var(--dim)}
-.t-ok{color:var(--ok)!important}.t-bad{color:var(--bad)!important}.t-unk{color:var(--unk)!important}.t-info{color:var(--info)!important}
-/* 목록에서 바로 고치는 단계 칩 */
-.steps{display:flex;gap:4px}
-.steps button{height:28px;padding:0 7px;border:1px solid var(--line);border-radius:6px;background:none;color:var(--dim);font-size:13px;white-space:nowrap}
-.steps button.O{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent);border-color:transparent}
-.steps button.S{color:var(--info);background:color-mix(in srgb,var(--info) 14%,transparent);border-color:transparent}
-.steps button.X{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent);border-color:transparent;font-weight:700}
-.steps button.N{border-style:dashed;text-decoration:line-through}
-.steps button:hover,.pips button:hover{border-color:var(--muted)}
-.pips button{height:28px;padding:0 9px;border:1px solid transparent;border-radius:6px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted);background:color-mix(in srgb,currentColor 14%,transparent)}
-.pips button.na{background:none;border:1px dashed var(--line);color:var(--dim);text-decoration:line-through}
+.t-bad{color:var(--bad)!important}
+/* 바로 고치는 항목: 상자 없이 '이름 상태' 글자로 */
+.steps{display:flex;flex-wrap:wrap;gap:2px 16px}
+.steps button{height:24px;padding:0;border:0;background:none;color:var(--dim);font-size:13px;white-space:nowrap}
+.steps button b{font-weight:500;margin-left:4px}
+.steps button.O,.steps button.S{color:var(--muted)}
+.steps button.O b,.steps button.S b{color:var(--text)}
+.steps button.X,.steps button.X b{color:var(--bad);font-weight:600}
+.steps button:hover,.pips button:hover,.lk:hover{text-decoration:underline;text-underline-offset:4px}
+.pips{display:flex;flex-wrap:wrap;gap:2px 16px}
+.pips button,.lk{height:24px;padding:0;border:0;background:none;font-size:14px;white-space:nowrap;color:var(--text)}
+.pips button.na{color:var(--dim)}
 .todo{display:grid;gap:6px}
 .todo>div{display:flex;align-items:center;gap:8px;justify-content:space-between}
-.todo b{font-weight:600}
-.do{height:28px;padding:0 10px;border-radius:6px;border:1px solid var(--line);background:none;font-size:13px;font-weight:600;white-space:nowrap;flex:none}
-.do:hover{background:var(--accent);border-color:var(--accent);color:#fff}
-.first{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px}
-.first>span{color:var(--muted);margin-right:4px}
-.chip{height:34px;padding:0 13px;border-radius:999px;border:1px solid var(--line);background:none;color:var(--text)}
-.chip b{margin-left:5px}
-.chip:hover{border-color:var(--muted)}
-.chip[aria-pressed=true]{background:var(--text);color:var(--bg);border-color:var(--text)}
-.chip[aria-pressed=true] b{color:inherit!important}
-.field.cell{height:32px;padding:0 8px;background:none;border-color:transparent;margin-left:-8px;font-size:14px}
+.todo b{font-weight:500}
+.do{height:28px;padding:0 10px;border-radius:5px;border:1px solid var(--line);background:none;font-size:13px;font-weight:500;white-space:nowrap;flex:none;color:var(--muted)}
+.do:hover{background:var(--text);border-color:var(--text);color:var(--bg)}
+.field.cell{margin-top:-5px;margin-bottom:-2px;height:32px;padding:0 8px;background:none;border-color:transparent;margin-left:-8px;font-size:14px}
 .field.cell:hover{border-color:var(--line);background:var(--chip)}
 .field.cell:focus{border-color:var(--text);background:var(--chip)}
 input[type=date].cell{width:138px}input[data-f="p.amount"].cell{width:124px}
@@ -135,24 +130,20 @@ input[type=date].cell{width:138px}input[data-f="p.amount"].cell{width:124px}
 #menu button[aria-checked=true]{font-weight:700}
 #menu button[aria-checked=true]::after{content:"현재";float:right;font-size:13px;font-weight:400;color:var(--dim)}
 .mv{display:flex;gap:4px}
-.segs{display:flex;gap:3px;padding-top:7px;margin-bottom:5px}
-.segs i{width:22px;height:6px;border-radius:2px;background:var(--empty)}
-.segs i.O{background:var(--ok)}.segs i.S{background:var(--info)}.segs i.X{background:var(--bad)}.segs i.N{background:none;border:1px solid var(--empty)}
-.tag{display:inline-block;height:24px;line-height:24px;padding:0 9px;border-radius:4px;font-size:13px;font-weight:600;white-space:nowrap;background:color-mix(in srgb,currentColor 14%,transparent);color:var(--muted)}
-.pips{display:flex;flex-wrap:wrap;gap:4px}
+.tag{font-size:13px;font-weight:600;white-space:nowrap;color:var(--muted)}
 .end td{color:var(--muted)}
 .none{padding:48px 24px;text-align:center;color:var(--muted)}
-.foot{color:var(--dim);font-size:13px;margin-top:12px;display:flex;flex-wrap:wrap;gap:4px 18px}
-.foot i{display:inline-block;width:14px;height:6px;border-radius:2px;margin-right:6px;vertical-align:2px}
 
 /* 오른쪽 편집 패널 */
 #side{position:sticky;top:61px;width:456px;flex:none;height:calc(100vh - 61px);height:calc(100dvh - 61px);overflow:auto;background:var(--panel);border-left:1px solid var(--line);scrollbar-width:thin}
 .sh{position:sticky;top:0;z-index:2;background:var(--panel);padding:16px 24px 14px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:flex-start}
 .sh>div{flex:1}
 .sh h2{font-size:17px;line-height:1.4}
-.sh p{color:var(--muted);font-size:13px}
+.sh p{color:var(--muted);font-size:14px}
+.sh .prj{color:var(--dim);font-size:13px;margin-top:2px}
 .x{width:32px;height:32px;flex:none;border-radius:8px;border:1px solid var(--line);background:none;color:var(--muted)}
 .x:hover{color:var(--text)}
+.x svg{display:block;margin:auto}
 .sec{padding:18px 24px;border-bottom:1px solid var(--line2)}
 .sec h3{font-size:15px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:baseline}
 .sec h3 span{font-size:13px;font-weight:400;color:var(--muted)}
@@ -167,14 +158,12 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .seg{display:flex;padding:2px;border-radius:8px;background:var(--chip);border:1px solid var(--line2)}
 .seg button{flex:1 1 auto;height:30px;border:0;border-radius:6px;background:none;color:var(--dim);font-size:13px;padding:0 4px;white-space:nowrap}
 .seg button:hover{color:var(--text)}
-.seg button[aria-pressed=true]{background:var(--on);color:var(--text);font-weight:700}
-.seg button.O[aria-pressed=true]{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
-.seg button.S[aria-pressed=true]{color:var(--info);background:color-mix(in srgb,var(--info) 16%,transparent)}
-.seg button.X[aria-pressed=true]{color:var(--bad);background:color-mix(in srgb,var(--bad) 16%,transparent)}
+.seg button[aria-pressed=true]{background:var(--on);color:var(--text);font-weight:600}
+.seg button.X[aria-pressed=true]{color:var(--bad)}
 .types{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 .types button{text-align:left;border:1px solid var(--line2);background:var(--chip);border-radius:8px;padding:9px 12px;font-weight:600;min-height:40px}
 .types button:hover{border-color:var(--line)}
-.types button[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,transparent)}
+.types button[aria-pressed=true]{border-color:var(--accent);background:var(--on)}
 .pay{border:1px solid var(--line2);border-radius:8px;margin-bottom:8px}
 .pay.open{border-color:var(--line)}
 .ps{width:100%;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:10px 12px;border:0;background:none;text-align:left;border-radius:8px}
@@ -190,9 +179,9 @@ label.f .field{margin-top:5px;font-size:14px;color:var(--text)}
 .sw{width:46px;height:26px;border-radius:13px;background:var(--chip);border:1px solid var(--line);position:relative;flex:none}
 .sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:var(--text);transition:left .2s}
 .sw[aria-checked=true]{background:var(--accent);border-color:var(--accent)}
-.sw[aria-checked=true]::after{left:23px;background:#fff}
+.sw[aria-checked=true]::after{left:23px;background:var(--bg)}
 
-dialog{border:1px solid var(--line);border-radius:14px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
+dialog{border:1px solid var(--line);border-radius:10px;background:var(--pop);color:var(--text);padding:26px 28px;width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 32px);overflow:auto}
 dialog::backdrop{background:var(--scrim)}
 dialog h2{font-size:19px;margin-bottom:6px}
 dialog p{color:var(--muted);margin-bottom:16px}
@@ -202,61 +191,62 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
 #store{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;padding:8px 32px;font-size:13px;color:var(--muted);background:var(--panel);border-bottom:1px solid var(--line2)}
 #store:empty{display:none}#store b{color:var(--text)}
 @media(max-width:760px){#store{padding:8px 16px}}
-#net{padding:9px 32px;background:color-mix(in srgb,var(--unk) 14%,var(--panel));color:var(--unk);border-bottom:1px solid var(--line2)}
+#net{padding:9px 32px;color:var(--bad);border-bottom:1px solid var(--line2)}
 
 .gh{display:flex;align-items:center;gap:12px;width:0;min-width:100%}
-.gh>button:first-child{appearance:none;border:0;background:none;padding:0;color:inherit;display:flex;align-items:center;gap:8px;min-width:0;flex:1;text-align:left;height:28px;white-space:nowrap}
-.gh b{overflow:hidden;text-overflow:ellipsis}
-.gh span{margin:0!important;flex:none}
-.gh em{font-style:normal;font-weight:400;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:8px}
-.gh i{flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-45deg);margin:0 4px 0 1px}
+.gh>button:first-child{appearance:none;border:0;background:none;padding:0;color:inherit;display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;min-height:28px;white-space:nowrap}
+.gh b{font-weight:600;overflow:hidden;text-overflow:ellipsis}
+tr.grp .off{margin:0}
+.gh span{margin:0!important;flex:none;font-size:14px}
+.gh em{font-style:normal;font-weight:400;font-size:13px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;min-width:0;margin-left:6px}
+.gh i{align-self:center;flex:none;width:7px;height:7px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);margin:0 5px 0 2px;transition:transform var(--dur) var(--ease)}
 .gh [aria-expanded=true] i{transform:rotate(45deg)}
-.lines tr.grp>td,.full tr.grp>td{padding-top:9px;padding-bottom:9px}
+.tblc tr.grp>td{padding-top:12px;padding-bottom:12px}
+.tblc tr.grp.on>td{padding-top:22px}
+.tblc thead+tbody tr.grp:first-child>td{padding-top:14px}
+.prj .c-step,.prj .c-p,.prj .c-todo{font-weight:400;font-size:14px;color:var(--muted);vertical-align:middle}
+.lines .prj .gh b{white-space:normal}
 .tblc{container-type:inline-size}
+.lines,.tblc td{font-size:14px}
+.lines .nm{font-size:15px}
 .lines{table-layout:fixed}
-.lines tr.row>td{padding-top:5px;padding-bottom:5px;vertical-align:middle;white-space:nowrap;overflow:hidden}
-.lines .c-pm{width:86px}.lines .c-step{width:196px}.lines .c-pay{width:232px}.lines .c-todo{width:380px}.lines .c-end{width:164px}
-.ln{display:flex;gap:10px;min-width:0;align-items:baseline}
-.ln .nm{flex:none}
-.ln span{color:var(--muted);overflow:hidden;text-overflow:ellipsis;min-width:0}
-.lines .pips,.lines .steps{flex-wrap:nowrap}
-.lines .steps button,.lines .pips button,.lines .do{height:26px}
-.okk{color:var(--ok);font-size:13px;font-weight:600}
-.tl{display:flex;align-items:center;gap:8px;min-width:0}
-.tl b{font-weight:600;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0}
-.why{flex:none;font-size:13px;font-weight:600;color:var(--dim)}
-.more{flex:none;appearance:none;border:0;background:none;padding:0;font-size:13px;color:var(--dim)}
+.lines tr.row>td{padding-top:11px;padding-bottom:11px}
+.lines .c-ven{width:138px}.lines .c-pm{width:84px}.lines .c-step{width:112px}.lines .c-p{width:80px}.lines .c-todo{width:264px}.lines .c-due{width:96px}.lines .c-end{width:180px;white-space:nowrap}
+.lines td.c-name{color:var(--muted)}
+td.c-due.soft{color:var(--muted);font-weight:400}
+.c-step,.c-p,.c-due{white-space:nowrap}
+.lines .off,.lines .lk.off{color:var(--dim)}
+.lines .lk{height:21px;max-width:100%}
+.tl{display:flex;align-items:flex-start;gap:8px;margin:-3px 0}
+.tl>span{flex:1;padding-top:3px}
+.more{appearance:none;border:0;background:none;padding:0;font-size:13px;color:var(--dim);margin-left:6px;white-space:nowrap}
+.c-due{font-weight:500}
 .lines .c-end .sub{display:inline;margin-left:8px}
 /* display:none 으로 숨기면 묶음 줄의 colspan 때문에 빈 열이 남아 폭을 0으로 둔다 */
-@container(max-width:1280px){.lines .c-pm{width:0!important;padding:0!important;font-size:0;visibility:hidden}.lines .c-pm *{display:none}.lines .c-todo{width:340px}}
-@container(max-width:1160px){.lines .c-end{width:0!important;padding:0!important;font-size:0;visibility:hidden}.lines .c-end *{display:none}}
-@container(max-width:960px){.lines .c-step{width:0!important;padding:0!important;font-size:0;visibility:hidden}.lines .c-step *{display:none}}
-@media(max-width:1500px){.has-side .full .c-end,.has-side .full .c-pm{display:none}}
+@container(max-width:1320px){.lines .c-end{width:0!important;padding:0!important;font-size:0;line-height:0;white-space:nowrap;overflow:hidden;visibility:hidden}.lines .c-end *{display:none}}
+@container(max-width:1160px){.lines .c-pm{width:0!important;padding:0!important;font-size:0;line-height:0;white-space:nowrap;overflow:hidden;visibility:hidden}}
+@container(max-width:960px){.lines .c-p{width:0!important;padding:0!important;font-size:0;line-height:0;white-space:nowrap;overflow:hidden;visibility:hidden}.lines .c-p *{display:none}}
 @media(max-width:1240px){
   #side{position:fixed;right:0;top:0;height:100dvh;z-index:30;width:min(456px,100vw);box-shadow:0 0 0 100vmax var(--scrim)}
-  .has-side .c-end,.has-side .c-pm{display:table-cell}
-  main{padding:20px 20px 40px}
+  #top{padding:0 20px;gap:18px}
+  main{padding:24px 20px 48px}
 }
-@media(max-width:900px){.full .c-pm{display:none!important}}
 @media(max-width:760px){
   #top{flex-wrap:wrap;gap:0 12px;padding:10px 16px 0}
-  .brand small{display:none}
   nav{order:3;width:100%;height:42px}
   .find{order:4;flex-basis:100%;max-width:none;margin:8px 0 10px}
   .find svg{top:14px}.find .field{height:44px;font-size:16px}
   nav a{padding:0 10px}
   main{padding:16px 16px 40px}
-  .kpi,.kpi.four{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .kpi>*{border-bottom:1px solid var(--line2);padding:10px 16px}
-  .kpi b{font-size:22px}
-  .bar .field{width:100%;height:44px;font-size:16px}
-  .bar select.field{width:calc(50% - 4px);background-position:calc(100% - 17px) 19px,calc(100% - 12px) 19px}
-  .bar .sp{display:none}
+  .head,.blk{margin-left:0;margin-right:0;padding-left:0;padding-right:0}
+  .kpi{gap:0 13px}.kpi>*{height:44px;font-size:13px;gap:4px}
+  .tools{width:100%;order:-1}.tools .view{flex:1}.tools .view button,.tools .field{height:40px}
+  .topr{gap:6px}.topr .btn{padding:0 10px;height:36px;font-size:13px}.topr .x{width:36px;height:36px}
   .field,label.f .field{font-size:16px}
   thead{display:none}
   tbody,tr{display:block}
-  tr{border-bottom:1px solid var(--line2);padding:12px 16px}
-  tr.grp{padding:16px 16px 6px;border:0}
+  tr{border-bottom:1px solid var(--line2);padding:12px 0}
+  tr.grp{padding:16px 0 8px;border-color:var(--line)}
   td,.has-side .c-end{display:block;border:0;padding:3px 0!important}
   tr.grp>td{padding:0!important}
   td[data-l]:not([data-l=""]){display:grid!important;grid-template-columns:82px minmax(0,1fr)}
@@ -265,29 +255,57 @@ dialog .btns{display:flex;justify-content:flex-end;gap:10px;margin-top:22px}
   .sec,.sh{padding-left:16px;padding-right:16px}
   .seg button{height:38px}
   .ph .r .btn{height:44px}
-  .lines tr.row{padding:10px 16px}
-  .lines tr.row>td{overflow:visible;width:auto}
-  .lines tr.row>.c-step,.lines tr.row>.c-pay,.lines tr.row>.c-end{display:none}
-  .lines .c-todo::before{display:none}
+  .lines tr.row{padding:12px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px}
+  .lines tr.row>td{width:auto;font-size:14px;visibility:visible}
+  .lines tr.row>.c-name{grid-column:1/-1;order:2}
+  .lines tr.row>.c-due{text-align:right;order:1}
+  .lines tr.row>.c-todo{grid-column:1/-1;order:3}
+  .tblc tr.prj .gh>button:first-child{flex:1 1 0;height:auto}
+  .tblc tr.prj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 12px;padding:10px 0}
+  .tblc tr.prj>.g-n{grid-column:1/-1}.tblc tr.prj>.c-p,.tblc tr.prj>.c-due,.tblc tr.prj>.c-end{display:none}
+  .tblc tr.prj>.c-step{padding-left:20px!important}
+  .lines tr.row>.c-step,.lines tr.row>.c-p,.lines tr.row>.c-end,.lines tr.row>.c-pm{display:none}
   table{display:block}
   .gh{flex-wrap:wrap}.gh>button:first-child{height:44px;flex:1 1 240px}
-  .lines tr.grp{padding:4px 16px}
-  .steps,.pips{flex-wrap:wrap}
-  .steps button,.pips button,.do,.chip{height:38px}
-  .first>span{width:100%}
+  .tblc tr.grp{padding:4px 0}
+  .steps button,.pips button,.do{height:36px}
 }
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+/* 움직임: 화면·정렬·펼치기·패널은 View Transitions 로 이어지고, 줄은 제자리에서 새 자리로 미끄러진다 */
+a,button,input,select,textarea,tr.row>td{transition:background-color .2s var(--ease),color .2s var(--ease),border-color .2s var(--ease),box-shadow .25s var(--ease),opacity .2s var(--ease)}
+#top{view-transition-name:top}
+#side{view-transition-name:side}
+#toast{view-transition-name:toast}
+::view-transition{pointer-events:none}
+::view-transition-group(*){animation-duration:var(--dur);animation-timing-function:var(--ease)}
+::view-transition-old(*),::view-transition-new(*){animation-duration:var(--dur);animation-timing-function:var(--ease);height:100%;width:auto;object-fit:none;object-position:0 0;overflow:clip}
+::view-transition-old(root),::view-transition-new(root){width:100%;height:auto}
+::view-transition-group(top){z-index:5}::view-transition-group(side){z-index:4}::view-transition-group(toast){z-index:6}
+::view-transition-new(side):only-child{animation:in-r var(--dur) var(--ease) both}
+::view-transition-old(side):only-child{animation:out-r var(--dur) var(--ease) both}
+@keyframes in-r{from{transform:translateX(48px);opacity:0}}
+@keyframes out-r{to{transform:translateX(48px);opacity:0}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}}
+main{animation:rise .5s var(--ease) both}
+#menu{animation:rise .2s var(--ease)}
+dialog,dialog::backdrop{opacity:0;transition:opacity .26s var(--ease),transform .26s var(--ease),overlay .26s allow-discrete,display .26s allow-discrete}
+dialog{transform:translateY(12px)}
+dialog[open],dialog[open]::backdrop{opacity:1;transform:none}
+@starting-style{dialog[open]{opacity:0;transform:translateY(12px)}dialog[open]::backdrop{opacity:0}}
+#toast{transition:opacity .26s var(--ease),transform .26s var(--ease),display .26s allow-discrete}
+#toast[hidden]{opacity:0;transform:translate(-50%,10px);pointer-events:none}
+@starting-style{#toast:not([hidden]){opacity:0;transform:translate(-50%,10px)}}
+@media(prefers-reduced-motion:reduce){*,::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){transition:none!important;animation:none!important}}
 </style>
 </head>
 <body>
 <header id="top">
   <div class="brand">
-    <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="3" width="22" height="26" rx="5" fill="#EEF2F6"/><path d="M10 10h12M10 15h12" stroke="#8a96a6" stroke-width="2" stroke-linecap="round"/><path d="M10 22.2l2.8 2.6 5-5.4" stroke="#3F72D8" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><b>매입 계약 진행 현황</b><small>체결 단계 · 대금 지급 관리</small></div>
+    <b>매입 계약 진행 현황</b>
   </div>
-  <nav aria-label="화면"><a href="#list" id="n-list">계약 현황</a><a href="#schedule" id="n-schedule">지급 일정</a></nav>
-  <div class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input class="field" id="q" type="search" placeholder="계약 검색: 업체, 계약명, 사업명, 담당자" aria-label="계약 검색" autocomplete="off"></div>
-  <div class="topr"><button class="btn sm" id="tone" data-act="tone">밝은 화면</button></div>
+  <nav aria-label="화면"><a href="#list" id="n-list">계약</a><a href="#schedule" id="n-schedule">지급 일정</a></nav>
+  <div class="find"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.6 10.6L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><input class="field" id="q" type="search" placeholder="업체, 계약명, 사업명, 담당자 검색" aria-label="계약 검색" autocomplete="off"></div>
+  <div class="topr"><button class="btn" data-act="up">엑셀 업로드</button><button class="btn" id="xl" data-act="xlsx">엑셀 내보내기</button><button class="x" id="tone" data-act="tone"></button></div>
 </header>
 <div id="store" role="status"></div>
 <div id="net" role="status" hidden></div>
@@ -335,7 +353,7 @@ const today = () => { const d = new Date(); return new Date(d.getFullYear(), d.g
 const parse = s => { const m = /^(\d{4})-(\d\d)-(\d\d)$/.exec(s || ''); return m ? new Date(+m[1], m[2]-1, +m[3]) : null; };
 const diff = s => { const d = parse(s); return d ? Math.round((d - today()) / 864e5) : null; };
 const ymd = s => { const d = parse(s); return d ? `${d.getFullYear()}.${pad(d.getMonth()+1)}.${pad(d.getDate())}` : '미정'; };
-const dday = n => n === null ? '' : n < 0 ? `${-n}일 지남` : n === 0 ? '오늘' : `D-${n}`;
+const dday = n => n === null ? '' : n < 0 ? `${-n}일 경과` : n === 0 ? '오늘' : `D-${n}`;
 const won = n => n || n === 0 ? Number(n).toLocaleString('ko-KR') : '';
 const num = s => { const t = String(s).replace(/[^\d.]/g,''); return t === '' || isNaN(+t) ? null : +t; };
 const done = v => v === 'O' || v === '대체' || v === 'NA';
@@ -386,12 +404,12 @@ function payName(c, p) {
 function payState(p) {
   const ch = K.pays[p.type].checks, d = diff(p.date);
   if (isNA(p)) return {k:'na', t:'', s:'해당없음'};
-  if (p.paid) return {k:'paid', t:'ok', s:`${K.pay} 완료`};
+  if (p.paid) return {k:'paid', t:'', s:`${K.pay} 완료`};
   if (ch.some(([k]) => p.checks[k] === 'X')) return {k:'bad', t:'bad', s:'문제'};
-  if (d !== null && d < 0) return done(p.checks.appr) ? {k:'confirm', t:'unk', s:`${K.pay} 확인`} : {k:'late', t:'unk', s:'예정일 지남'};
-  if (ch.every(([k]) => done(p.checks[k]))) return {k:'ready', t:'info', s:'준비 완료'};
-  if (ch.some(([k]) => done(p.checks[k]))) return {k:'prep', t:'info', s:'준비 중'};
-  return {k:'wait', t:'', s:'예정'};
+  if (d !== null && d < 0) return done(p.checks.appr) ? {k:'confirm', t:'', s:`${K.pay} 확인 필요`} : {k:'late', t:'bad', s:'예정일 경과'};
+  if (ch.every(([k]) => done(p.checks[k]))) return {k:'ready', t:'', s:'집행 대기'};
+  if (ch.some(([k]) => done(p.checks[k]))) return {k:'prep', t:'', s:'서류 준비 중'};
+  return {k:'wait', t:'', s:'집행 예정'};
 }
 function info(c) {
   const st = K.steps, signed = K.signedBy.every(k => done(c.steps[k]));
@@ -402,9 +420,9 @@ function info(c) {
     st.forEach(([k, n]) => { if (c.steps[k] === 'X') alerts.push(['bad', `${n} 문제`, 'bad']); });
     c.pays.forEach(p => {
       if (!p.paid) K.pays[p.type].checks.forEach(([k, n]) => { if (p.checks[k] === 'X') alerts.push(['bad', `${n.startsWith(K.pays[p.type].name) ? '' : payName(c,p)+' '}${n} 문제`, 'bad']); });
-      if (payState(p).k === 'late') alerts.push(['unk', `${payName(c,p)} 예정일 ${-diff(p.date)}일 지남`, 'late']);
+      if (payState(p).k === 'late') alerts.push(['bad', `${payName(c,p)} 예정일 ${-diff(p.date)}일 경과`, 'late']);
     });
-    if (end !== null && end < 0 && !(signed && !open.length)) alerts.push(['unk', `계약 종료 ${-end}일 지남${signed ? '' : ' · 미체결'}`, 'ended']);
+    if (end !== null && end < 0 && !(signed && !open.length)) alerts.push(['bad', `계약 기간 만료 ${-end}일 경과${signed ? '' : ' · 미체결'}`, 'ended']);
   }
   const base = c.hold ? 'hold' : signed ? 'signed' : 'going';
   const order = p => p.date || '9999';
@@ -413,9 +431,9 @@ function info(c) {
   const todo = [];
   if (!c.hold && !closed) {
     const s = miss.find(([k]) => c.steps[k] !== 'X'); if (s) todo.push({t:s[1], step:s[0], b:'완료'});
-    if (typeOf(c) === 'unset') todo.push({t:`${K.pay} 조건 정하기`, b:'열기'});
+    if (typeOf(c) === 'unset') todo.push({t:`${K.pay} 조건 설정`, b:'설정'});
     const wait = open.filter(p => payState(p).k === 'confirm');
-    wait.forEach(p => todo.push({t:`${payName(c, p)} ${K.pay}됐는지 확인`, pay:p.id, b:`${K.pay} 완료`}));
+    wait.forEach(p => todo.push({t:`${payName(c, p)} ${K.pay} 여부 확인`, pay:p.id, b:`${K.pay} 완료`}));
     const rest = open.filter(p => !wait.includes(p)), p = rest.find(p => p.date) || rest[0];
     if (p && (p.type === 'adv' || p.date || Object.values(p.checks).some(v => v && v !== 'NA') || (end !== null && end <= 30))) {
       const ch = K.pays[p.type].checks, m = ch.find(([k]) => !done(p.checks[k]) && p.checks[k] !== 'X'), nm = payName(c, p);
@@ -425,12 +443,12 @@ function info(c) {
   }
   const confirm = !c.hold && open.some(p => payState(p).k === 'confirm');
   return {signed, closed, base, alerts, end, next, miss, todo, confirm,
-    tag: c.hold ? ['', '홀딩'] : closed ? ['ok', `${K.pay} 완료`] : signed ? ['ok', '체결 완료'] : ['info', '체결 진행 중']};
+    tag: c.hold ? ['', '홀딩'] : closed ? ['', `${K.pay} 완료`] : signed ? ['', '체결 완료'] : ['', '체결 진행']};
 }
 
 /* ── 상태 ── */
 let rows = [], ready = false, db = null, undo = null, toastT, dlFn = null;
-const S = {view:'list', sel:null, open:null, st:'all', q:'', pm:'', type:'', sort:'todo', paid:false, full:false, fold:{}};
+const S = {view:'list', sel:null, open:null, st:'all', q:'', pm:'', type:'', sort:'todo', paid:false, fold:{}};
 const get = id => rows.find(r => r.id === id);
 const norm = (id, d) => ({project:'', vendor:'', name:'', pm:'', start:'', end:'', amount:null, note:'', hold:false, order:0, ...d,
   id, none:d.none || [], gray:d.gray || [], steps:{...(d.steps || {})}, pays:(d.pays || []).filter(p => K.pays[p.type]).map(p => ({date:'', amount:null, ratio:null, paid:false, ...p, checks:{...(p.checks || {})}}))});
@@ -481,93 +499,96 @@ const words = () => S.q.toLowerCase().split(/\s+/).filter(Boolean);
 const found = c => { const t = [c.project, c.vendor, c.name, c.pm, c.note].join(' ').toLowerCase(), u = t.replace(/\s+/g, ''), w = words(); return w.every(x => t.includes(x) || u.includes(x)) || (w.length > 1 && u.includes(w.join(''))); };
 function filtered() {
   return rows.map(c => ({c, i:info(c)})).filter(({c}) =>
-    (!S.pm || c.pm === S.pm) && (!S.type || typeOf(c) === S.type) &&
+    (!S.pm || c.pm === S.pm) &&
     found(c));
 }
 const markName = v => (MARKS.find(m => m[0] === (v || '')) || MARKS[0])[1];
-const steps = c => `<div class="steps">${K.steps.map(([k, n, sh]) => `<button class="${cls(c.steps[k] || '')}" data-act="menu" data-id="${esc(c.id)}" data-step="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(c.steps[k])}" title="${n}: ${markName(c.steps[k])}">${sh}</button>`).join('')}</div>`;
+const steps = c => `<div class="steps">${K.steps.map(([k, n, sh]) => `<button class="${cls(c.steps[k] || '')}" data-act="menu" data-id="${esc(c.id)}" data-step="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(c.steps[k])}" title="${n}: ${markName(c.steps[k])}">${sh}<b>${markName(c.steps[k])}</b></button>`).join('')}</div>`;
 function pips(c, short) {
   const at = p => `data-act="open" data-id="${esc(c.id)}"${p ? ` data-pay="${esc(p.id)}"` : ''}`, t = typeOf(c);
   if (t === 'unset' || !c.pays.length) return `<button ${at()}>${t === 'unset' ? '조건 미정' : K.pay + ' 없음'}</button>`;
   if (t === 'progress') {
-    const n = c.pays.filter(p => p.paid).length, st = c.pays.map(payState), bad = st.find(s => s.t === 'bad') || st.find(s => s.t === 'unk');
-    return `<button class="${bad ? 't-' + bad.t : n === c.pays.length ? 't-ok' : n ? 't-info' : ''}" ${at(c.pays.find(p => !p.paid))}>기성금 ${n}/${c.pays.length}회</button>`;
+    const n = c.pays.filter(p => p.paid).length, st = c.pays.map(payState), bad = st.find(s => s.t === 'bad');
+    return `<button class="${bad ? 't-' + bad.t : ''}" ${at(c.pays.find(p => !p.paid))}>기성금 ${n}/${c.pays.length}회</button>`;
   }
   return (short && live(c).length ? live(c) : c.pays).map(p => { const s = payState(p), d = parse(p.date); return `<button class="${s.k === 'na' ? 'na' : s.t && 't-' + s.t}" title="${s.s}${p.date ? ' · ' + ymd(p.date) : ''}" ${at(p)}>${payName(c, p)}${p.paid ? ' 완료' : d ? ` ${d.getMonth()+1}/${d.getDate()}` : ''}</button>`; }).join('');
 }
-function rowHTML({c, i}) {
-  const todo = i.todo.map(t => `<div><b>${esc(t.t)}</b>${doBtn(c, t)}</div>`).join('');
-  return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id)}" data-act="open" data-id="${esc(c.id)}">
-<td data-l=""><button class="nm">${esc(c.vendor || '업체 미정')}</button><div>${esc(c.name)}</div>${S.sort !== 'project' ? `<div class="memo">${esc(c.project)}</div>` : ''}${c.note ? `<div class="memo" title="${esc(c.note)}">${esc(c.note)}</div>` : ''}</td>
-<td class="c-pm nw" data-l="담당">${esc(c.pm || '-')}</td>
-<td data-l="계약 단계">${steps(c)}</td>
-<td data-l="${K.pay}"><div class="pips">${pips(c)}</div></td>
-<td class="c-todo" data-l="다음 할 일"><div class="todo">${todo || `<span class="sub">${c.hold ? '홀딩 중' : i.closed ? `${K.pay}까지 모두 완료` : '지금은 없음'}</span>`}${i.alerts.length ? `<span>${i.alerts.map(a => `<span class="sub t-${a[0]}">${esc(a[1])}</span>`).join('')}</span>` : ''}</div></td>
-<td class="c-end" data-l="계약 종료"><div><span class="nw">${ymd(c.end)}</span><span class="sub">${dday(i.end)}</span></div></td></tr>`;
-}
 /* 급한 순서 묶음. 계약 하나는 가장 급한 묶음 한 곳에만 나온다 */
 const SOON = 7;
-const SECT = [['now','지금 챙길 계약'],['confirm',`${K.pay}됐는지 확인할 계약`],['ended','종료일이 지났는데 남은 일이 있는 계약'],['going','진행 중인 계약'],['idle','지금 할 일 없음 · 홀딩']];
+const SECT = [['now','조치 필요'],['confirm',`${K.pay} 확인 필요`],['ended','기간 만료 · 미결'],['going','진행 중'],['idle','조치 사항 없음 · 홀딩']];
 function urgency(c, i) {
   const n = i.next, d = n && diff(n.date), pay = n && i.todo.find(t => t.pay === n.id), al = k => i.alerts.find(a => a[2] === k), first = i.todo[0];
-  if (c.hold) return {k:'idle', why:'홀딩 중'};
-  if (al('bad')) return {k:'now', tone:'bad', why:al('bad')[1]};
-  if (al('late')) return {k:'now', tone:'unk', why:`${payName(c, n)} ${dday(d)}`, t:pay || first};
-  if (n && d !== null && d >= 0 && d <= SOON) return {k:'now', tone:'info', why:`${payName(c, n)} ${dday(d)}`, t:pay || first};
-  if (al('ended') && !i.signed) return {k:'now', tone:'unk', why:'미체결 · 종료일 지남', t:first};
-  if (first && i.end !== null && i.end >= 0 && i.end <= SOON) return {k:'now', tone:'info', why:i.end ? `종료 ${dday(i.end)}` : '오늘 종료', t:first};
-  if (i.confirm) return {k:'confirm', t:first && i.todo.find(t => t.b === `${K.pay} 완료`) || first};
-  if (al('ended')) return {k:'ended', t:first};
-  return first ? {k:'going', t:first} : {k:'idle', why:i.closed ? `${K.pay}까지 모두 완료` : '지금은 없음'};
+  if (c.hold) return {k:'idle', what:'홀딩'};
+  if (al('bad')) return {k:'now', tone:'bad', why:'문제', what:al('bad')[1].replace(/ 문제$/, ' 확인')};
+  if (al('late')) return {k:'now', tone:'bad', why:dday(d), t:pay || first};
+  if (n && d !== null && d >= 0 && d <= SOON) return {k:'now', why:dday(d), t:pay || first};
+  if (al('ended') && !i.signed) return {k:'now', tone:'bad', why:'기간 만료', t:first};
+  if (first && i.end !== null && i.end >= 0 && i.end <= SOON) return {k:'now', why:i.end ? `만료 ${dday(i.end)}` : '금일 만료', t:first};
+  if (i.confirm) { const t = i.todo.find(t => t.b === `${K.pay} 완료`) || first, p = c.pays.find(p => p.id === t.pay); return {k:'confirm', why:p ? dday(diff(p.date)) : '', t}; }
+  if (al('ended')) return {k:'ended', why:'', t:first};
+  return first ? {k:'going', t:first} : {k:'idle', what:i.closed ? `${K.pay} 완료` : ''};
 }
-const grouped = () => S.sort === 'todo' || S.sort === 'project';
 const gkey = x => S.sort === 'todo' ? x.u.k : x.c.project || '사업명 없음';
-const isOpen = k => S.q.trim() || S.st !== 'all' || S.pm || S.type ? true : S.fold[S.sort + ':' + k] ?? (S.sort === 'todo' && k === 'now');
+const isOpen = k => S.q.trim() || S.st !== 'all' || S.pm ? true : S.fold[S.sort + ':' + k] ?? (S.sort === 'todo' && k === 'now');
 function visible() {
   const list = filtered().filter(x => matchSt(x.i, S.st)), o = (a, b) => a.c.order - b.c.order;
   list.forEach(x => { x.u = urgency(x.c, x.i); });
   if (S.sort === 'project') { const g = new Map(); list.sort(o).forEach(x => { const k = gkey(x); g.has(k) ? g.get(k).push(x) : g.set(k, [x]); }); return [...g.values()].flat(); }
   const rank = x => SECT.findIndex(s => s[0] === x.u.k), day = x => x.i.next?.date || '9998';
-  if (S.sort === 'todo') return list.sort((a, b) => rank(a) - rank(b) || (a.u.tone === 'bad' ? 0 : 1) - (b.u.tone === 'bad' ? 0 : 1) || (day(a) < day(b) ? -1 : day(a) > day(b) ? 1 : o(a, b)));
-  const key = S.sort === 'end' ? x => x.c.end || '9999' : x => x.c.hold ? '9999' : day(x);
-  return list.sort((a, b) => key(a) < key(b) ? -1 : key(a) > key(b) ? 1 : o(a, b));
+  return list.sort((a, b) => rank(a) - rank(b) || (a.u.tone === 'bad' ? 0 : 1) - (b.u.tone === 'bad' ? 0 : 1) || (day(a) < day(b) ? -1 : day(a) > day(b) ? 1 : o(a, b)));
 }
 const doBtn = (c, t) => `<button class="do" data-act="${t.step || t.pay ? 'done' : 'open'}" data-id="${esc(c.id)}" ${t.step ? `data-step="${t.step}"` : ''} ${t.pay ? `data-pay="${esc(t.pay)}"` : ''} ${t.check ? `data-check="${t.check}"` : ''} aria-label="${esc(t.t)} ${t.b}">${t.b}</button>`;
 /* 계약 하나를 한 줄로 */
-function lineHTML({c, i, u}) {
-  const all = K.steps.every(([k]) => done(c.steps[k])), more = i.todo.length - (u.t ? 1 : 0), d = parse(c.end);
-  return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id)}" data-act="open" data-id="${esc(c.id)}">
-<td title="${esc([c.project, c.name, c.note].filter(Boolean).join('\n'))}"><div class="ln"><button class="nm">${esc(c.vendor || '업체 미정')}</button><span>${esc(c.name)}</span></div></td>
-<td class="c-pm">${esc(c.pm || '-')}</td>
-<td class="c-step">${all && !c.hold ? '<span class="okk">체결 완료</span>' : c.hold ? '<span class="sub">홀딩</span>' : steps(c)}</td>
-<td class="c-pay"><div class="pips">${pips(c, true)}</div></td>
-<td class="c-todo"><div class="tl">${u.why ? `<span class="why ${u.tone ? 't-' + u.tone : ''}">${esc(u.why)}</span>` : ''}${u.t ? `<b title="${esc(u.t.t)}">${esc(u.t.t)}</b>` : '<b></b>'}${more > 0 ? `<button class="more" title="${esc(i.todo.filter(t => t !== u.t).map(t => t.t).join(', '))}">${u.t ? '외' : '할 일'} ${more}건</button>` : ''}${u.t ? doBtn(c, u.t) : ''}</div></td>
-<td class="c-end"><span title="${ymd(c.end)}">${d ? ymd(c.end).slice(2) : '미정'}</span><span class="sub ${i.alerts.some(a => a[2] === 'ended') ? 't-unk' : ''}">${dday(i.end)}</span></td></tr>`;
+const P3 = Object.keys(K.pays).filter(t => t !== 'prog');
+/* 지급 한 칸: 날짜를 열에 맞춰 보여 준다 */
+function payCells(c) {
+  const prog = c.pays.filter(p => p.type === 'prog');
+  if (prog.length && live(c).every(p => p.type === 'prog')) return `<td class="c-p" colspan="${P3.length}"><button class="lk" data-act="open" data-id="${esc(c.id)}">기성금 ${prog.filter(p => p.paid).length}/${prog.length}회</button></td>`;
+  return P3.map(t => {
+    const ps = live(c).filter(p => p.type === t), p = ps.find(p => !p.paid) || ps[0]; if (!p) return '<td class="c-p off">–</td>';
+    const s = payState(p), d = parse(p.date);
+    return `<td class="c-p"><button class="lk ${s.t ? 't-' + s.t : p.paid || !d ? 'off' : ''}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}" title="${payName(c, p)} · ${s.s}${d ? ' · ' + ymd(p.date) : ''}">${p.paid ? '완료' : d ? `${pad(d.getMonth()+1)}.${pad(d.getDate())}` : '미정'}</button></td>`;
+  }).join('');
 }
-const xlBtns = () => `<button class="btn" data-act="up">엑셀 업로드</button><button class="btn" data-act="xlsx"${S.busy ? ' disabled' : ''}>${S.busy ? '만드는 중' : '엑셀 내보내기'}</button>`;
+const vt = k => { let h = 5381; for (const x of k) h = (h * 33 ^ x.charCodeAt(0)) >>> 0; return `style="view-transition-name:r-${h.toString(36)}"`; };
+function lineHTML({c, i, u}) {
+  const next = i.miss[0], more = i.todo.length - (u.t ? 1 : 0), d = parse(c.end), rest = i.todo.filter(t => t !== u.t).map(t => t.t).join(', ');
+  return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id)}" data-act="open" data-id="${esc(c.id)}" ${vt(c.id)}>
+<td class="c-ven"><button class="nm">${esc(c.vendor || '업체 미정')}</button></td>
+<td class="c-name" title="${esc([c.project, c.note].filter(Boolean).join('\n'))}">${esc(c.name)}</td>
+<td class="c-pm">${esc(c.pm || '–')}</td>
+<td class="c-step">${c.hold ? '<span class="off">홀딩</span>' : next ? `<button class="lk ${c.steps[next[0]] === 'X' ? 't-bad' : ''}" data-act="menu" data-id="${esc(c.id)}" data-step="${next[0]}" aria-haspopup="menu" title="${K.steps.map(([k, n]) => `${n}: ${markName(c.steps[k])}`).join('\n')}">${next[2]} ${c.steps[next[0]] === 'X' ? '문제' : '대기'}</button>` : '<span class="off">체결 완료</span>'}</td>
+${payCells(c)}
+<td class="c-todo"><div class="tl"><span${u.t || i.alerts.length ? '' : ' class="off"'}>${esc(u.t ? u.t.t : u.what || '–')}${more > 0 && u.t ? `<button class="more" title="${esc(rest)}">외 ${more}건</button>` : ''}</span>${u.t ? doBtn(c, u.t) : ''}</div></td>
+<td class="c-due ${u.tone ? 't-' + u.tone : u.k === 'confirm' ? 'soft' : ''}">${esc(u.why || '')}</td>
+<td class="c-end">${d ? ymd(c.end) : '<span class="off">미정</span>'}<span class="sub ${i.alerts.some(a => a[2] === 'ended') ? 't-bad' : ''}">${i.end !== null && i.end < 0 ? dday(i.end) : ''}</span></td></tr>`;
+}
 function listHTML() {
   const base = filtered(), cnt = s => base.filter(x => matchSt(x.i, s)).length;
-  const kp = [['all','전체 계약'],['going','체결 진행 중'],['signed','체결 완료'],['hold','홀딩'],['alert','확인 필요']];
-  const list = visible(), line = !S.full; let body = '', g = null;
-  const groups = new Map(); if (grouped()) list.forEach(x => { const k = gkey(x); groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]); });
+  const kp = [['all','전체'],['going','체결 진행'],['signed','체결 완료'],['hold','홀딩'],['alert','지연 · 문제']];
+  const list = visible(); let body = '', g = null;
+  const groups = new Map(); list.forEach(x => { const k = gkey(x); groups.has(k) ? groups.get(k).push(x) : groups.set(k, [x]); });
   const allConfirm = base.filter(x => x.i.confirm).length;
   list.forEach(x => {
-    const k = grouped() ? gkey(x) : null;
+    const k = gkey(x);
     if (k !== g) {
       g = k; const a = groups.get(k), op = isOpen(k), hot = S.sort === 'project' ? a.filter(y => y.u.k === 'now').length : 0;
       const names = [...new Set(a.map(y => y.c.vendor || y.c.name))].join(', ');
-      body += `<tr class="grp" data-k="g:${esc(k)}"><td colspan="6"><div class="gh"><button data-act="foldg" data-g="${esc(k)}" aria-expanded="${!!op}"><i></i><b>${esc(S.sort === 'todo' ? SECT.find(s => s[0] === k)[1] : k)}</b><span>${a.length}건</span>${hot ? `<span class="t-unk">지금 챙길 계약 ${hot}건</span>` : ''}${op ? '' : `<em>${esc(names)}</em>`}</button>${k === 'confirm' && S.sort === 'todo' ? `<button class="btn sm" data-act="allpaid">${allConfirm}건 모두 ${K.pay} 완료로</button>` : ''}</div></td></tr>`;
+const btn = `<button data-act="foldg" data-g="${esc(k)}" aria-expanded="${!!op}"><i></i><b>${esc(S.sort === 'todo' ? SECT.find(s => s[0] === k)[1] : k)}</b><span>${a.length}</span>`;
+      if (S.sort === 'todo') body += `<tr class="grp${op ? ' on' : ''}" data-k="g:${k}" ${vt('g:' + k)}><td colspan="10"><div class="gh">${btn}${op ? '' : `<em>${esc(names)}</em>`}</button>${k === 'confirm' ? `<button class="btn sm" data-act="allpaid">${allConfirm}건 일괄 ${K.pay} 완료</button>` : ''}</div></td></tr>`;
+      else {
+        /* 매출 계약(사업) 한 줄 요약: 아래 매입 계약과 같은 열에 맞춘다. 매출 데이터가 생기면 사업명으로 이어 붙인다 */
+        const act = a.filter(y => !y.c.hold), nx = act.flatMap(y => live(y.c).filter(p => !p.paid && diff(p.date) >= 0 && p.date).map(p => [p.date, payName(y.c, p)])).sort()[0], sg = act.filter(y => y.i.signed).length;
+        body += `<tr class="grp prj${op ? ' on' : ''}" data-k="g:${esc(k)}" ${vt('g:' + k)}><td colspan="3" class="g-n"><div class="gh">${btn}</button></div></td><td class="c-step">${act.length ? `체결 ${sg}/${act.length}` : '홀딩'}</td><td class="c-p" colspan="3">${nx ? `${nx[0].slice(5).replace('-', '.')} ${nx[1]}` : '<span class="off">–</span>'}</td><td class="c-todo">${hot ? `조치 필요 ${hot}건` : '<span class="off">–</span>'}</td><td class="c-due"></td><td class="c-end"></td></tr>`;
+      }
     }
-    if (k === null || isOpen(k)) body += line ? lineHTML(x) : rowHTML(x);
+    if (isOpen(k)) body += lineHTML(x);
   });
   const pms = [...new Set(rows.map(r => r.pm).filter(Boolean))].sort();
-  return `<div class="ph" data-k="ph-list"><div><h1>계약 현황</h1><p>지금 챙길 계약부터 보입니다. 접힌 묶음은 눌러서 펴고, 계약을 누르면 전체 내용을 고칠 수 있습니다.</p></div><div class="r">${xlBtns()}<button class="btn solid" data-act="new">계약 추가</button></div></div>
-<div class="blk kpi" data-k="kpi">${kp.map(([k, n]) => `<button data-act="st" data-st="${k}" aria-pressed="${S.st === k}"><span>${n}</span><b class="${k === 'alert' && cnt(k) ? 't-unk' : ''}">${cnt(k)}</b><small>건</small></button>`).join('')}</div>
-<div class="bar" data-k="bar"><select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select>
-<select class="field" id="type" aria-label="${K.pay} 조건" data-v="${S.type}">${opt('', K.pay + ' 조건 전체', S.type)}${Object.entries(TYPES).map(([k, t]) => opt(k, t.name, S.type)).join('')}${opt('custom', '기타 구성', S.type)}${opt('unset', '조건 미정', S.type)}</select>
-<span class="sp"></span><button class="btn" data-act="full" aria-pressed="${S.full}">${S.full ? '한 줄로 보기' : '자세히 보기'}</button><select class="field" id="sort" aria-label="정렬" data-v="${S.sort}">${opt('todo', '급한 순서로 보기', S.sort)}${opt('project', '사업별로 보기', S.sort)}${opt('pay', `다음 ${K.pay}일 빠른 순`, S.sort)}${opt('end', '계약 종료일 빠른 순', S.sort)}</select></div>
-<div class="blk tblc" data-k="tbl">${body ? `<table class="${line ? 'lines' : 'full'}"><thead><tr><th>업체 · 계약명</th><th class="c-pm">담당</th><th class="c-step">계약 단계</th><th class="c-pay">${K.pay}</th><th class="c-todo">다음 할 일</th><th class="c-end">계약 종료</th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가를 눌러 시작하세요.'}</p>`}</div>
-<div class="foot" data-k="foot"><span class="t-ok">초록: 완료</span><span class="t-info">파랑: 각서 등으로 대체, 지급 준비 중</span><span class="t-unk">노랑: 날짜 지남, 확인 필요</span><span class="t-bad">빨강: 문제</span><span>테두리만: 아직</span></div>`;
+  return `<div class="ph" data-k="ph-list"><h1>매입 계약</h1><div class="r"><button class="btn solid" data-act="new">계약 추가</button></div></div>
+<div class="head" data-k="head"><div class="kpi">${kp.map(([k, n]) => `<button data-act="st" data-st="${k}" aria-pressed="${S.st === k}"><span>${n}</span><b class="${k === 'alert' && cnt(k) ? 't-bad' : ''}">${cnt(k)}</b></button>`).join('')}</div>
+<div class="tools"><div class="seg view" role="group" aria-label="보기">${[['todo','조치 필요순'],['project','매출 계약별']].map(([k, n]) => `<button data-act="sort" data-s="${k}" aria-pressed="${S.sort === k}">${n}</button>`).join('')}</div><select class="field" id="pm" aria-label="담당 PM" data-v="${esc(S.pm)}">${opt('', '담당 PM 전체', S.pm)}${pms.map(p => opt(p, p, S.pm)).join('')}</select></div></div>
+<div class="blk tblc" data-k="tbl">${body ? `<table class="lines"><thead><tr><th class="c-ven">업체</th><th class="c-name">계약명</th><th class="c-pm">담당 PM</th><th class="c-step">계약 단계</th>${P3.map(t => `<th class="c-p">${K.pays[t].name}</th>`).join('')}<th class="c-todo">조치 사항</th><th class="c-due">기한</th><th class="c-end">계약 종료일</th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${rows.length ? '조건에 맞는 계약이 없습니다. 검색어나 필터를 바꿔 보세요.' : '등록된 계약이 없습니다. 계약 추가를 눌러 시작하세요.'}</p>`}</div>`;
 }
 
 /* ── 화면: 지급 일정 ── */
@@ -577,21 +598,21 @@ function schedHTML() {
   const un = all.filter(x => !x.p.paid || recent.has(x.p.id)), t = today(), mk = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}`;
   const m0 = mk(t), m1 = mk(new Date(t.getFullYear(), t.getMonth()+1, 1));
   const past = un.filter(x => x.p.date && diff(x.p.date) < 0), fut = un.filter(x => x.p.date && diff(x.p.date) >= 0), nod = un.filter(x => !x.p.date);
-  const G = [['past','예정일이 지난 건',past]];
+  const G = [['past','예정일 경과',past]];
   const months = [...new Set(fut.map(x => x.p.date.slice(0, 7)))].sort();
   months.forEach(m => G.push([m, `${+m.slice(0,4)}년 ${+m.slice(5)}월 예정`, fut.filter(x => x.p.date.startsWith(m))]));
-  G.push(['none','날짜가 정해지지 않은 건', nod]);
+  G.push(['none','일정 미정', nod]);
   if (S.paid || S.q.trim()) G.push(['paid', `${K.pay} 완료`, all.filter(x => x.p.paid && !recent.has(x.p.id))]);
   const amt = a => { const v = a.filter(x => x.p.amount); return v.length ? won(v.reduce((s, x) => s + x.p.amount, 0)) + '원' + (v.length < a.length ? ` (금액 입력 ${v.length}건)` : '') : ''; };
-  const left = a => a.filter(x => !x.p.paid), kp = [['예정일 지남', left(past)], ['이번 달 예정', left(fut).filter(x => x.p.date.startsWith(m0))], ['다음 달 예정', left(fut).filter(x => x.p.date.startsWith(m1))], ['날짜 미정', left(nod)]];
+  const left = a => a.filter(x => !x.p.paid), kp = [['예정일 경과', left(past)], ['이번 달 예정', left(fut).filter(x => x.p.date.startsWith(m0))], ['다음 달 예정', left(fut).filter(x => x.p.date.startsWith(m1))], ['일정 미정', left(nod)]];
   const by = (a, b) => (a.p.date || '') < (b.p.date || '') ? -1 : (a.p.date || '') > (b.p.date || '') ? 1 : a.c.order - b.c.order;
-  const body = G.filter(g => g[2].length).map(([k, n, a]) => `<tr class="grp" data-k="g:${k}"><td colspan="6">${n}<span>${a.length}건${amt(a) ? ' · ' + amt(a) : ''}</span></td></tr>` + a.sort(by).map(({c, p, s}) => { const d = diff(p.date), at = `data-id="${esc(c.id)}" data-pay="${esc(p.id)}"`;
-    return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id + p.id)}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}"><td data-l="예정일"><div><input class="field cell" type="date" data-f="p.date" ${at} data-v="${esc(p.date)}" aria-label="${esc(c.vendor)} ${payName(c, p)} 집행(예정)일"><span class="sub ${!p.paid && d !== null ? d < 0 ? 't-unk' : d <= 7 ? 't-info' : '' : ''}">${p.paid ? '' : dday(d)}</span></div></td>
+  const body = G.filter(g => g[2].length).map(([k, n, a]) => `<tr class="grp" data-k="g:${k}" ${vt('s:' + k)}><td colspan="6">${n}<span>${a.length}건${amt(a) ? ' · ' + amt(a) : ''}</span></td></tr>` + a.sort(by).map(({c, p, s}) => { const d = diff(p.date), at = `data-id="${esc(c.id)}" data-pay="${esc(p.id)}"`;
+    return `<tr class="row${S.sel === c.id ? ' sel' : ''}" data-k="${esc(c.id + p.id)}" data-act="open" data-id="${esc(c.id)}" data-pay="${esc(p.id)}" ${vt(c.id + p.id)}><td data-l="예정일"><div><input class="field cell" type="date" data-f="p.date" ${at} data-v="${esc(p.date)}" aria-label="${esc(c.vendor)} ${payName(c, p)} 집행(예정)일"><span class="sub ${!p.paid && d !== null && d < 0 && s.k === 'late' ? 't-bad' : ''}">${p.paid ? '' : dday(d)}</span></div></td>
 <td data-l=""><button class="nm">${esc(c.vendor || '업체 미정')}</button><div>${esc(c.name)}</div></td><td class="nw" data-l="구분">${payName(c, p)}</td><td class="nw" data-l="금액"><input class="field cell" data-f="p.amount" ${at} data-v="${won(p.amount)}" inputmode="numeric" placeholder="금액 입력" aria-label="${esc(c.vendor)} ${payName(c, p)} 금액(원)"></td>
-<td data-l="준비"><div><span class="tag ${s.t && 't-' + s.t}">${s.s}</span><div class="steps cks">${K.pays[p.type].checks.map(([k, n]) => `<button class="${cls(p.checks[k] || '')}" data-act="menu" ${at} data-check="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(p.checks[k])}" title="${n}: ${markName(p.checks[k])}">${n}</button>`).join('')}</div></div></td>
-<td data-l=""><button class="btn sm" data-act="paid" data-id="${esc(c.id)}" data-pay="${esc(p.id)}">${p.paid ? '완료 취소' : K.pay + ' 완료 처리'}</button></td></tr>`; }).join('')).join('');
-  return `<div class="ph" data-k="ph-sch"><div><h1>${K.pay} 일정</h1><p>선금 · 중도금 · 잔금 · 기성금을 예정일 순으로 모았습니다. 날짜, 금액, 서류 상태를 여기서 바로 고칠 수 있고, 잘못 누른 건은 완료 취소를 누르면 됩니다.</p></div><div class="r"><button class="btn" data-act="showpaid" aria-pressed="${S.paid}">${K.pay} 완료 ${all.filter(x => x.p.paid).length}건 ${S.paid ? '숨기기' : '보기'}</button>${xlBtns()}</div></div>
-<div class="blk kpi four" data-k="kpi4">${kp.map(([n, a], j) => `<div><span>${n}</span><b class="${!j && a.length ? 't-unk' : ''}">${a.length}</b><small>건</small>${amt(a) ? `<span>${amt(a)}</span>` : ''}</div>`).join('')}</div>
+<td data-l="준비"><div><span class="tag ${s.t && 't-' + s.t}">${s.s}</span><div class="steps cks">${K.pays[p.type].checks.map(([k, n]) => `<button class="${cls(p.checks[k] || '')}" data-act="menu" ${at} data-check="${k}" aria-haspopup="menu" aria-label="${n}: ${markName(p.checks[k])}" title="${n}: ${markName(p.checks[k])}">${n}<b>${markName(p.checks[k])}</b></button>`).join('')}</div></div></td>
+<td data-l=""><button class="btn sm" data-act="paid" data-id="${esc(c.id)}" data-pay="${esc(p.id)}">${p.paid ? '완료 취소' : K.pay + ' 완료'}</button></td></tr>`; }).join('')).join('');
+  return `<div class="ph" data-k="ph-sch"><h1>${K.pay} 일정</h1><div class="r"><button class="btn" data-act="showpaid" aria-pressed="${S.paid}">${K.pay} 완료 ${all.filter(x => x.p.paid).length}건 ${S.paid ? '숨기기' : '보기'}</button></div></div>
+<div class="head" data-k="kpi4"><div class="kpi">${kp.map(([n, a], j) => `<div><span>${n}</span><b class="${!j && a.length ? 't-bad' : ''}">${a.length}</b>${amt(a) ? `<span class="amt">${amt(a)}</span>` : ''}</div>`).join('')}</div></div>
 <div class="blk" data-k="stbl">${body ? `<table><thead><tr><th>예정일</th><th>업체 · 계약명</th><th>구분</th><th>금액</th><th>준비 상태</th><th></th></tr></thead><tbody>${body}</tbody></table>` : `<p class="none">${S.q.trim() ? `'${esc(S.q.trim())}' 검색 결과가 없습니다.` : `표시할 ${K.pay} 건이 없습니다.`}</p>`}</div>`;
 }
 
@@ -601,8 +622,8 @@ const marks = (cur, attr, only) => `<div class="seg">${MARKS.map(([v, n, k]) => 
 function sideHTML(c) {
   const i = info(c), t = typeOf(c), sum = c.pays.reduce((s, p) => s + (p.amount || 0), 0);
   const uniq = k => [...new Set(rows.map(r => r[k]).filter(Boolean))].map(v => `<option value="${esc(v)}"></option>`).join('');
-  return `<div class="sh"><div><h2>${esc(c.vendor || '업체 미정')}</h2><p>${esc(c.name)}</p></div><span class="tag ${i.tag[0] && 't-' + i.tag[0]}">${i.tag[1]}</span><span class="mv"><button class="x" data-act="prev" aria-label="이전 계약" title="이전 계약">↑</button><button class="x" data-act="next" aria-label="다음 계약" title="다음 계약">↓</button></span><button class="x" data-act="close" aria-label="닫기">✕</button></div>
-${i.alerts.length ? `<div class="sec" data-k="al"><h3>확인 필요</h3><ul class="alert">${i.alerts.map(a => `<li class="t-${a[0]}">${esc(a[1])}</li>`).join('')}</ul></div>` : ''}
+  return `<div class="sh"><div><h2>${esc(c.vendor || '업체 미정')}</h2><p>${esc(c.name)}</p><p class="prj">${esc(c.project)}</p></div><span class="tag ${i.tag[0] && 't-' + i.tag[0]}">${i.tag[1]}</span><span class="mv"><button class="x" data-act="prev" aria-label="이전 계약" title="이전 계약">↑</button><button class="x" data-act="next" aria-label="다음 계약" title="다음 계약">↓</button></span><button class="x" data-act="close" aria-label="닫기">✕</button></div>
+${i.alerts.length ? `<div class="sec" data-k="al"><h3>지연 · 문제</h3><ul class="alert">${i.alerts.map(a => `<li class="t-${a[0]}">${esc(a[1])}</li>`).join('')}</ul></div>` : ''}
 <div class="sec" data-k="st"><h3>계약 단계<span>${i.miss.length ? '다음: ' + i.miss[0][1] : '모든 단계 완료'}</span></h3>${K.steps.map(([k, n]) => `<div class="stp"><span>${n}</span>${marks(c.steps[k], `data-step="${k}"`)}</div>`).join('')}</div>
 <div class="sec" data-k="pay"><h3>${K.pay} 조건<span>${typeName(c)}</span></h3>
 <div class="types">${Object.entries(TYPES).map(([k, x]) => `<button data-act="type" data-t="${k}" aria-pressed="${t === k}">${x.name}</button>`).join('')}</div>
@@ -612,12 +633,12 @@ ${o ? `<div class="pb"><div class="g2">${inp('p.date', '집행(예정)일', p.da
 ${K.pays[p.type].checks.map(([k, n]) => `<div class="stp"><span>${n}</span>${marks(p.checks[k], `data-pay="${esc(p.id)}" data-check="${k}"`)}</div>`).join('')}
 <div class="pf"><button class="btn sm quiet danger" data-act="delpay" data-pay="${esc(p.id)}">이 항목 삭제</button><button class="btn sm ${p.paid ? '' : 'solid'}" data-act="paid" data-id="${esc(c.id)}" data-pay="${esc(p.id)}">${p.paid ? '완료 취소' : K.pay + ' 완료 처리'}</button></div></div>` : ''}</div>`; }).join('')}
 <div class="adds">${(t === 'progress' ? ['prog'] : ['adv','mid','bal','prog']).map(k => `<button class="btn sm" data-act="addpay" data-t="${k}">${t === 'progress' ? '기성 회차 추가' : K.pays[k].name + ' 추가'}</button>`).join('')}</div>
-${sum ? `<div class="sum"><span>${K.pay} 합계 ${won(sum)}원</span>${c.amount ? `<span class="${sum === c.amount ? 't-ok' : 't-unk'}">${sum === c.amount ? '계약금액과 일치' : `계약금액과 ${won(Math.abs(c.amount - sum))}원 차이`}</span>` : ''}</div>` : ''}</div>
+${sum ? `<div class="sum"><span>${K.pay} 합계 ${won(sum)}원</span>${c.amount ? `<span class="${sum === c.amount ? '' : 't-bad'}">${sum === c.amount ? '계약금액과 일치' : `계약금액과 ${won(Math.abs(c.amount - sum))}원 차이`}</span>` : ''}</div>` : ''}</div>
 <div class="sec" data-k="info"><h3>기본 정보</h3><div class="g2">
 ${inp('project', '사업명', c.project, 'list="dl-project"', 'w')}${inp('vendor', K.party, c.vendor)}${inp('pm', '담당 PM', c.pm, 'list="dl-pm"')}${inp('name', '계약명', c.name, '', 'w')}
 ${inp('start', '계약 시작일', c.start, 'type="date"')}${inp('end', '계약 종료일', c.end, 'type="date"')}${inp('amount', '계약금액(원)', won(c.amount), 'inputmode="numeric"', 'w')}
 <label class="f w">비고<textarea class="field" data-f="note" data-v="${esc(c.note)}"></textarea></label></div><datalist id="dl-project">${uniq('project')}</datalist><datalist id="dl-pm">${uniq('pm')}</datalist></div>
-<div class="sec hold" data-k="hold"><div><b>홀딩</b><span class="sub">켜 두면 확인 필요와 ${K.pay} 일정에서 빠집니다.</span></div><button class="sw" role="switch" aria-checked="${!!c.hold}" aria-label="홀딩" data-act="hold"></button></div>
+<div class="sec hold" data-k="hold"><div><b>홀딩</b><span class="sub">홀딩 계약은 조치 필요 목록과 ${K.pay} 일정에서 제외됩니다.</span></div><button class="sw" role="switch" aria-checked="${!!c.hold}" aria-label="홀딩" data-act="hold"></button></div>
 <div class="sec" data-k="del"><button class="btn sm danger" data-act="del">계약 삭제</button></div>`;
 }
 
@@ -625,6 +646,7 @@ function render() {
   if (!ready) return;
   for (const v of ['list','schedule']) $('n-' + v).toggleAttribute('aria-current', S.view === v);
   const c = S.sel && get(S.sel); if (!c) S.sel = null;
+  $('xl').disabled = !!S.busy; $('xl').textContent = S.busy ? '파일 생성 중' : '엑셀 내보내기';
   if ($('q') !== document.activeElement && $('q').value !== S.q) $('q').value = S.q;
   $('wrap').classList.toggle('has-side', !!c);
   draw($('main'), S.view === 'schedule' ? schedHTML() : listHTML());
@@ -851,6 +873,12 @@ function detail(wb, all) {
 }
 
 /* ── 조작 ── */
+/* 화면이 바뀌는 조작은 앞뒤 화면을 부드럽게 잇는다. 지원하지 않는 브라우저에서는 바로 바뀐다 */
+const SMOOTH = new Set(['st','sort','foldg','open','close','prev','next','tone','fold','type','addpay','delpay','done','paid','pick','mark','hold','showpaid','undo']);
+function smooth(fn) {
+  if (!document.startViewTransition || document.hidden || matchMedia('(prefers-reduced-motion: reduce)').matches) return fn();
+  const t = document.startViewTransition(fn); for (const k of ['ready','finished','updateCallbackDone']) t[k].catch(() => {});
+}
 const ACT = {
   open: b => openC(b.dataset.id, b.dataset.pay), close: closeC, new: () => db ? newDlg() : toast('저장소에 연결된 뒤 추가할 수 있습니다'),
   done: b => {
@@ -894,8 +922,8 @@ const ACT = {
     S.sel = null; render(); send(c.id, () => db.doc('contracts/' + c.id).delete().then(() => toast('계약을 삭제했습니다', true))); }); },
   tone: () => { const l = document.documentElement.dataset.tone !== 'light'; tone(l); try { localStorage.setItem('pc-tone', l ? 'light' : 'dark'); } catch {} },
   up: () => db && ready ? $('file').click() : toast('저장소에 연결된 뒤 올릴 수 있습니다'),
-  full: () => { S.full = !S.full; keep(); render(); },
-  foldg: b => { if (S.q.trim() || S.st !== 'all' || S.pm || S.type) return toast('검색하거나 조건을 고른 동안에는 모두 펴 둡니다'); const k = b.dataset.g; S.fold = {...S.fold, [S.sort + ':' + k]:!isOpen(k)}; keep(); render(); },
+  sort: b => { S.sort = b.dataset.s; keep(); render(); },
+  foldg: b => { if (S.q.trim() || S.st !== 'all' || S.pm) return toast('검색 또는 필터 적용 중에는 전체 목록이 표시됩니다'); const k = b.dataset.g; S.fold = {...S.fold, [S.sort + ':' + k]:!isOpen(k)}; keep(); render(); },
   allpaid: () => {
     const t = filtered().filter(x => x.i.confirm).map(x => x.c);
     ask(`${t.length}건을 모두 ${K.pay} 완료로 바꿀까요?`, `품의가 끝났고 예정일이 지난 항목만 바뀝니다: ${t.map(c => c.vendor || c.name).join(', ')}`, `모두 ${K.pay} 완료`, () => {
@@ -915,22 +943,23 @@ const ACT = {
 let menuFrom = null;
 function hideMenu(back) { if ($('menu').hidden) return; $('menu').hidden = true; if (back) menuFrom?.focus(); menuFrom = null; }
 function move(n) {
-  const ids = S.view === 'schedule' ? [...new Set([...document.querySelectorAll('#main tr.row')].map(r => r.dataset.id))] : visible().filter(x => !grouped() || isOpen(gkey(x)) || x.c.id === S.sel).map(x => x.c.id), i = ids.indexOf(S.sel), to = ids[i < 0 ? 0 : i + n];
+  const ids = S.view === 'schedule' ? [...new Set([...document.querySelectorAll('#main tr.row')].map(r => r.dataset.id))] : visible().filter(x => isOpen(gkey(x)) || x.c.id === S.sel).map(x => x.c.id), i = ids.indexOf(S.sel), to = ids[i < 0 ? 0 : i + n];
   if (!to) return toast(n > 0 ? '마지막 계약입니다' : '첫 계약입니다');
   openC(to); [...document.querySelectorAll('#main tr.row')].find(r => r.dataset.id === to)?.scrollIntoView({block:'nearest'});
 }
 addEventListener('scroll', () => hideMenu(), true); addEventListener('resize', () => hideMenu());
-function keep() { try { localStorage.setItem('pc-view', JSON.stringify({v:2, pm:S.pm, sort:S.sort, full:S.full, fold:S.fold})); } catch {} }
-function tone(light) { document.documentElement.dataset.tone = light ? 'light' : 'dark'; $('tone').textContent = light ? '어두운 화면' : '밝은 화면'; }
-document.addEventListener('click', e => { const b = e.target.closest('input[data-f],[data-act]'); if (!e.target.closest('#menu')) hideMenu(); if (b?.dataset.act) ACT[b.dataset.act](b); });
+function keep() { try { localStorage.setItem('pc-view', JSON.stringify({v:2, pm:S.pm, sort:S.sort, fold:S.fold})); } catch {} }
+function tone(light) { document.documentElement.dataset.tone = light ? 'light' : 'dark'; const b = $('tone'); b.ariaLabel = b.title = light ? '다크 모드' : '라이트 모드';
+  b.innerHTML = light ? '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M16.5 12.2A7 7 0 0 1 7.8 3.5a7 7 0 1 0 8.7 8.7z"/></svg>' : '<svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="10" cy="10" r="3.4"/><path d="M10 2.2v1.6M10 16.2v1.6M2.2 10h1.6M16.2 10h1.6M4.5 4.5l1.1 1.1M14.4 14.4l1.1 1.1M4.5 15.5l1.1-1.1M14.4 5.6l1.1-1.1"/></svg>'; }
+document.addEventListener('click', e => { const b = e.target.closest('input[data-f],[data-act]'); if (!e.target.closest('#menu')) hideMenu(); const a = b?.dataset.act; if (!a) return; SMOOTH.has(a) ? smooth(() => ACT[a](b)) : ACT[a](b); });
 document.addEventListener('keydown', e => { if (!$('menu').hidden) {
     if (e.key === 'Escape') return hideMenu(true);
     if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); const a = [...$('menu').querySelectorAll('button')], i = a.indexOf(document.activeElement); a[(i + (e.key === 'ArrowDown' ? 1 : -1) + a.length) % a.length].focus(); return; }
   }
-  if (e.key === 'Escape' && S.sel && !$('dlg').open) closeC(); });
+  if (e.key === 'Escape' && S.sel && !$('dlg').open) smooth(closeC); });
 document.addEventListener('input', e => { if (e.target.id === 'q') { S.q = e.target.value; render(); } });
 document.addEventListener('change', e => {
-  const t = e.target; if (['pm','type','sort'].includes(t.id)) { S[t.id] = t.value; keep(); return render(); }
+  const t = e.target; if (t.id === 'pm') { S[t.id] = t.value; keep(); return smooth(render); }
   const f = t.dataset.f, c = get(t.dataset.id || S.sel); if (!f || !c) return;
   let v = t.value.trim();
   if (t.type === 'date' && v && +v.slice(0, 4) < 2000) return;      // 연도를 입력하는 중
@@ -955,11 +984,11 @@ addEventListener('dragleave', e => { if (!e.relatedTarget) document.body.classLi
 addEventListener('drop', e => { if (hasFile(e)) { e.preventDefault(); document.body.classList.remove('drop'); if (!$('dlg').open) upload(e.dataTransfer.files[0]); } });
 document.addEventListener('focusout', () => setTimeout(render, 0));
 const route = () => { S.view = location.hash === '#schedule' ? 'schedule' : 'list'; render(); };
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => smooth(() => { route(); scrollTo(0, 0); }));
 
 /* ── 시작 ── */
 try { tone(localStorage.getItem('pc-tone') === 'light'); } catch { tone(false); }
-try { const v = JSON.parse(localStorage.getItem('pc-view') || '{}'); if (typeof v.pm === 'string') S.pm = v.pm; if (v.v === 2) { if (['todo','project','pay','end'].includes(v.sort)) S.sort = v.sort; S.full = !!v.full; S.fold = v.fold && typeof v.fold === 'object' ? v.fold : {}; } } catch {}
+try { const v = JSON.parse(localStorage.getItem('pc-view') || '{}'); if (typeof v.pm === 'string') S.pm = v.pm; if (v.v === 2) { if (['todo','project'].includes(v.sort)) S.sort = v.sort; S.fold = v.fold && typeof v.fold === 'object' ? v.fold : {}; } } catch {}
 S.view = location.hash === '#schedule' ? 'schedule' : 'list';
 const hot = window.claude?.hot;
 hot?.snapshot?.(() => ({S:{...S, busy:false, lock:false}, draft: $('nf') && $('dlg').open ? Object.fromEntries(['nproject','nvendor','npm','nname','ntype'].map(k => [k, $(k).value])) : null}));

@@ -33,15 +33,15 @@
   function bar() {
     const el = document.getElementById('store'); if (!el || !shared) return;
     const b = document.createElement('b'), s = document.createElement('span'); el.replaceChildren(b, s);
-    if (!mine) { b.textContent = `공유 데이터 ${when(shared.updated)} 기준`; s.textContent = '여기서 고치면 이 브라우저에만 저장되고, 다른 사람 화면은 바뀌지 않습니다.'; return; }
+    if (!mine) { b.textContent = `공유 데이터 ${when(shared.updated)} 기준`; s.textContent = '변경 사항은 이 브라우저에만 저장됩니다.'; return; }
     const newer = mine.updated !== shared.updated;
-    b.textContent = `내가 고친 내용 표시 중 (${when(mine.at)} 저장)`;
-    s.textContent = newer ? `그 뒤에 새 공유 데이터(${when(shared.updated)})가 올라왔습니다.` : '이 브라우저에만 저장돼 있습니다. 보관하거나 전달하려면 엑셀로 내보내세요.';
-    const btn = document.createElement('button'); btn.className = 'btn sm'; btn.textContent = newer ? '새 공유 데이터 보기' : '공유 데이터로 되돌리기'; btn.onclick = reset; el.append(btn);
+    b.textContent = `내 변경 사항 적용 중 · ${when(mine.at)}`;
+    s.textContent = newer ? `새 공유 데이터(${when(shared.updated)})가 있습니다.` : '이 브라우저에만 저장됩니다. 전달이 필요하면 엑셀로 내보내세요.';
+    const btn = document.createElement('button'); btn.className = 'btn sm'; btn.textContent = newer ? '새 공유 데이터 적용' : '공유 데이터로 초기화'; btn.onclick = reset; el.append(btn);
   }
   function reset() {
     const d = document.getElementById('dlg'); d.className = '';
-    d.innerHTML = '<h2>공유 데이터로 바꿀까요?</h2><p>이 브라우저에서 고친 내용이 지워지며 되돌릴 수 없습니다. 필요하면 먼저 엑셀로 내보내세요.</p><div class="btns"><button class="btn" data-act="dlgx">취소</button><button class="btn solid" id="dok">바꾸기</button></div>';
+    d.innerHTML = '<h2>공유 데이터로 초기화할까요?</h2><p>이 브라우저의 변경 사항이 삭제되며 복구할 수 없습니다. 필요하면 먼저 엑셀로 내보내세요.</p><div class="btns"><button class="btn" data-act="dlgx">취소</button><button class="btn solid" id="dok">초기화</button></div>';
     d.showModal(); document.getElementById('dok').onclick = () => { d.close(); localStorage.removeItem(KEY); mine = null; fire(); };
   }
   addEventListener('storage', e => { if (e.key === KEY && shared) { mine = read(); fire(); } });          // 다른 탭에서 고친 내용
